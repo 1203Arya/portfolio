@@ -1,0 +1,186 @@
+{
+ "unit": "ms, average of 3 runs",
+ "source": "benchmarks/results/{baseline,optimized}/summary.csv in amaan1114/DE_Project_2026",
+ "queries": [
+  {
+   "id": "R01",
+   "type": "READ",
+   "before": 19.528,
+   "after": 2.882
+  },
+  {
+   "id": "R02",
+   "type": "READ",
+   "before": 24.259,
+   "after": 9.825
+  },
+  {
+   "id": "R03",
+   "type": "READ",
+   "before": 0.222,
+   "after": 0.299
+  },
+  {
+   "id": "R04",
+   "type": "READ",
+   "before": 24.436,
+   "after": 4.177
+  },
+  {
+   "id": "R05",
+   "type": "READ",
+   "before": 13.961,
+   "after": 1.263
+  },
+  {
+   "id": "R06",
+   "type": "READ",
+   "before": 23.173,
+   "after": 3.186
+  },
+  {
+   "id": "R07",
+   "type": "READ",
+   "before": 5.468,
+   "after": 0.973
+  },
+  {
+   "id": "R08",
+   "type": "READ",
+   "before": 13.405,
+   "after": 4.684
+  },
+  {
+   "id": "R09",
+   "type": "READ",
+   "before": 23.316,
+   "after": 7.346
+  },
+  {
+   "id": "R10",
+   "type": "READ",
+   "before": 0.359,
+   "after": 0.505
+  },
+  {
+   "id": "R11",
+   "type": "READ",
+   "before": 19.105,
+   "after": 0.467
+  },
+  {
+   "id": "R12",
+   "type": "READ",
+   "before": 17.338,
+   "after": 18.178
+  },
+  {
+   "id": "R13",
+   "type": "READ",
+   "before": 18.363,
+   "after": 0.973
+  },
+  {
+   "id": "R14",
+   "type": "READ",
+   "before": 22.32,
+   "after": 14.553
+  },
+  {
+   "id": "R15",
+   "type": "READ",
+   "before": 18.024,
+   "after": 20.374
+  },
+  {
+   "id": "R16",
+   "type": "READ",
+   "before": 0.5,
+   "after": 0.555
+  },
+  {
+   "id": "R17",
+   "type": "READ",
+   "before": 37.212,
+   "after": 21.113
+  },
+  {
+   "id": "R18",
+   "type": "READ",
+   "before": 19.763,
+   "after": 12.134
+  },
+  {
+   "id": "R19",
+   "type": "READ",
+   "before": 9226.675,
+   "after": 6.336
+  },
+  {
+   "id": "R20",
+   "type": "READ",
+   "before": 13.571,
+   "after": 1.478
+  },
+  {
+   "id": "R21",
+   "type": "READ",
+   "before": 14.521,
+   "after": 13.17
+  },
+  {
+   "id": "R22",
+   "type": "READ",
+   "before": 36.063,
+   "after": 9.156
+  },
+  {
+   "id": "R23",
+   "type": "READ",
+   "before": 2.158,
+   "after": 0.185
+  },
+  {
+   "id": "R24",
+   "type": "READ",
+   "before": 0.428,
+   "after": 0.303
+  },
+  {
+   "id": "R25",
+   "type": "READ",
+   "before": 46.233,
+   "after": 86.77
+  },
+  {
+   "id": "W01",
+   "type": "WRITE",
+   "before": 0.457,
+   "after": 1.258
+  },
+  {
+   "id": "W02",
+   "type": "WRITE",
+   "before": 1.008,
+   "after": 0.428
+  },
+  {
+   "id": "W03",
+   "type": "WRITE",
+   "before": 2.146,
+   "after": 1.613
+  },
+  {
+   "id": "W04",
+   "type": "WRITE",
+   "before": 65.232,
+   "after": 546.646
+  },
+  {
+   "id": "W05",
+   "type": "WRITE",
+   "before": 9.573,
+   "after": 0.38
+  }
+ ]
+}

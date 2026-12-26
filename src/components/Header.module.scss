@@ -1,0 +1,28 @@
+@use "tokens" as *;
+
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 10; color: var(--ink);
+  transition: transform var(--base) var(--ease-out);
+  &[data-solid] { background: var(--bg); }
+  &[data-hidden]:not(:focus-within) { transform: translateY(-100%); }
+}
+.inside { @include wrap; display: flex; align-items: center; justify-content: space-between; min-height: 72px; @include desktop { min-height: 88px; } }
+.name { @include ui-type; font-weight: 700; font-size: 1.125rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.nav { display: none; align-items: center; gap: 28px; @include desktop { display: flex; } a[aria-current] { background-size: 100% 2px; } }
+.toggle { @include ui-type; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; @include desktop { display: none; } }
+
+/* The trace, running down the edge as the page scrolls. */
+.thread {
+  position: fixed; inset: 0 0 0 auto; width: 5px; z-index: 9; pointer-events: none;
+  > div { height: 100%; transform: scaleY(0); transform-origin: top; background: linear-gradient(90deg, var(--petrol) 1.5px, var(--trace) 1.5px); }
+}
+
+.sheet {
+  width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 14px var(--side) var(--s5);
+  background: var(--bg); color: var(--ink); flex-direction: column;
+  &[open] { display: flex; }
+  &::backdrop { background: none; }
+  > .toggle { align-self: flex-end; }
+  nav { margin: auto 0; display: grid; gap: var(--s3); }
+  nav a { @include scene-type; min-height: 60px; }
+}
