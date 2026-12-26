@@ -134,4 +134,4 @@
 /* Contact */
 .contact { min-height: 110vh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 5vh, 52px); padding: 20vh var(--side) clamp(48px, 9vh, 100px); h2 { @include display; font-size: clamp(5rem, 19vw, 22rem); line-height: 0.82; letter-spacing: -0.06em; margin-left: -0.05em; } }
 .email a { @include section-type; font-size: clamp(1.4rem, 3.6vw, 4rem); text-decoration: none; background: linear-gradient(var(--trace), var(--trace)) no-repeat 0 100% / 100% 1px; padding-bottom: 8px; transition: color var(--quick) linear; @include hover { color: var(--trace); } }
-.reach { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+.reach { @media (max-width: 639px) { > :global(.button) { width: 100%; } } display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }

@@ -22,7 +22,7 @@ export function HomeMotion() {
     { shape: "approve", start: within("gate", 0), end: within("gate", 1), glints: 3.4, wide: { x: 0.02, y: -0.04, size: 1.12, tilt: 0.1 }, tall: { y: 0, size: 0.62 }, light: 1 },
     { shape: "network", start: within("metro", 0), end: within("metro", 1.05), glints: 2.4, wide: { x: 0.12, y: -0.12, size: 1.5, tilt: 0.72, spin: 0.05 }, tall: { x: 0, y: -0.05, size: 0.78 }, light: 1.3 },
     { shape: "braid", start: top('[data-scene="team"]', -0.1), end: top('[data-scene="team"]', 0.8), glints: 1.6, wide: { y: 0.1, size: 1.2, tilt: 0.2, roll: -0.08 }, tall: { y: 0.2, size: 0.8 }, light: 0.8 },
-    { shape: "knot", start: top('[data-scene="how"]', -0.3), end: top('[data-scene="how"]', 0.4), glints: 1.4, wide: { x: 0.68, y: 0.12, size: 1.1, tilt: 0.35, spin: 0.14 }, tall: { x: 0.3, y: 0.1, size: 0.75 }, light: 0.5 },
+    { shape: "knot", start: top('[data-scene="how"]', -0.3), end: top('[data-scene="how"]', 0.4), glints: 1.4, wide: { x: 0.8, y: 0.16, size: 0.95, tilt: 0.35, spin: 0.14 }, tall: { x: 0.3, y: 0.1, size: 0.75 }, light: 0.3 },
     { shape: "current", start: top('[data-scene="journey"]', -0.1), end: top('[data-scene="contact"]', -0.95), glints: 2, wide: { y: -0.72, size: 1.25, tilt: 0.1 }, tall: { y: 0, size: 0.8, roll: 1.4 }, light: 0.5 },
     { shape: "medusa", start: top('[data-scene="contact"]', 0), end: () => 1e7, pulse: 1.2, light: 1.15, wide: { x: 0.5, y: 0.22, size: 1.15, tilt: 0.3, roll: -0.35, spin: 0.08 }, tall: { x: 0.25, y: 0.34, size: 0.66 } },
   ]);
