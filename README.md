@@ -22,8 +22,8 @@ npm run dev
 ## Where things are
 
 - `src/content`: all the text and project details
-- `src/lib/strands`: the drawing that runs through every page
+- `src/lib/deep`: the 3D drawing that runs behind every page
 - `src/components/home`: the scenes on the home page
 - `src/components/work`: the project pages
 - `data`: the benchmark results and metro network that the drawings use
-- `scripts/build-stills.ts`: draws the still versions, for visitors who have motion or JavaScript off
+- `public/stills`: finished pictures of the drawing, for visitors who have motion or JavaScript off

@@ -49,20 +49,24 @@ export const skills = [
   { group: "Tried in one project", items: ["Java for Android", "TensorFlow", "scikit-learn"] },
 ];
 
-type Shot = { src: string; alt: string; caption: string; width: number; height: number };
-export const journey: { when: string; what: string; text: string; shot?: Shot }[] = [
+export const builds = [
+  { what: "Movie Explorer", when: "March to April 2026", with: "JavaScript", text: "A film search with filters, favourites and offline support.", shot: { src: "/images/journey/movie-explorer-02-dark.webp", alt: "Movie Explorer in dark mode, showing a grid of film posters from a search", note: "Film posters belong to their studios." } },
+  { what: "PathForge", when: "May 2026", with: "React, in a team", text: "I built the footer, the feature cards and the dashboard's navigation bar.", shot: { src: "/images/journey/pathforge-feature-cards.webp", alt: "Feature cards from the PathForge landing page", note: "The feature cards I built." } },
+  { what: "Cats or dogs", when: "July 2026", with: "Python, TensorFlow", text: "A small model that got 77% of 5,000 unseen photos right, and 99.1% of the ones it had trained on. It memorised more than it learned." },
+  { what: "One website, on a TV", when: "December 2026", with: "Java, Android TV", text: "An app that opens one chosen website full screen, controlled by the TV remote." },
+];
+
+export const journey: { when: string; what: string; text: string }[] = [
   { when: "September to December 2025", what: "First pages", text: "First Git exercises, HTML and CSS pages, and a first static site." },
   {
     when: "March to April 2026",
     what: "Movie Explorer",
     text: "A film search in plain JavaScript, with filters, favourites and offline support.",
-    shot: { src: "/images/journey/movie-explorer-02-dark.webp", alt: "Movie Explorer in dark mode, showing a grid of film posters from a search", caption: "Movie Explorer in dark mode. Film posters belong to their studios.", width: 2880, height: 1800 },
   },
   {
     when: "May 2026",
     what: "PathForge",
     text: "My first React work in a team. I built the footer, the feature cards and the dashboard's navigation bar.",
-    shot: { src: "/images/journey/pathforge-feature-cards.webp", alt: "Feature cards from the PathForge landing page", caption: "The feature cards I built for PathForge.", width: 2880, height: 1800 },
   },
   {
     when: "July 2026",

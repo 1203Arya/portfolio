@@ -1,4 +1,2 @@
 @use "tokens" as *;
-.switch { @include ui-type; min-height: 44px; min-width: 6.6em; text-align: left; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 5px; @include hover { text-decoration-style: solid; } }
-/* Without JavaScript the switch can do nothing. */
-:global(html:not([data-motion])) .switch { display: none; }
+.switch { @include note-type; min-height: 44px; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; @include hover { color: var(--ink); } }

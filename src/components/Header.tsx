@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowDownRight, Menu, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -32,11 +32,6 @@ export function Header() {
         last = y;
       }
       el.toggleAttribute("data-solid", y > 80);
-      const under = [...document.querySelectorAll("main [data-under]")].some((s) => {
-        const r = s.getBoundingClientRect();
-        return r.top <= 40 && r.bottom > 40;
-      });
-      el.toggleAttribute("data-under", under);
       const room = document.documentElement.scrollHeight - window.innerHeight;
       thread.current!.style.transform = `scaleY(${room > 0 ? Math.min(1, y / room) : 0})`;
       let found = "";
@@ -73,8 +68,8 @@ export function Header() {
         <div className={css.inside}>
           <Go href="/" className={css.name}>{person.name}</Go>
           <nav aria-label="Main" className={css.nav}>
-            {menu.map((item) => link(item))}
-            <MotionSwitch />
+            {menu.filter((item) => item.label !== "Contact").map((item) => link(item))}
+            <Go href="/#contact" className="button gold">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
           </nav>
           <button type="button" className={css.toggle} onClick={show} aria-haspopup="dialog">
             Menu <Menu size={20} aria-hidden="true" />
@@ -82,7 +77,7 @@ export function Header() {
         </div>
       </header>
       <div className={css.thread} aria-hidden="true"><div ref={thread} /></div>
-      <dialog ref={dialog} className={css.sheet} aria-label="Menu" onClose={() => setOpen(false)} data-under="" hidden={!open}>
+      <dialog ref={dialog} className={css.sheet} aria-label="Menu" onClose={() => setOpen(false)} hidden={!open}>
         <button type="button" className={css.toggle} onClick={hide}>
           Close <X size={20} aria-hidden="true" />
         </button>

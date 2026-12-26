@@ -25,5 +25,5 @@ export const projectData = (p: Project) => ({
   url: `${siteUrl}/work/${p.slug}`,
   [p.team.startsWith("Independent") ? "author" : "contributor"]: author,
   ...(p.repo ? { codeRepository: p.repo } : {}),
-  image: `${siteUrl}/og/${p.slug}.png`,
+  image: `${siteUrl}/og/${p.slug}.jpg`,
 });

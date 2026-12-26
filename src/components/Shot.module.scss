@@ -1,3 +1,3 @@
 @use "tokens" as *;
-.shot { position: relative; z-index: 2; figcaption { @include note-type; margin-top: var(--s2); } }
-.frame { border: 1px solid var(--petrol); background: var(--petrol); img { width: 100%; height: auto; } }
+.shot { perspective: 1600px; figcaption { @include note-type; color: var(--soft); margin-top: 12px; } }
+.frame { overflow: hidden; border: 1px solid rgb(180 230 230 / 0.22); border-radius: 4px; background: var(--deep); box-shadow: 0 60px 120px -50px #000, 0 0 100px -30px rgb(50 170 180 / 0.35); img { width: 100%; height: auto; } }

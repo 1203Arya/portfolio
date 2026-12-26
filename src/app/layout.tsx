@@ -14,10 +14,10 @@ export const metadata: Metadata = {
   title: { default: `${person.name}, ${person.title.replace(/^A/, "a")}`, template: `%s, ${person.name}` },
   description,
   authors: [{ name: person.name, url: siteUrl }],
-  openGraph: { type: "website", siteName: person.name, locale: "en_IN", images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "Aryaman, drawn in fine horizontal lines that fall below the surface" }] },
+  openGraph: { type: "website", siteName: person.name, locale: "en_IN", images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: "Aryaman Sharma, over a glowing form made of fine threads in dark water" }] },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#e8eeeb", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#03090c", width: "device-width", initialScale: 1 };
 
 // Runs before the first paint, so the page never starts in the wrong mode.
 const boot = `try{var d=document.documentElement,m=localStorage.getItem("motion");d.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.WebGL2RenderingContext?"off":"on")}catch(e){d.dataset.motion="off"}`;

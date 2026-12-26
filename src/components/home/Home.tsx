@@ -1,145 +1,149 @@
+import { ArrowDown, ArrowDownRight, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { journey, person, skills } from "@/content/site";
+import type { CSSProperties, ReactNode } from "react";
 import { project } from "@/content/projects";
+import { journey, person, skills } from "@/content/site";
 import { Go, Out } from "../Go";
-import { Shot } from "../Shot";
-import { Still } from "../Still";
+import { Builds } from "./Builds";
 import { CopyEmail } from "./CopyEmail";
-import { GateButtons } from "./GateButtons";
+import { Gate } from "./Gate";
 import css from "./Home.module.scss";
 import { HomeMotion } from "./HomeMotion";
 import { Network } from "./Network";
+import { Queries } from "./Queries";
 import { Statements } from "./Statements";
-import { Team } from "./Team";
-import { Zoom } from "./Zoom";
 
-function Strip({ slug, right, children }: { slug: string; right?: boolean; children?: ReactNode }) {
+const Letters = ({ word, from = 0 }: { word: string; from?: number }) => (
+  <>
+    <span className="sr">{word}</span>
+    <span aria-hidden="true" className={css.word}>
+      {[...word].map((c, i) => <span key={i}><i style={{ "--i": i + from } as CSSProperties}>{c}</i></span>)}
+    </span>
+  </>
+);
+
+/** What the project is, beside its scene. */
+function Story({ slug, side, children }: { slug: string; side?: "right"; children?: ReactNode }) {
   const p = project(slug)!;
   return (
-    <div className={css.strip} data-strip="" data-right={right || undefined}>
-      <div data-quiet="">
+    <div className={css.story} data-story="" data-side={side}>
+      <div className={css.telling} data-rise="">
         <h3>{p.name}</h3>
         <p className={css.meta}>{p.when}. {p.team}.</p>
-        <p className={css.copy}>{p.copy}</p>
-        <Go href={`/work/${slug}`} className="link ruled">Read the full story<span className="sr"> of {p.name}</span></Go>
+        <p>{p.copy}</p>
+        <ul className={css.stack} aria-label="Built with">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+        <Go href={`/work/${slug}`} className="button" data-magnet="">Read the full story<span className="sr"> of {p.name}</span><ArrowRight size={18} aria-hidden="true" /></Go>
       </div>
       {children}
     </div>
   );
 }
 
+/** A real screenshot that opens the project, and leans towards the pointer. */
+function Window({ slug, src, alt, caption, className = "" }: { slug: string; src: string; alt: string; caption: string; className?: string }) {
+  return (
+    <figure className={`${css.window} ${className}`} data-window="">
+      <Go href={`/work/${slug}`} data-tilt="" tabIndex={-1} aria-hidden="true">
+        <span className={css.glass}><Image src={src} alt="" width={2880} height={1800} sizes="(min-width: 1024px) 60vw, 94vw" /></span>
+        <span className={css.open}><ArrowRight size={24} /></span>
+      </Go>
+      <figcaption><span className="sr">{alt}. </span>{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function Home() {
   return (
-    <main id="main">
+    <main id="main" className={css.home}>
       <HomeMotion />
 
-      {/* 1. Surface */}
-      <div className={css.opening}>
-        <section className={css.hero} data-hero="" aria-label="Introduction">
-          <div className={css.field} data-field="">
-            <h1 className={css.name} tabIndex={-1}>
-              <span data-name="">Aryaman</span> <span className="sr">Sharma</span>
-            </h1>
-          </div>
-          <p className={css.role}>{person.role}</p>
-        </section>
-
-        {/* 2. Going under */}
-        <section className={css.under} data-under="" data-scene="under" aria-labelledby="under-title">
-          <div className={css.pin}>
-            <div className={`${css.frame} ${css.underFrame}`} data-frame="">
-              <div className={css.underText}>
-                <h2 id="under-title" className={css.headline} data-quiet="">
-                  {person.headline.map((l) => <span key={l}>{l} </span>)}
-                </h2>
-                <p className={`${css.cue} cue-out`} aria-hidden="true">Scroll to go under</p>
-                <p className={css.intro} data-intro="" data-quiet="">{person.intro}</p>
-              </div>
-              <div className={css.rope} data-stage=""><Still name="fall" /></div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* 3. The slow query */}
-      <section id="work" className={css.scene} data-under="" data-scene="query" data-menu="Work" aria-labelledby="query-title">
-        <div className={css.pin} style={{ "--screens": 3.4 } as React.CSSProperties}>
-          <div className={`${css.frame} ${css.queryFrame}`} data-frame="">
-            <h2 id="query-title" className="sr">One query, from 9,226.7 to 6.3 milliseconds</h2>
-            <div className={css.figures} data-quiet="">
-              <p className={css.before}><b>9,226.7</b><span>milliseconds before</span></p>
-              <p className={css.after}><b>6.3</b><span>milliseconds after</span></p>
-              <p className={css.live} aria-hidden="true"><b data-number="">9,226.7</b><span data-unit="">milliseconds before</span></p>
-              <p className={css.aside}>All 30 benchmark queries, drawn to one scale. Marks are at least 2 px wide so that you can see the short ones.</p>
-            </div>
-            <div className={css.bars} data-stage="">
-              <Still name="queries" />
-              <p className={css.ghost} style={{ top: `${(18.5 / 30) * 100}%` }} data-ghost="">Where it was before.</p>
-              <p className={css.slower} style={{ top: `${(24.5 / 30) * 100}%` }} data-slower=""><span>This read got slower:</span> 46 ms to 87 ms</p>
-              <p className={css.slower} style={{ top: `${(28.5 / 30) * 100}%` }} data-slower="" data-wide=""><span>This bulk update got slower:</span> 65 ms to 547 ms</p>
-            </div>
-            <div className={css.scale} data-quiet="">
-              <Zoom />
-              <p>Team coursework, four people. The optimisation was my part. A few others slowed by about 2 ms or less.</p>
-            </div>
+      <section className={css.hero} data-scene="hero" aria-label="Introduction">
+        <h1 className={css.name} tabIndex={-1}>
+          <Letters word="Aryaman" /> <Letters word="Sharma" from={4} />
+        </h1>
+        <div className={css.lead}>
+          <p>{person.role}</p>
+          <div className={css.actions}>
+            <Go href="/#work" className="button gold" data-magnet="">See the work <ArrowDown size={18} aria-hidden="true" /></Go>
+            <Go href="/#contact" className="link">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
           </div>
         </div>
-        <Strip slug="property-search-database" right />
       </section>
 
-      {/* 4. The gate */}
-      <section className={css.scene} data-under="" data-scene="gate" aria-labelledby="gate-title">
-        <div className={css.pin} style={{ "--screens": 2.4 } as React.CSSProperties}>
-          <div className={`${css.frame} ${css.gateFrame}`} data-frame="">
-            <h2 id="gate-title" className={css.headline} data-lines="" data-quiet="">It waits for my&nbsp;answer.</h2>
-            <div className={css.gateStage} data-stage="">
-              <Still name="gate" />
-              <div className={css.phone} data-phone="">
-                <Image src="/images/work/desktop-control-03-queue.webp" alt="Desktop Control on a phone, with three requests waiting for an answer" width={1170} height={2364} sizes="(min-width: 1024px) 300px, 45vw" />
-              </div>
+      <section className={css.under} data-scene="under" aria-labelledby="under-title">
+        <div className={css.underText}>
+          <h2 id="under-title" className={css.big} data-blur="">{person.headline.map((l) => <span key={l}>{l} </span>)}</h2>
+          <p className={css.intro} data-words="" data-story-tall="">{person.intro}</p>
+        </div>
+      </section>
+
+      <section id="work" data-menu="Work" aria-labelledby="query-title">
+        <p className="label"><span>The work</span><span>Four projects from 2026</span></p>
+        <div className={css.pin} data-pin="query" style={{ "--screens": 2.6 } as CSSProperties}>
+          <div className={css.frame}><Queries /></div>
+        </div>
+        <Story slug="property-search-database" side="right">
+          <p className={css.pull} data-blur="">Nine seconds, down to six milliseconds.</p>
+        </Story>
+      </section>
+
+      <section aria-labelledby="gate-title">
+        <div className={css.pin} data-pin="gate" style={{ "--screens": 2.2 } as CSSProperties}>
+          <div className={`${css.frame} ${css.gate}`}>
+            <h2 id="gate-title" className={css.big} data-blur="">It waits for my&nbsp;answer.</h2>
+            <div className={css.phone} data-phone="">
+              <div><Image src="/images/work/desktop-control-03-queue.webp" alt="Desktop Control on a phone, with three requests waiting for an answer" width={1170} height={2364} sizes="(min-width: 1024px) 340px, 50vw" /></div>
             </div>
-            <GateButtons />
+            <Gate />
           </div>
         </div>
-        <Strip slug="desktop-control" />
+        <Story slug="desktop-control" />
       </section>
 
-      {/* 5. The metro */}
-      <section className={css.scene} data-under="" data-scene="metro" aria-labelledby="metro-title">
-        <div className={css.pin} style={{ "--screens": 2.6 } as React.CSSProperties}>
-          <div className={`${css.frame} ${css.metroFrame}`} data-frame="">
-            <h2 id="metro-title" className={css.headline} data-lines="" data-quiet="">A whole metro, running on a&nbsp;laptop.</h2>
-            <Network><Still name="metro" /></Network>
-            <p className={css.notice} data-quiet="">Simulated. Independent student project, not affiliated with DMRC.</p>
+      <section aria-labelledby="metro-title">
+        <div className={css.pin} data-pin="metro" style={{ "--screens": 2.2 } as CSSProperties}>
+          <div className={`${css.frame} ${css.metro}`}>
+            <h2 id="metro-title" className={css.big} data-blur="">A whole metro, running on a&nbsp;laptop.</h2>
+            <Network />
           </div>
         </div>
-        <Strip slug="delhi-metro-digital-twin">
-          <Shot src="/images/work/metro-01-live-map.webp" alt="Map of Delhi with coloured metro lines and markers for simulated trains" caption="Simulated trains, not live metro data. Map © OpenStreetMap contributors, © CARTO." sizes="(min-width: 1024px) 50vw, 92vw" />
-        </Strip>
+        <Window slug="delhi-metro-digital-twin" className={css.wide} src="/images/work/metro-01-live-map.webp" alt="Map of Delhi with coloured metro lines and markers for simulated trains" caption="Simulated trains, not live metro data. Map © OpenStreetMap contributors, © CARTO." />
+        <Story slug="delhi-metro-digital-twin" side="right">
+          <dl className={css.facts} data-rise="">
+            <div><dt>lines</dt><dd>12</dd></div>
+            <div><dt>station entries</dt><dd>282</dd></div>
+            <div><dt>the build run that passed</dt><dd>20</dd></div>
+          </dl>
+        </Story>
       </section>
 
-      {/* 6. Four strands */}
-      <section className={css.scene} data-scene="team" aria-labelledby="team-title">
-        <div className={css.pin} style={{ "--screens": 2 } as React.CSSProperties}>
-          <div className={`${css.frame} ${css.teamFrame}`} data-frame="">
-            <h2 id="team-title" className={css.headline} data-lines="" data-quiet="">Four people, one app.</h2>
-            <Team><Still name="weave" /></Team>
-            <div className={css.app} data-app="">
-              <Shot src="/images/work/hppning-01-home.webp" alt="Hppning home page, with sample events beside the headline" caption="Hppning, November 2026. Sample events." sizes="(min-width: 1024px) 52vw, 92vw" />
-            </div>
-          </div>
+      <section className={css.team} data-scene="team" aria-labelledby="team-title">
+        <h2 id="team-title" className={css.big} data-blur="">Four people, one app.</h2>
+        <div className={css.pair}>
+          <Window slug="hppning" src="/images/work/hppning-01-home.webp" alt="Hppning home page, with sample events beside the headline" caption="Hppning, the home page. Sample events." />
+          <Window slug="hppning" src="/images/work/hppning-08-registrations.webp" alt="My registrations page, listing events the user has registered for" caption="My registrations, the page I built. Sample events." />
         </div>
-        <Strip slug="hppning" right>
-          <Shot src="/images/work/hppning-08-registrations.webp" alt="My registrations page, listing events the user has registered for" caption="My registrations, the page I built. Sample events." sizes="(min-width: 1024px) 50vw, 92vw" />
-        </Strip>
+        <Story slug="hppning">
+          <ul className={css.people} aria-label="Who did what" data-rise="">
+            <li data-me=""><b>Aryaman</b> Web pages, My registrations, and the code connecting them to the API</li>
+            <li><b>3utkarsh</b> The registrations API</li>
+            <li><b>ayanahmad77</b> The event page</li>
+            <li><b>Sayed Al Amaan Zaidi</b> Setting up the app</li>
+          </ul>
+        </Story>
       </section>
 
-      {/* 7. How I work */}
+      <section className={css.plain} data-story="" aria-labelledby="builds-title">
+        <p className="label"><span>Smaller builds</span><span>What I made along the way</span></p>
+        <h2 id="builds-title" className="sr">Smaller builds</h2>
+        <Builds />
+      </section>
+
       <section id="how" className={css.plain} data-scene="how" data-menu="How I work" aria-labelledby="how-title">
-        <h2 id="how-title" className={css.headline} data-lines="" data-quiet="">How I work</h2>
+        <p className="label"><span>How I work</span><span>With the evidence</span></p>
+        <h2 id="how-title" className="sr">How I work</h2>
         <Statements />
-        <div className={css.skills}>
+        <div className={css.skills} data-story="" data-rise="">
           {skills.map((s) => (
             <div key={s.group}>
               <h3>{s.group}</h3>
@@ -149,27 +153,27 @@ export function Home() {
         </div>
       </section>
 
-      {/* 8. Journey */}
-      <section id="journey" className={css.plain} data-scene="journey" data-menu="Journey" aria-labelledby="journey-title">
-        <h2 id="journey-title" className={css.headline} data-lines="" data-quiet="">Journey</h2>
-        <ol className={css.journey} data-spine="">
-          {journey.map((j) => (
-            <li key={j.what} data-entry="">
-              <p className={css.when}>{j.when}</p>
-              <h3>{j.what}</h3>
-              <p>{j.text}</p>
-              {j.shot && <Shot {...j.shot} sizes="(min-width: 1024px) 420px, 80vw" />}
-            </li>
-          ))}
-        </ol>
+      <section id="journey" className={css.journey} data-scene="journey" data-menu="Journey" aria-labelledby="journey-title">
+        <div className={css.rail} data-rail="">
+          <div className={css.track} data-track="">
+            <h2 id="journey-title" className={css.big} data-blur="">Sixteen months, so&nbsp;far.</h2>
+            <ol data-story-tall="">
+              {journey.map((j) => (
+                <li key={j.what} data-entry="">
+                  <p className={css.when}>{j.when}</p>
+                  <h3>{j.what}</h3>
+                  <p>{j.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
-      {/* 9. Contact */}
       <section id="contact" className={css.contact} data-scene="contact" data-menu="Contact" aria-labelledby="contact-title">
-        <div className={css.gather}><Still name="gather" /></div>
-        <h2 id="contact-title" className={css.headline} data-lines="" data-quiet="">Say hello.</h2>
-        <p className={css.email} data-quiet=""><a href={`mailto:${person.email}`} data-email="">{person.email.split("@")[0]}<wbr />@{person.email.split("@")[1]}</a></p>
-        <div className={css.reach} data-quiet="">
+        <h2 id="contact-title" data-blur="">Say hello.</h2>
+        <p className={css.email}><a href={`mailto:${person.email}`}>{person.email.split("@")[0]}<wbr />@{person.email.split("@")[1]}</a></p>
+        <div className={css.reach}>
           <CopyEmail />
           <Out href={person.github}>GitHub</Out>
           <Out href={person.linkedin}>LinkedIn</Out>

@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Live } from "@/lib/live";
-import type { Page } from "@/lib/strands/engine";
+import type { Stop } from "@/lib/deep/engine";
 
 type Value = { live: Live | null; motion: boolean; setMotion: (on: boolean) => void; go: (href: string) => void };
 const Context = createContext<Value | null>(null);
@@ -49,7 +49,7 @@ export function Stage({ children }: { children: ReactNode }) {
     let cancelled = false;
     // A WebGL context can't be reused once it is released, so each start gets a new canvas.
     const el = document.createElement("canvas");
-    el.className = "strands";
+    el.className = "deep";
     canvas.current.append(el);
     const begin = async () => {
       try {
@@ -63,11 +63,11 @@ export function Stage({ children }: { children: ReactNode }) {
         if (!cancelled) apply(false);
       }
     };
-    const id = requestAnimationFrame(() => setTimeout(begin, 0));
+    const id = requestAnimationFrame(() => setTimeout(begin, window.innerWidth < 1024 ? 250 : 0));
     return () => {
       cancelled = true;
       cancelAnimationFrame(id);
-      delete root().dataset.strands;
+      delete root().dataset.deep;
       setLive(null);
       // Let scenes undo their timelines before the engine goes.
       queueMicrotask(() => {
@@ -128,7 +128,7 @@ export function Stage({ children }: { children: ReactNode }) {
       history.replaceState({ ...history.state, leftAt: window.scrollY }, "");
       if (!live) return router.push(href);
       root().dataset.leaving = "";
-      live.gsap.to(live.strands.line, { v: 1, duration: 0.42, ease: "strand", overwrite: true, onComplete: () => router.push(href) });
+      live.gsap.to(live.deep.leave, { v: 1, duration: 0.5, ease: "power2.in", overwrite: true, onComplete: () => router.push(href) });
     },
     [live, router],
   );
@@ -169,21 +169,19 @@ export function useLive(run: (live: Live) => void | (() => void)) {
   }, [live]);
 }
 
-/** Hand a page's drawings to the shared canvas. */
-export function useStrands(page: () => Page) {
+/** Hand a page's shapes to the shared canvas. */
+export function useDeep(page: () => Stop[]) {
   useLive((live) => {
-    const { strands, gsap, lenis } = live;
-    const p = page();
-    // Parts of the layout depend on this, so set it before anything is measured.
-    root().dataset.strands = "on";
+    const { deep, gsap, lenis } = live;
+    root().dataset.deep = "on";
     lenis?.resize();
-    strands.setPage(p);
+    deep.setPage(page());
     if (live.seen) {
-      strands.reveal.v = 1;
+      deep.born.v = 1;
       lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
-      gsap.fromTo(strands.line, { v: 1 }, { v: 0, duration: 0.48, ease: "strand", overwrite: true });
-    }
+      gsap.fromTo(deep.leave, { v: 1 }, { v: 0, duration: 0.9, ease: "power3.out", overwrite: true });
+    } else gsap.to(deep.born, { v: 1, duration: 1.5, ease: "power2.out" });
     live.seen = true;
-    return () => strands.setPage(null);
+    return () => deep.setPage(null);
   });
 }

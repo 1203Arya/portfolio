@@ -10,9 +10,6 @@ export type Project = {
   /** Approved copy. Ask Aryaman before changing it. */
   copy: string;
   summary: string;
-  still: string;
-  /** What the drawing shows, where that needs saying. */
-  drawn?: string;
   repo?: string;
   notice?: string;
   sections: Section[];
@@ -31,8 +28,6 @@ export const projects: Project[] = [
     stack: ["PostgreSQL", "SQL"],
     summary: "How one PostgreSQL query went from 9,226.7 ms to 6.3 ms, and which queries got slower.",
     copy: "One search took 9,226.7 milliseconds because it kept repeating the same nested lookups. I rewrote them as a join and added an index, and it finished in 6.3. Another query returned nothing when it should have found 120 rows, because of how SQL handles empty values. I fixed that too. Not everything got faster: one bulk update went from 65 to 547 milliseconds, and that's in the report. This was coursework by a team of four, and the optimisation was my part.",
-    still: "queries-mist",
-    drawn: "All 30 queries before the work, on one scale. The long one took 9,226.7 ms.",
     sections: [
       { id: "problem", title: "The problem", body: ["We had a property search database in PostgreSQL and 30 queries to benchmark it with. Most took a few milliseconds. One took more than nine seconds, because it ran the same nested subqueries again and again."] },
       { id: "my-part", title: "My part", body: ["I did the optimisation phase: the indexes, the query rewrites, the benchmarks and the report. For the slow query I replaced the nested subqueries with a join and added an index.", "Timing each query before and after also turned up a bug. One returned 0 rows when it should have returned 120, because of how SQL treats NULL, its marker for an empty value. The rewrite fixed it."] },
@@ -50,7 +45,6 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "WebSockets", "Next.js"],
     summary: "A prototype for approving or denying an AI coding assistant's actions from a phone.",
     copy: "When my AI coding assistant wants to run something, it stops and asks my phone. If I press Deny, the command doesn't run. It's a prototype for a home network and has no login yet, so I wouldn't put it on the open internet.",
-    still: "gate-mist",
     sections: [
       { id: "problem", title: "The problem", body: ["An AI coding assistant can run commands on a laptop. I wanted to approve or deny each one from my phone."] },
       {
@@ -76,7 +70,6 @@ export const projects: Project[] = [
     stack: ["FastAPI", "Next.js", "PostgreSQL with PostGIS", "Redis", "scikit-learn", "Docker"],
     summary: "Simulated trains and passengers on 12 Delhi Metro lines, drawn on a map.",
     copy: "Trains and passengers, simulated across 12 lines and drawn on a map. The build pipeline failed again and again before run 20 finally passed. I also worked on predicting delays and demand, using data I generated, but that part isn't connected to the app yet. It's an independent student project, not affiliated with DMRC.",
-    still: "metro-mist",
     notice: "Independent student project, not affiliated with DMRC.",
     sections: [
       { id: "problem", title: "The problem", body: ["I wanted to simulate trains and passengers moving around the Delhi Metro, and watch it happen on a map. The network has 12 lines and 282 station entries."] },
@@ -104,7 +97,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "CSS"],
     summary: "An events app by a team of four. I redesigned the web pages and connected them to registrations.",
     copy: "Four of us built an events app. I redesigned the web pages, twice, and built the page that lists what you've registered for. I also wrote the code that connects the website to registrations. 3utkarsh built the API behind it, ayanahmad77 built the event page that uses it, and Sayed Al Amaan Zaidi set up the app.",
-    still: "weave-wide",
     repo: "https://github.com/amaan1114/Hppning",
     sections: [
       { id: "problem", title: "The problem", body: ["We were building an app where people can create events, find them and register. My job was mostly the part you see."], figures: [shot("hppning-01-home", "Hppning home page with the headline Good things happen when we show up", "The home page.")] },

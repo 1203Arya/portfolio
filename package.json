@@ -7,9 +7,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "stills": "node scripts/build-stills.ts",
     "dev": "next dev",
-    "build": "npm run stills && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"

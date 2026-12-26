@@ -1,2 +1,2 @@
 @use "tokens" as *;
-.footer { @include wrap; @include ui-type; position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-block: 20px 28px; p { font-weight: 700; margin-right: auto; } }
+.footer { @include wrap; @include note-type; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: var(--s4) var(--s4); color: var(--soft); position: relative; > p { flex: 1 1 100%; } @include tablet { > p { flex: 1; } } a { font-size: 0.875rem; } }

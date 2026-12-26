@@ -1,25 +1,30 @@
 @use "tokens" as *;
 
-.bar {
-  position: fixed; inset: 0 0 auto; z-index: 10; color: var(--ink);
-  transition: transform var(--base) var(--ease-out);
-  &[data-solid] { background: var(--bg); }
-  &[data-hidden]:not(:focus-within) { transform: translateY(-100%); }
+.bar { position: fixed; inset: 12px 0 auto; z-index: 10; transition: transform var(--base) var(--ease-out); &[data-hidden]:not(:focus-within) { transform: translateY(calc(-100% - 14px)); } }
+.inside {
+  display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-inline: 12px; padding: 0 8px 0 20px; border: 1px solid transparent; border-radius: 3px;
+  transition: background var(--base) linear, border-color var(--base) linear;
+  .bar[data-solid] & { background: rgb(4 15 19 / 0.72); border-color: var(--line); backdrop-filter: blur(18px) saturate(1.4); }
+  @include tablet { margin-inline: 32px; padding-left: 24px; }
+  @include desktop { margin-inline: 40px; min-height: 68px; }
 }
-.inside { @include wrap; display: flex; align-items: center; justify-content: space-between; min-height: 72px; @include desktop { min-height: 88px; } }
-.name { @include ui-type; font-weight: 700; font-size: 1.125rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.nav { display: none; align-items: center; gap: 28px; @include desktop { display: flex; } a[aria-current] { background-size: 100% 2px; } }
-.toggle { @include ui-type; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; @include desktop { display: none; } }
+.name { font-family: var(--serif); font-size: 1.375rem; letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.nav {
+  display: none; align-items: center; gap: 32px; @include desktop { display: flex; }
+  > a:not(:global(.button)) { font-size: 0.9375rem; color: var(--soft); transition: color var(--quick) linear, background-size var(--base) var(--ease-out); @include hover { color: var(--ink); } &[aria-current] { color: var(--ink); background-size: 100% 2px; } }
+  :global(.button) { min-height: 48px; }
+}
+.toggle { @include ui-type; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 12px; @include desktop { display: none; } }
 
 /* The trace, running down the edge as the page scrolls. */
 .thread {
-  position: fixed; inset: 0 0 0 auto; width: 5px; z-index: 9; pointer-events: none;
-  > div { height: 100%; transform: scaleY(0); transform-origin: top; background: linear-gradient(90deg, var(--petrol) 1.5px, var(--trace) 1.5px); }
+  position: fixed; inset: 0 0 0 auto; width: 2px; z-index: 9; pointer-events: none;
+  > div { height: 100%; transform: scaleY(0); transform-origin: top; background: var(--trace); box-shadow: 0 0 14px var(--trace); }
 }
 
 .sheet {
-  width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 14px var(--side) var(--s5);
-  background: var(--bg); color: var(--ink); flex-direction: column;
+  width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 20px var(--side) var(--s5);
+  background: radial-gradient(120vw 80vh at 50% 110%, #0d3640, transparent 70%), var(--petrol); color: var(--ink); flex-direction: column;
   &[open] { display: flex; }
   &::backdrop { background: none; }
   > .toggle { align-self: flex-end; }
