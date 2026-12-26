@@ -11,7 +11,7 @@ const description = "Aryaman Sharma is a second-year computer science and AI/ML 
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${person.name}, ${person.title.toLowerCase()}`, template: `%s, ${person.name}` },
+  title: { default: `${person.name}, ${person.title.replace(/^A/, "a")}`, template: `%s, ${person.name}` },
   description,
   authors: [{ name: person.name, url: siteUrl }],
   openGraph: { type: "website", siteName: person.name, locale: "en_IN", images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "Aryaman, drawn in fine horizontal lines that fall below the surface" }] },
