@@ -5,7 +5,7 @@
 .meta { @include caption; color: var(--soft); }
 
 /* Hero */
-.hero { min-height: max(100svh, 600px); display: flex; flex-direction: column; padding: 9svh var(--side) 0; overflow-x: clip; text-align: center; @include tablet { padding-top: 3.2svh; } @media (min-width: 1000px) and (max-width: 1239px) { padding-top: 88px; } }
+.hero { min-height: max(100svh, 600px); display: flex; flex-direction: column; padding: 9svh var(--side) 0; overflow-x: clip; text-align: center; @include tablet { padding-top: 3.2svh; } @media (min-width: 1000px) and (max-width: 1159px) { padding-top: 80px; } }
 /* The room above the name. The portrait is taller than it, so the shoulders sink behind the letters. */
 .stand { flex: 1; position: relative; min-height: 180px; }
 .portrait {
@@ -55,6 +55,15 @@
   > span { display: none; align-items: center; gap: 14px; &:first-child { display: inline-flex; } }
   @include motion { animation: appear 1.2s 1.4s ease backwards; }
   @include desktop { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 20px; > span { display: inline-flex; } > :nth-child(3) { justify-self: end; } }
+}
+
+/* Laptop windows are short. The portrait gets the room there, and stands further behind the words. */
+@media (min-width: 1000px) and (max-height: 780px) {
+  .portrait { height: 165%; bottom: -57%; }
+  .name { font-size: min(10.4vw, 16.5svh); margin-bottom: 8px; }
+  .lead { margin-bottom: 16px; }
+  .eyebrow { margin-bottom: 4px; }
+  .foot { margin-top: 8px; }
 }
 
 /* Going under */
