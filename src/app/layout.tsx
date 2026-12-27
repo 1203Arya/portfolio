@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { default: `${person.name}, ${person.title.replace(/^A/, "a")}`, template: `%s, ${person.name}` },
   description,
   authors: [{ name: person.name, url: siteUrl }],
-  openGraph: { type: "website", siteName: person.name, locale: "en_IN", images: [{ url: "/og/home-4.jpg", width: 1200, height: 630, alt: "Black and white portrait of Aryaman Sharma sitting in profile, beside the name in large serif letters" }] },
+  openGraph: { type: "website", siteName: person.name, locale: "en_IN", images: [{ url: "/og/home-5.jpg", width: 1200, height: 630, alt: "Black and white portrait of Aryaman Sharma sitting in profile, between the two words of the name in large serif letters" }] },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#030303", width: "device-width", initialScale: 1 };

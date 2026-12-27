@@ -22,11 +22,12 @@ export function Portrait() {
     const context = gsap.context(() => {});
     const tick = (time: number) => {
       if (!drawing) return;
+      drawing.state.edge = path.end ? 0 : 1 - path.move;
       if (path.end) drawing.state.dim = innerWidth < 1000 ? 0.8 : 1;
       drawing.draw(time);
     };
 
-    // Where it sits: always against the right edge, where the photo itself ends. It moves back beside
+    // It sits in the middle, between the two names, then moves to the right edge, where the photo itself ends, beside
     // "Every app has a surface", and returns at the end beside the email.
     const path = { move: 0, end: 0 };
     const stand = () => {
@@ -40,7 +41,7 @@ export function Portrait() {
       const k = path.end || path.move;
       const from = r.y + scrollY;
       const now = r.width + (width - r.width) * k;
-      return { x: w + 8 - now, y: from + (y - from) * k, width: now, height: now / RATIO };
+      return { x: r.x + (w + 8 - width - r.x) * k, y: from + (y - from) * k, width: now, height: now / RATIO };
     };
 
     portrait(canvas, "/images/me/seated-light.webp", stand)
@@ -53,7 +54,7 @@ export function Portrait() {
             .to(state, { sweep: 1, duration: 1.7 }, 0)
             .to(state, { develop: 1, duration: 2.1 }, 0.25)
             .timeScale(seen ? 2.5 : 1);
-          // The name passes in front of it, then it moves over to face the next words.
+          // The names part around it, then it moves over to face the next words.
           gsap.to(path, { move: 1, ease: "sine.inOut", scrollTrigger: { trigger: '[data-scene="hero"]', start: "30% top", end: "bottom 4%", scrub: true } });
           // It dims while words cross the face.
           const small = innerWidth < 1000;
@@ -99,7 +100,7 @@ export function Portrait() {
       <div ref={layer} className={css.develop} aria-hidden="true" />
       <div className={css.stand}>
         <div ref={place} className={css.portrait}>
-          <Image src="/images/me/seated-still.webp" alt="Black and white portrait of Aryaman sitting on the ground in profile, looking down, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 60vw, 100vw" />
+          <Image src="/images/me/seated-cut.webp" alt="Black and white portrait of Aryaman sitting on the ground in profile, looking down, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 60vw, 100vw" />
         </div>
       </div>
     </>

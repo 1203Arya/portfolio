@@ -4,7 +4,7 @@ precision highp float;
 uniform sampler2D photo;
 uniform vec4 box;
 uniform vec2 size;
-uniform float dpr, time, develop, away, sweep, sway, dim;
+uniform float dpr, time, develop, away, sweep, sway, dim, edge;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float part(vec2 uv, float n) { return texture2D(photo, vec2(uv.x, (clamp(uv.y, .003, .997) + n) / 3.)).r; }
@@ -38,6 +38,8 @@ void main() {
   // Developing: the brightest parts come up first, unevenly.
   float front = 1.05 - develop * 1.5, n = noise(uv * vec2(7., 9.)) * .3 + hash(floor(g)) * .16;
   float up = smoothstep(front, front + .28, l * .75 + n);
+  // It opens outwards from the face.
+  up *= smoothstep(0., .3, develop * 1.35 - length((uv - vec2(.78, .3)) * vec2(.9, .8)));
   vec3 c = vec3(1., .975, .94) * l * .92 * ink * up * mix(mix(.76, .92, face), mix(1.2, 1.06, face), grain);
   c += vec3(.035) * body * up * grain;
   // The rim breaks into sparks, some of them just outside the outline.
@@ -47,9 +49,12 @@ void main() {
   float rim = part(uv, 1.) * mix(.25, 1., hash(cell + 4.)) * mix(.6, 1., round) + part(uv + loose, 1.) * step(.55, hash(cell + 2.)) * round * 1.1;
   float edge = smoothstep(uv.y - .25, uv.y, sweep * 1.3);
   c += mix(vec3(.85, .34, .1), vec3(1., .66, .34), clamp(rim, 0., 1.)) * rim * edge * (.92 + .14 * sin(time * .7 + uv.y * 5.) + sway * .35);
-  c *= 1. - smoothstep(0., .5, gone(uv));
-  c = min(c * dim, 1.);
-  gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
+  // The photo ends at the back. In the middle of the screen that side falls into shadow instead of stopping at a line.
+  float back = smoothstep(0., .17, 1. - .08 * pow(abs(uv.y - .62) * 2.2, 2.) - uv.x + (noise(uv * 30.) - .5) * .05);
+  float here = (1. - smoothstep(0., .5, gone(uv))) * mix(1., back, edge);
+  c = min(c * here * dim, 1.);
+  // Solid where the body is, so the name can stand behind it.
+  gl_FragColor = vec4(c, max(max(c.r, max(c.g, c.b)), smoothstep(.3, .8, body) * up * here));
 }`;
 
 const dustVertex = /* glsl */ `${shared}
@@ -95,7 +100,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
-    const at = Object.fromEntries(["box", "size", "dpr", "time", "develop", "away", "sweep", "sway", "dim"].map((k) => [k, gl.getUniformLocation(p, k)]));
+    const at = Object.fromEntries(["box", "size", "dpr", "time", "develop", "away", "sweep", "sway", "dim", "edge"].map((k) => [k, gl.getUniformLocation(p, k)]));
     return { p, buffer, at, attribute: gl.getAttribLocation(p, attribute), count: points.length / 2 };
   };
   const small = window.innerWidth < 1000;
@@ -111,7 +116,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
 
-  const state = { develop: 0, sweep: 0, away: 0, sway: 0, dim: 1, x: 0 };
+  const state = { develop: 0, sweep: 0, away: 0, sway: 0, dim: 1, edge: 1, x: 0 };
   let clear = true;
   return {
     state,
@@ -143,7 +148,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
         gl.uniform2f(at.size, w, h);
         gl.uniform1f(at.dpr, scale);
         gl.uniform1f(at.time, time);
-        for (const k of ["develop", "away", "sweep", "sway", "dim"] as const) gl.uniform1f(at[k], state[k]);
+        for (const k of ["develop", "away", "sweep", "sway", "dim", "edge"] as const) gl.uniform1f(at[k], state[k]);
         gl.drawArrays(count === 3 ? gl.TRIANGLES : gl.POINTS, 0, count);
       }
     },

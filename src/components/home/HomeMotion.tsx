@@ -36,9 +36,13 @@ export function HomeMotion() {
     document.querySelectorAll<HTMLElement>("[data-words]").forEach((el) => {
       SplitText.create(el, { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 50%", scrub: 0.4 } }) });
     });
-    gsap.to(`[data-scene="hero"] h1`, { yPercent: -22, filter: "blur(12px)", opacity: 0, ease: "none", scrollTrigger: { trigger: '[data-scene="hero"]', start: "25% top", end: "90% top", scrub: true } });
+    // The two names stay level with the portrait for a while, then part to either side of it.
+    gsap.timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: '[data-scene="hero"]', start: "top top", end: "85% top", scrub: true } })
+      .to('[data-name="left"]', { y: () => innerHeight * 0.7, xPercent: -14 }, 0)
+      .to('[data-name="right"]', { y: () => innerHeight * 0.76, xPercent: 14 }, 0)
+      .to("[data-name]", { filter: "blur(12px)", opacity: 0, duration: 0.55, ease: "power1.in" }, 0.35);
 
-    gsap.fromTo('[data-front] > :not(h1), [data-foot]', { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: '[data-scene="hero"]', start: "42% top", end: "68% top", scrub: true } });
+    gsap.fromTo('[data-front] > :not(h1), [data-foot]', { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: '[data-scene="hero"]', start: "1% top", end: "11% top", scrub: true } });
 
     query(live);
 

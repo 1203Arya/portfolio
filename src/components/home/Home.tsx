@@ -15,11 +15,11 @@ import { Portrait } from "./Portrait";
 import { Queries } from "./Queries";
 import { Statements } from "./Statements";
 
-const Letters = ({ word, from = 0 }: { word: string; from?: number }) => (
+const Letters = ({ word, side }: { word: string; side: "left" | "right" }) => (
   <>
     <span className="sr">{word}</span>
-    <span aria-hidden="true" className={css.word}>
-      {[...word].map((c, i) => <span key={i}><i style={{ "--i": i + from } as CSSProperties}>{c}</i></span>)}
+    <span aria-hidden="true" className={css.word} data-name={side}>
+      {[...word].map((c, i) => <i key={i} style={{ "--i": side === "left" ? word.length - i : i } as CSSProperties}>{c}</i>)}
     </span>
   </>
 );
@@ -60,16 +60,15 @@ export function Home() {
       <HomeMotion />
 
       <section className={css.hero} data-scene="hero" aria-label="Introduction">
-        <Portrait />
         <span className={css.rules} aria-hidden="true" />
-        <div className={css.makes}>
+        <div className={css.makes} data-foot="">
           <p>I build</p>
           <ul><li>Databases</li><li>Simulations</li><li>Tools</li></ul>
         </div>
         <div className={css.front} data-front="">
           <p className={css.eyebrow}>Working on what runs underneath</p>
           <h1 className={css.name} tabIndex={-1}>
-            <Letters word="Aryaman" /> <Letters word="Sharma" from={5} />
+            <Letters word="Aryaman" side="left" /> <Letters word="Sharma" side="right" />
           </h1>
           <p className={css.lead}>I&apos;m a second-year student, building databases, simulations and&nbsp;tools.</p>
           <div className={css.actions}>
@@ -77,6 +76,7 @@ export function Home() {
             <Go href="/#contact" className={css.talk} data-magnet="">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Go>
           </div>
         </div>
+        <Portrait />
         <div className={css.foot} data-foot="">
           <span>Scroll to go under <ArrowDown size={14} aria-hidden="true" /></span>
           <span>{person.school}</span>
@@ -189,7 +189,7 @@ export function Home() {
       </section>
 
       <section id="contact" className={css.contact} data-scene="contact" data-menu="Contact" aria-labelledby="contact-title">
-        <Image className={css.again} src="/images/me/seated-still.webp" alt="" width={1500} height={1310} sizes="(min-width: 1000px) 58vw, 88vw" />
+        <Image className={css.again} src="/images/me/seated-cut.webp" alt="" width={1500} height={1310} sizes="(min-width: 1000px) 58vw, 88vw" />
         <h2 id="contact-title" data-blur="">Say hello.</h2>
         <p className={css.email}><a href={`mailto:${person.email}`}>{person.email.split("@")[0]}<wbr />@{person.email.split("@")[1]}</a></p>
         <div className={css.reach}>
