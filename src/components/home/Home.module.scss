@@ -9,7 +9,7 @@
 /* The room above the name. The portrait is taller than it, so the shoulders sink behind the letters. */
 .stand { flex: 1; position: relative; min-height: 180px; }
 .portrait {
-  position: absolute; z-index: -1; left: 50%; top: -8%; height: 142%; aspect-ratio: 800 / 670; translate: -50%;
+  position: absolute; z-index: -1; left: 50%; bottom: -34%; height: 142%; @include tablet { max-height: 104vw; } aspect-ratio: 800 / 670; translate: -50%;
   img { @include motion { opacity: 0; } }
   &[data-flat] img { opacity: 1; }
 }

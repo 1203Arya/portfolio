@@ -66,7 +66,7 @@ export function Home() {
           <p>I build</p>
           <ul><li>Databases</li><li>Simulations</li><li>Tools</li></ul>
         </div>
-        <div className={css.front}>
+        <div className={css.front} data-front="">
           <p className={css.eyebrow}>Working on what runs underneath</p>
           <h1 className={css.name} tabIndex={-1}>
             <Letters word="Aryaman" /> <Letters word="Sharma" from={5} />
@@ -77,7 +77,7 @@ export function Home() {
             <Go href="/#contact" className={css.talk} data-magnet="">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Go>
           </div>
         </div>
-        <div className={css.foot}>
+        <div className={css.foot} data-foot="">
           <span>Scroll to go under <ArrowDown size={14} aria-hidden="true" /></span>
           <span>{person.school}</span>
           <span>B.Tech CSE (AI/ML)</span>

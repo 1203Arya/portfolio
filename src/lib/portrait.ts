@@ -4,7 +4,7 @@ precision highp float;
 uniform sampler2D photo;
 uniform vec4 box;
 uniform vec2 size;
-uniform float dpr, time, develop, away, sweep, sway;
+uniform float dpr, time, develop, away, sweep, sway, dim;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float part(vec2 uv, float n) { return texture2D(photo, vec2(uv.x, (clamp(uv.y, .003, .997) + n) / 3.)).r; }
@@ -17,16 +17,16 @@ void main() {
   vec2 px = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr, uv = (px - box.xy) / box.zw;
   if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) { gl_FragColor = vec4(0.); return; }
   float l = part(uv, 0.), body = part(uv, 2.);
-  // Short strokes on a slanted, wavy grid, uneven like a print. Darker tones leave bigger gaps between them.
-  float s = max(2.1, box.w / 270.);
+  // Short dark strokes on a slanted, wavy grid, like a print. Darker tones get longer ones.
+  float s = clamp(box.w / 190., 3.2, 5.);
   vec2 q = px - box.xy;
-  vec2 g = mat2(.95, -.31, .31, .95) * q / vec2(s * 1.9, s);
-  g.y += (noise(uv * 30.) - .5) * 2.2;
-  g.x += .5 * mod(floor(g.y), 2.) + hash(vec2(floor(g.y), 3.)) * .7;
+  vec2 g = mat2(.93, -.36, .36, .93) * q / vec2(s * 1.35, s);
+  g.y += (noise(uv * 24.) - .5) * 1.8;
+  g.x += .5 * mod(floor(g.y), 2.);
   float one = hash(floor(g));
-  vec2 d = (fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .22) * vec2(.95, 1.);
-  float r = mix(.16, .72, sqrt(l)) + (one - .5) * .3;
-  float ink = mix(.42, 1.14, 1. - smoothstep(r - .24, r + .12, length(d)));
+  vec2 d = fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .3;
+  float r = mix(.5, .2, sqrt(l)) + (one - .5) * .16;
+  float ink = mix(1.12, .3, 1. - smoothstep(r - .13, r + .13, length(d * vec2(.72, 1.25))));
   float grain = hash(floor(px * 1.4) + floor(time * 12.) * 7.);
   // Developing: the brightest parts come up first, unevenly.
   float front = 1.05 - develop * 1.5, n = noise(uv * vec2(7., 9.)) * .3 + hash(floor(g)) * .16;
@@ -41,7 +41,7 @@ void main() {
   float edge = smoothstep(uv.y - .25, uv.y, sweep * 1.3);
   c += mix(vec3(.85, .34, .1), vec3(1., .66, .34), clamp(rim, 0., 1.)) * rim * edge * (.92 + .14 * sin(time * .7 + uv.y * 5.) + sway * .35);
   c *= 1. - smoothstep(0., .12, gone(uv));
-  c = min(c, 1.);
+  c = min(c * dim, 1.);
   gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
 }`;
 
@@ -68,7 +68,7 @@ void main() {
 const dustFragment = `precision highp float; varying float a; varying vec3 tint; void main() { gl_FragColor = vec4(tint, 1.) * min(a, 1.) * smoothstep(1., .3, length(gl_PointCoord - .5) * 2.); }`;
 
 /** Draws the portrait where `place` says it is, on a canvas that covers the screen. */
-export async function portrait(canvas: HTMLCanvasElement, src: string, place: () => DOMRect) {
+export async function portrait(canvas: HTMLCanvasElement, src: string, place: () => { x: number; y: number; width: number; height: number }) {
   const image = new Image();
   image.src = src;
   await image.decode();
@@ -88,7 +88,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
-    const at = Object.fromEntries(["box", "size", "dpr", "time", "develop", "away", "sweep", "sway"].map((k) => [k, gl.getUniformLocation(p, k)]));
+    const at = Object.fromEntries(["box", "size", "dpr", "time", "develop", "away", "sweep", "sway", "dim"].map((k) => [k, gl.getUniformLocation(p, k)]));
     return { p, buffer, at, attribute: gl.getAttribLocation(p, attribute), count: points.length / 2 };
   };
   const small = window.innerWidth < 1000;
@@ -104,7 +104,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
 
-  const state = { develop: 0, sweep: 0, away: 0, sway: 0, x: 0, y: 0 };
+  const state = { develop: 0, sweep: 0, away: 0, sway: 0, dim: 1, x: 0 };
   let clear = true;
   return {
     state,
@@ -130,11 +130,11 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         gl.enableVertexAttribArray(attribute);
         gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
-        gl.uniform4f(at.box, r.x + state.x, r.y + state.y, r.width, r.height);
+        gl.uniform4f(at.box, r.x + state.x, r.y, r.width, r.height);
         gl.uniform2f(at.size, w, h);
         gl.uniform1f(at.dpr, dpr);
         gl.uniform1f(at.time, time);
-        for (const k of ["develop", "away", "sweep", "sway"] as const) gl.uniform1f(at[k], state[k]);
+        for (const k of ["develop", "away", "sweep", "sway", "dim"] as const) gl.uniform1f(at[k], state[k]);
         gl.drawArrays(count === 3 ? gl.TRIANGLES : gl.POINTS, 0, count);
       }
     },

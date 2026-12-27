@@ -16,15 +16,15 @@ const within = (name: string, t: number) => () => {
 
 export function HomeMotion() {
   useDeep(() => [
-    { shape: "column", start: () => 0, end: () => innerHeight * 0.3, light: 0, wide: { size: 0.9, rise: 0.4 }, tall: { size: 0.7 } },
-    { shape: "column", start: top('[data-scene="under"]', -0.05), end: top('[data-scene="under"]', 0.75), glints: 1.6, wide: { x: 0.52, size: 1.05, spin: 0.16, roll: 0.12 }, tall: { x: 0.45, size: 0.8 }, light: 0.95 },
+    { shape: "column", start: () => 0, end: top('[data-scene="under"]', 0.4), light: 0, wide: { size: 0.9, rise: 0.4 }, tall: { size: 0.7 } },
+    { shape: "column", start: top('[data-scene="under"]', 0.95), end: top('[data-scene="under"]', 1), glints: 1.6, wide: { x: 0.52, size: 1.05, spin: 0.16, roll: 0.12 }, tall: { x: 0.45, size: 0.8 }, light: 0.95 },
     { shape: "water", start: within("query", 0), end: within("query", 1.1), waves: 1, wide: { y: -0.5, size: 1.35, tilt: 0.3 }, tall: { y: -0.35, size: 0.9 }, light: 0.8 },
     { shape: "approve", start: within("gate", 0), end: within("gate", 1), glints: 3.4, wide: { x: 0.02, y: -0.04, size: 1.12, tilt: 0.1 }, tall: { y: 0, size: 0.62 }, light: 1 },
     { shape: "network", start: within("metro", 0), end: within("metro", 1.05), glints: 2.4, wide: { x: 0.12, y: -0.12, size: 1.5, tilt: 0.72, spin: 0.05 }, tall: { x: 0, y: -0.05, size: 0.78 }, light: 1.3 },
     { shape: "braid", start: top('[data-scene="team"]', -0.1), end: top('[data-scene="team"]', 0.8), glints: 1.6, wide: { y: 0.1, size: 1.2, tilt: 0.2, roll: -0.08 }, tall: { y: 0.2, size: 0.8 }, light: 0.8 },
     { shape: "knot", start: top('[data-scene="how"]', -0.3), end: top('[data-scene="how"]', 0.4), glints: 1.4, wide: { x: 0.8, y: 0.16, size: 0.95, tilt: 0.35, spin: 0.14 }, tall: { x: 0.3, y: 0.1, size: 0.75 }, light: 0.3 },
     { shape: "current", start: top('[data-scene="journey"]', -0.1), end: top('[data-scene="contact"]', -0.95), glints: 2, wide: { y: -0.72, size: 1.25, tilt: 0.1 }, tall: { y: 0, size: 0.8, roll: 1.4 }, light: 0.5 },
-    { shape: "medusa", start: top('[data-scene="contact"]', 0), end: () => 1e7, pulse: 1.2, light: 1.15, wide: { x: 0.5, y: 0.22, size: 1.15, tilt: 0.3, roll: -0.35, spin: 0.08 }, tall: { x: 0.25, y: 0.34, size: 0.66 } },
+    { shape: "column", start: top('[data-scene="contact"]', -0.1), end: () => 1e7, light: 0, wide: { x: 0.47, size: 1 }, tall: { size: 0.8 } },
   ]);
 
   useLive((live) => {
@@ -37,6 +37,8 @@ export function HomeMotion() {
       SplitText.create(el, { type: "words", aria: "none", autoSplit: true, onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 50%", scrub: 0.4 } }) });
     });
     gsap.to(`[data-scene="hero"] h1`, { yPercent: -22, filter: "blur(12px)", opacity: 0, ease: "none", scrollTrigger: { trigger: '[data-scene="hero"]', start: "25% top", end: "90% top", scrub: true } });
+
+    gsap.fromTo('[data-front] > :not(h1), [data-foot]', { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: '[data-scene="hero"]', start: "42% top", end: "68% top", scrub: true } });
 
     query(live);
 
