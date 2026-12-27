@@ -179,10 +179,10 @@
 }
 
 /* Contact */
-.contact { overflow-x: clip; min-height: 110vh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 5vh, 52px); padding: var(--s7) var(--side) var(--s6); h2 { @include display; margin-left: -0.03em; } }
+.contact { overflow-x: clip; min-height: 110vh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 5vh, 52px); padding: var(--s7) var(--side) 20px; @include tablet { padding-bottom: var(--s6); } h2 { @include display; margin-left: -0.03em; } }
 /* The portrait comes back here. With motion on, the canvas draws it. */
 .again {
-  position: absolute; z-index: -1; right: 50%; top: calc(100% - 84svh); translate: 50%; height: 158vw; width: auto; max-width: none; opacity: 0.5; @include motion { display: none; }
+  position: absolute; z-index: -1; right: 50%; top: calc(100% - 84svh); translate: 50%; height: 158vw; width: auto; max-width: none; opacity: 0.8; @include motion { display: none; }
   @include desktop { right: 26.5%; top: auto; bottom: 0; height: 100vh; opacity: 1; }
 }
 .email a { @include title-lg; font-size: clamp(26px, 2.6vw, 37.5px); text-decoration: none; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 100% 1px; padding-bottom: 8px; transition: color var(--quick) ease; @include hover { color: var(--primary); } }

@@ -20,7 +20,11 @@ export function Portrait() {
     let drawing: Awaited<ReturnType<typeof portrait>> | undefined;
     let over = false;
     const context = gsap.context(() => {});
-    const tick = (time: number) => drawing?.draw(time);
+    const tick = (time: number) => {
+      if (!drawing) return;
+      if (path.end) drawing.state.dim = innerWidth < 1000 ? 0.8 : 1;
+      drawing.draw(time);
+    };
 
     // Where it stands: above the name, beside "Every app has a surface", and at the end beside the email.
     const path = { move: 0, end: 0 };
@@ -60,9 +64,8 @@ export function Portrait() {
           // The surface comes apart into what runs underneath.
           gsap.to(state, { away: 1, ease: "none", scrollTrigger: { trigger: '[data-scene="under"]', start: "22% top", end: "62% top", scrub: true } });
           // At the end the threads gather into it again.
-          gsap.fromTo(state, { away: 1 }, { away: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: '[data-scene="contact"]', start: "top 75%", end: "top 5%", scrub: true, onToggle: (t) => {
-            path.end = t.isActive || t.progress === 1 ? 1 : 0;
-            state.dim = path.end && !small ? 1 : small ? 0.62 : 1;
+          gsap.fromTo(state, { away: 1 }, { away: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: '[data-scene="contact"]', start: "top 75%", end: "top 5%", scrub: true, onUpdate: (t) => {
+            path.end = t.progress > 0 ? 1 : 0;
           } } });
         });
         if (matchMedia("(pointer: fine)").matches) {
