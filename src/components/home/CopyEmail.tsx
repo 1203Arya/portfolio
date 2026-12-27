@@ -22,7 +22,7 @@ export function CopyEmail() {
         {done ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
         {done ? said : "Copy the address"}
       </button>
-      <span role="status" className={done ? "sr" : undefined}>{said}</span>
+      <span role="status" className={done || !said ? "sr" : undefined}>{said}</span>
     </>
   );
 }

@@ -69,7 +69,7 @@ export function Header() {
           <Go href="/" className={css.name}>{person.name}</Go>
           <nav aria-label="Main" className={css.nav}>
             {menu.filter((item) => item.label !== "Contact").map((item) => link(item))}
-            <Go href="/#contact" className="button gold">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
+            <Go href="/#contact" className="button tertiary">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
           </nav>
           <button type="button" className={css.toggle} onClick={show} aria-haspopup="dialog">
             Menu <Menu size={20} aria-hidden="true" />
@@ -84,7 +84,7 @@ export function Header() {
         <LazyMotion features={domAnimation} strict>
           <nav aria-label="Menu">
             {menu.map((item, i) => (
-              <m.div key={item.href} initial={false} animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }} transition={motion && !reduced ? { duration: 0.5, delay: open ? 0.05 * i : 0, ease: [0.16, 1, 0.3, 1] } : { duration: 0 }}>
+              <m.div key={item.href} initial={false} animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }} transition={motion && !reduced ? { duration: 0.35, delay: open ? 0.05 * i : 0, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}>
                 {link(item, true)}
               </m.div>
             ))}

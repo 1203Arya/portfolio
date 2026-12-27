@@ -32,7 +32,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
               {s.figures && (
                 <div className={css.figures} data-pair={s.pair || undefined} data-phones={s.figures[0].phone || undefined} {...(s.figures[0].phone && { tabIndex: 0, role: "group", "aria-label": "Screenshots" })}>
                   {s.figures.map((f) => (
-                    <Shot key={f.src} {...f} sizes={f.phone ? "(min-width: 640px) 240px, 60vw" : s.pair ? "(min-width: 1024px) 40vw, 92vw" : "(min-width: 1024px) 62vw, 92vw"} />
+                    <Shot key={f.src} {...f} sizes={f.phone ? "(min-width: 701px) 240px, 60vw" : s.pair ? "(min-width: 1000px) 40vw, 92vw" : "(min-width: 1000px) 62vw, 92vw"} />
                   ))}
                 </div>
               )}

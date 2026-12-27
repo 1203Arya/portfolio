@@ -1,4 +1,4 @@
-import { Archivo, Newsreader } from "next/font/google";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 
-export const sans = Archivo({ subsets: ["latin"], variable: "--sans", display: "swap" });
-export const serif = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--serif", display: "swap" });
+export const sans = DM_Sans({ subsets: ["latin"], variable: "--sans", display: "swap" });
+export const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--serif", display: "swap" });

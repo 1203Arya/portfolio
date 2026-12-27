@@ -1,2 +1,2 @@
 @use "tokens" as *;
-.switch { @include note-type; min-height: 44px; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; @include hover { color: var(--ink); } }
+.switch { @include caption; min-height: 44px; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; @include hover { color: var(--ink); } }

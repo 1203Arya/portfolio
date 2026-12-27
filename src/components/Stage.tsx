@@ -63,7 +63,7 @@ export function Stage({ children }: { children: ReactNode }) {
         if (!cancelled) apply(false);
       }
     };
-    const id = requestAnimationFrame(() => setTimeout(begin, window.innerWidth < 1024 ? 250 : 0));
+    const id = requestAnimationFrame(() => setTimeout(begin, window.innerWidth < 1000 ? 250 : 0));
     return () => {
       cancelled = true;
       cancelAnimationFrame(id);
@@ -128,7 +128,7 @@ export function Stage({ children }: { children: ReactNode }) {
       history.replaceState({ ...history.state, leftAt: window.scrollY }, "");
       if (!live) return router.push(href);
       root().dataset.leaving = "";
-      live.gsap.to(live.deep.leave, { v: 1, duration: 0.5, ease: "power2.in", overwrite: true, onComplete: () => router.push(href) });
+      live.gsap.to(live.deep.leave, { v: 1, duration: 0.35, ease: "power2.in", overwrite: true, onComplete: () => router.push(href) });
     },
     [live, router],
   );
@@ -179,7 +179,7 @@ export function useDeep(page: () => Stop[]) {
     if (live.seen) {
       deep.born.v = 1;
       lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
-      gsap.fromTo(deep.leave, { v: 1 }, { v: 0, duration: 0.9, ease: "power3.out", overwrite: true });
+      gsap.fromTo(deep.leave, { v: 1 }, { v: 0, duration: 0.45, ease: "power3.out", overwrite: true });
     } else gsap.to(deep.born, { v: 1, duration: 1.5, ease: "power2.out" });
     live.seen = true;
     return () => deep.setPage(null);

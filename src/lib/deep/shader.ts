@@ -70,8 +70,8 @@ varying float gold;
 varying float far;
 uniform float strength;
 vec3 colour() {
-  vec3 cold = mix(vec3(.62, .93, .91), vec3(.05, .38, .47), far);
-  vec3 warm = vec3(1., .72, .16);
+  vec3 cold = mix(vec3(.945, .9, .83), vec3(.43, .33, .25), far);
+  vec3 warm = vec3(1., .5, .27);
   return mix(cold, warm, gold) * (1. + glint * 1.6);
 }`;
 
@@ -109,5 +109,5 @@ varying float a;
 void main() {
   float d = length(gl_PointCoord - .5) * 2.;
   float v = a * smoothstep(1., .2, d);
-  gl_FragColor = vec4(vec3(.5, .8, .8) * v, v);
+  gl_FragColor = vec4(vec3(.77, .72, .65) * v, v);
 }`;

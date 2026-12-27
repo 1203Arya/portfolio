@@ -44,7 +44,7 @@ function Window({ slug, src, alt, caption, className = "" }: { slug: string; src
   return (
     <figure className={`${css.window} ${className}`} data-window="">
       <Go href={`/work/${slug}`} data-tilt="" tabIndex={-1} aria-hidden="true">
-        <span className={css.glass}><Image src={src} alt="" width={2880} height={1800} sizes="(min-width: 1024px) 60vw, 94vw" /></span>
+        <span className={css.glass}><Image src={src} alt="" width={2880} height={1800} sizes="(min-width: 1000px) 60vw, 94vw" /></span>
         <span className={css.open}><ArrowRight size={24} /></span>
       </Go>
       <figcaption><span className="sr">{alt}. </span>{caption}</figcaption>
@@ -64,8 +64,8 @@ export function Home() {
         <div className={css.lead}>
           <p>{person.role}</p>
           <div className={css.actions}>
-            <Go href="/#work" className="button gold" data-magnet="">See the work <ArrowDown size={18} aria-hidden="true" /></Go>
-            <Go href="/#contact" className="link">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
+            <Go href="/#work" className="button primary" data-magnet="">See the work <ArrowDown size={18} aria-hidden="true" /></Go>
+            <Go href="/#contact" className="button ghost" data-magnet="">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
           </div>
         </div>
       </section>
@@ -92,7 +92,7 @@ export function Home() {
           <div className={`${css.frame} ${css.gate}`}>
             <h2 id="gate-title" className={css.big} data-blur="">It waits for my&nbsp;answer.</h2>
             <div className={css.phone} data-phone="">
-              <div><Image src="/images/work/desktop-control-03-queue.webp" alt="Desktop Control on a phone, with three requests waiting for an answer" width={1170} height={2364} sizes="(min-width: 1024px) 340px, 50vw" /></div>
+              <div><Image src="/images/work/desktop-control-03-queue.webp" alt="Desktop Control on a phone, with three requests waiting for an answer" width={1170} height={2364} sizes="(min-width: 1000px) 340px, 50vw" /></div>
             </div>
             <Gate />
           </div>

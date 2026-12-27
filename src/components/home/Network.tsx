@@ -43,7 +43,7 @@ export function Network() {
         onPointerCancel={() => (held.current = null)}
       />
       <div className={css.metroNotes}>
-        <p>Drag to turn it. The yellow one is the Yellow Line.</p>
+        <p>Drag to turn it. The orange one is the Yellow Line.</p>
         <details>
           <summary>All 12 lines</summary>
           <ul>{metro.map((l) => <li key={l.code}>{l.name}: {l.corridor}</li>)}</ul>

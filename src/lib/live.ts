@@ -7,9 +7,9 @@ import { Deep } from "./deep/engine";
 
 gsap.registerPlugin(CustomEase, ScrollTrigger, SplitText);
 // The same curves as --ease-out and --ease-in-out in globals.scss.
-CustomEase.create("arrive", "0.16, 1, 0.3, 1");
+CustomEase.create("arrive", "0.22, 1, 0.36, 1");
 CustomEase.create("strand", "0.65, 0, 0.35, 1");
-gsap.defaults({ ease: "arrive", duration: 0.5 });
+gsap.defaults({ ease: "arrive", duration: 0.45 });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** Everything that moves. Loaded after the first paint, and only when motion is on. */

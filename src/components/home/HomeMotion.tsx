@@ -42,7 +42,7 @@ export function HomeMotion() {
 
     // The drawing steps back while there is something to read.
     const read = new Set<Element>();
-    document.querySelectorAll(innerWidth < 1024 ? "[data-story], [data-story-tall]" : "[data-story]").forEach((el) => {
+    document.querySelectorAll(innerWidth < 1000 ? "[data-story], [data-story-tall]" : "[data-story]").forEach((el) => {
       ScrollTrigger.create({
         trigger: el,
         start: "top 75%",
@@ -60,7 +60,7 @@ export function HomeMotion() {
     ScrollTrigger.create({ trigger: '[data-pin="gate"]', start: "top top", end: "bottom bottom", onLeave: () => deep.answer("approve"), onLeaveBack: () => deep.answer("approve") });
 
     // Time runs sideways where there is room for it.
-    mm.add("(min-width: 1024px)", () => {
+    mm.add("(min-width: 1000px)", () => {
       const rail = document.querySelector<HTMLElement>("[data-rail]")!;
       const track = document.querySelector<HTMLElement>("[data-track]")!;
       const way = () => track.scrollWidth - innerWidth;
@@ -69,7 +69,7 @@ export function HomeMotion() {
         gsap.from(el, { opacity: 0.12, y: 60, filter: "blur(8px)", ease: "none", scrollTrigger: { trigger: el, containerAnimation: slide, start: "left 96%", end: "left 66%", scrub: true } });
       });
     });
-    mm.add("(max-width: 1023px)", () => {
+    mm.add("(max-width: 999px)", () => {
       document.querySelectorAll("[data-entry]").forEach((el) => gsap.from(el, { opacity: 0, y: 40, scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
     });
     return () => {

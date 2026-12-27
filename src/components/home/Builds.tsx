@@ -14,7 +14,7 @@ export function Builds() {
     const picture = e.currentTarget.querySelector("figure");
     if (!live || !picture || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    live.gsap.to(picture, { x: e.clientX - r.left - r.width * 0.5, y: (e.clientY - r.top - r.height / 2) * 0.5, rotate: Math.max(-6, Math.min(6, e.movementX * 0.25)), duration: 0.9, ease: "power3.out", overwrite: "auto" });
+    live.gsap.to(picture, { x: e.clientX - r.left - r.width * 0.5, y: (e.clientY - r.top - r.height / 2) * 0.5, rotate: Math.max(-6, Math.min(6, e.movementX * 0.25)), duration: 0.45, ease: "power3.out", overwrite: "auto" });
   };
   return (
     <ul ref={list} className={css.builds}>
@@ -25,7 +25,7 @@ export function Builds() {
           <p className={css.meta}>{b.when}. {b.with}.</p>
           {b.shot && (
             <figure>
-              <Image src={b.shot.src} alt={b.shot.alt} width={2880} height={1800} sizes="(min-width: 1024px) 420px, 92vw" />
+              <Image src={b.shot.src} alt={b.shot.alt} width={2880} height={1800} sizes="(min-width: 1000px) 420px, 92vw" />
               <figcaption>{b.shot.note}</figcaption>
             </figure>
           )}

@@ -63,7 +63,7 @@ export class Deep {
   constructor(private canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
     this.renderer.setClearColor(0, 0);
-    const small = window.innerWidth < 1024;
+    const small = window.innerWidth < 1000;
     const n = small ? 230 : 460;
     const m = small ? 110 : 150;
     const gold = small ? 46 : 58;
@@ -199,9 +199,9 @@ export class Deep {
   private resize = () => {
     const { innerWidth: w, innerHeight: h } = window;
     // Phones change height as their toolbars slide away. Keep the drawing still then.
-    if (this.canvas.width && this.wide === w >= 1024 && Math.abs(this.canvas.clientWidth - w) < 2 && Math.abs(this.size.y - h) < 140 && this.size.x === w) return;
+    if (this.canvas.width && this.wide === w >= 1000 && Math.abs(this.canvas.clientWidth - w) < 2 && Math.abs(this.size.y - h) < 140 && this.size.x === w) return;
     this.size.set(w, h);
-    this.wide = w >= 1024;
+    this.wide = w >= 1000;
     this.scale(Math.min(window.devicePixelRatio, this.wide ? 1.75 : 2));
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

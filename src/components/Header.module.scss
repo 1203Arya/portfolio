@@ -2,32 +2,31 @@
 
 .bar { position: fixed; inset: 12px 0 auto; z-index: 10; transition: transform var(--base) var(--ease-out); &[data-hidden]:not(:focus-within) { transform: translateY(calc(-100% - 14px)); } }
 .inside {
-  display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-inline: 12px; padding: 0 8px 0 20px; border: 1px solid transparent; border-radius: 3px;
-  transition: background var(--base) linear, border-color var(--base) linear;
-  .bar[data-solid] & { background: rgb(4 15 19 / 0.72); border-color: var(--line); backdrop-filter: blur(18px) saturate(1.4); }
-  @include tablet { margin-inline: 32px; padding-left: 24px; }
-  @include desktop { margin-inline: 40px; min-height: 68px; }
+  display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-inline: 12px; padding: 0 12px 0 20px; border: 1px solid transparent; border-radius: 9999px;
+  transition: background var(--base) ease, border-color var(--base) ease;
+  .bar[data-solid] & { background: var(--overlay); border-color: var(--line); backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+  @include tablet { margin-inline: 20px; padding-left: 20px; }
+  @include desktop { margin-inline: calc(var(--side) - 20px); min-height: 60px; }
 }
-.name { font-family: var(--serif); font-size: 1.375rem; letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.name { font-family: var(--serif); font-size: 24px; letter-spacing: -0.025em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .nav {
-  display: none; align-items: center; gap: 32px; @include desktop { display: flex; }
-  > a:not(:global(.button)) { font-size: 0.9375rem; color: var(--soft); transition: color var(--quick) linear, background-size var(--base) var(--ease-out); @include hover { color: var(--ink); } &[aria-current] { color: var(--ink); background-size: 100% 2px; } }
-  :global(.button) { min-height: 48px; }
+  display: none; align-items: center; gap: 37px; @include desktop { display: flex; }
+  > a:not(:global(.button)) { color: var(--second); transition: color var(--quick) linear, background-size var(--base) var(--ease-out); @include hover { color: var(--ink); } &[aria-current] { color: var(--ink); background-size: 100% 1px; } }
 }
-.toggle { @include ui-type; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 12px; @include desktop { display: none; } }
+.toggle { @include body-sm; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 12px; @include desktop { display: none; } }
 
 /* The trace, running down the edge as the page scrolls. */
 .thread {
   position: fixed; inset: 0 0 0 auto; width: 2px; z-index: 9; pointer-events: none;
-  > div { height: 100%; transform: scaleY(0); transform-origin: top; background: var(--trace); box-shadow: 0 0 14px var(--trace); }
+  > div { height: 100%; transform: scaleY(0); transform-origin: top; background: var(--mark); }
 }
 
 .sheet {
   width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 20px var(--side) var(--s5);
-  background: radial-gradient(120vw 80vh at 50% 110%, #0d3640, transparent 70%), var(--petrol); color: var(--ink); flex-direction: column;
+  background: var(--bg); color: var(--ink); flex-direction: column;
   &[open] { display: flex; }
   &::backdrop { background: none; }
   > .toggle { align-self: flex-end; }
   nav { margin: auto 0; display: grid; gap: var(--s3); }
-  nav a { @include scene-type; min-height: 60px; }
+  nav a { @include headline-lg; min-height: 60px; }
 }

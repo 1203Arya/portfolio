@@ -22,7 +22,7 @@ export function Statements() {
               id={`proof-${i}`}
               initial={false}
               animate={{ height: open === i ? "auto" : 0, opacity: open === i ? 1 : 0, visibility: open === i ? "visible" : "hidden" }}
-              transition={{ duration: motion ? 0.6 : 0, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: motion ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
             >
               <p>{s.proof}</p>
             </m.div>
