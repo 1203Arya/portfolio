@@ -121,8 +121,10 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
-        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       }
+      // A phone short of memory may give a smaller buffer than asked for. Measured, so the picture never magnifies.
+      const scale = gl.drawingBufferHeight / h;
       gl.clear(gl.COLOR_BUFFER_BIT);
       const r = place();
       for (const { p, buffer, at, attribute, count } of state.away > 0 ? [picture, dust] : [picture]) {
@@ -132,7 +134,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
         gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
         gl.uniform4f(at.box, r.x + state.x, r.y, r.width, r.height);
         gl.uniform2f(at.size, w, h);
-        gl.uniform1f(at.dpr, dpr);
+        gl.uniform1f(at.dpr, scale);
         gl.uniform1f(at.time, time);
         for (const k of ["develop", "away", "sweep", "sway", "dim"] as const) gl.uniform1f(at[k], state[k]);
         gl.drawArrays(count === 3 ? gl.TRIANGLES : gl.POINTS, 0, count);

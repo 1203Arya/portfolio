@@ -189,7 +189,7 @@ export function Home() {
       </section>
 
       <section id="contact" className={css.contact} data-scene="contact" data-menu="Contact" aria-labelledby="contact-title">
-        <Image className={css.again} src="/images/me/portrait.webp" alt="" width={880} height={1351} sizes="(min-width: 1000px) 62vh, 40vh" />
+        <Image className={css.again} src="/images/me/full.webp" alt="" width={880} height={1351} sizes="(min-width: 1000px) 62vh, 40vh" />
         <h2 id="contact-title" data-blur="">Say hello.</h2>
         <p className={css.email}><a href={`mailto:${person.email}`}>{person.email.split("@")[0]}<wbr />@{person.email.split("@")[1]}</a></p>
         <div className={css.reach}>
