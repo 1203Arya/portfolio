@@ -10,14 +10,14 @@ $tablet: 701px;
 @mixin hover { @media (hover: hover) and (pointer: fine) { &:hover { @content; } } }
 
 // The type scale in DESIGN.md. Sizes run from the 390px value to the 1440px one.
-@mixin display { font-family: var(--serif); font-weight: 480; font-size: clamp(74px, 12.7vw, 183px); line-height: 0.95; letter-spacing: -0.04em; @include tablet { line-height: 0.98; letter-spacing: -0.05em; } }
-@mixin headline-lg { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 5.5vw, 79px); line-height: 1.03; letter-spacing: -0.035em; }
-@mixin headline-md { font-family: var(--serif); font-weight: 400; font-size: clamp(33px, 3.1vw, 44.5px); line-height: 1.08; letter-spacing: -0.025em; }
+@mixin display { font-family: var(--font-heading); font-weight: 480; font-size: clamp(74px, 12.7vw, 183px); line-height: 0.95; letter-spacing: -0.04em; @include tablet { line-height: 0.98; letter-spacing: -0.05em; } }
+@mixin headline-lg { font-family: var(--font-heading); font-weight: 400; font-size: clamp(46px, 5.5vw, 79px); line-height: 1.03; letter-spacing: -0.035em; }
+@mixin headline-md { font-family: var(--font-heading); font-weight: 400; font-size: clamp(33px, 3.1vw, 44.5px); line-height: 1.08; letter-spacing: -0.025em; }
 @mixin headline-sm { @include headline-md; font-size: clamp(33px, 3vw, 43px); }
-@mixin title-lg { font-family: var(--serif); font-weight: 400; font-size: clamp(33px, 2.6vw, 37.5px); line-height: 1.15; letter-spacing: 0; }
-@mixin body-lg { font-family: var(--sans); font-weight: 450; font-size: 19px; line-height: 1.5; letter-spacing: -0.026em; }
-@mixin body-md { font-family: var(--sans); font-weight: 400; font-size: 14px; line-height: 1.75; letter-spacing: 0; }
+@mixin title-lg { font-family: var(--font-heading); font-weight: 400; font-size: clamp(33px, 2.6vw, 37.5px); line-height: 1.15; letter-spacing: 0; }
+@mixin body-lg { font-family: var(--font-body); font-weight: 450; font-size: 19px; line-height: 1.5; letter-spacing: -0.026em; }
+@mixin body-md { font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 1.75; letter-spacing: 0; }
 @mixin body-sm { @include body-md; font-size: 13px; }
-@mixin caption { font-family: var(--sans); font-weight: 400; font-size: 12px; line-height: 1.6; letter-spacing: 0; }
-@mixin label-md { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+@mixin caption { font-family: var(--font-body); font-weight: 400; font-size: 12px; line-height: 1.6; letter-spacing: 0; }
+@mixin label-md { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: 0; }
 @mixin wrap { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }

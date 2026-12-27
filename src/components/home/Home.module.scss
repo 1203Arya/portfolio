@@ -48,7 +48,7 @@
     &::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--line-2), var(--ink)); transform-origin: left; min-width: 2px; width: max(3px, calc(100% * (var(--before) + (var(--after) - var(--before)) * var(--v)))); transition: width 0.45s var(--ease-out); }
     &[data-bar="long"]::before { background: linear-gradient(90deg, var(--mark-2), var(--primary)); transition: none; }
     &[data-bar="cost"]::before { background: var(--mark); }
-    em { @include caption; font-family: var(--sans); font-style: normal; position: absolute; top: 50%; left: calc(max(3px, 100% * var(--after)) + 14px); transform: translateY(-50%); white-space: nowrap; background: rgb(3 3 3 / 0.75); padding: 1px 6px; @include motion { opacity: 0; } }
+    em { @include caption; font-family: var(--font-body); font-style: normal; position: absolute; top: 50%; left: calc(max(3px, 100% * var(--after)) + 14px); transform: translateY(-50%); white-space: nowrap; background: rgb(3 3 3 / 0.75); padding: 1px 6px; @include motion { opacity: 0; } }
   }
   .query[data-near] & i { &::before { width: max(3px, calc(100% * var(--near))) !important; transition: width 0.45s var(--ease-out); } em { opacity: 1 !important; left: 0; } &[data-bar="cost"] { margin-top: 26px; em { top: -14px; } } }
   :global(html[data-motion="off"]) & i { --v: 1; }

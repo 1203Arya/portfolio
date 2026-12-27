@@ -23,6 +23,8 @@
   --shadow-soft: rgb(255 255 255 / 0.094) 0 1px 0 0 inset, rgb(0 0 0 / 0.133) 0 4px 16px 0;
   --shadow-small: rgb(255 255 255 / 0.2) 0 1px 0 0 inset, rgb(0 0 0 / 0.133) 0 2px 8px 0;
 
+  --font-code: "SF Mono", ui-monospace, monospace;
+
   --quick: 200ms;
   --base: 350ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,6 +46,7 @@ p { text-wrap: pretty; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
 a { color: inherit; }
+b { font-weight: 500; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
 h1:focus, main:focus { outline: none; }
 ::selection { background: var(--primary); color: var(--on-primary); }
