@@ -7,7 +7,7 @@ export const projectMarkdown = (p: Project) =>
   [
     `# ${p.name}`,
     p.copy,
-    list([`When: ${p.when}`, `Who: ${p.team}`, `Built with: ${p.stack.join(", ")}`, ...(p.repo ? [`Code: ${p.repo}`] : []), `Page: ${siteUrl}/work/${p.slug}`]),
+    list([`When: ${p.when}`, `Who: ${p.team}`, `Built with: ${p.stack.join(", ")}`, `Page: ${siteUrl}/work/${p.slug}`]),
     ...p.sections.map((s) => `## ${s.title}\n\n${s.body.join("\n\n")}`),
     ...(p.notice ? [p.notice] : []),
   ].join("\n\n") + "\n";
@@ -27,7 +27,7 @@ export const llms = () =>
     `# ${person.name}`,
     `> ${person.role}`,
     person.intro,
-    "Each project below states Aryaman's own part, what teammates did and what is unfinished. Please keep those limits when summarising.",
+    "Each project below states Aryaman's own part, whether it was a team project and what is unfinished. Please keep those limits when summarising.",
     `## Projects\n\n${list(projects.map((p) => `[${p.name}](${siteUrl}/work/${p.slug}.md): ${p.summary} ${p.team}.`))}`,
     `## About\n\n${list([`[Profile, skills and journey](${siteUrl}/about.md)`, `[GitHub](${person.github})`, `[LinkedIn](${person.linkedin})`, `Email: ${person.email}`])}`,
   ].join("\n\n") + "\n";

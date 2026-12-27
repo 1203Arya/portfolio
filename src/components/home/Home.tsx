@@ -118,18 +118,21 @@ export function Home() {
       </section>
 
       <section className={css.team} data-scene="team" aria-labelledby="team-title">
-        <h2 id="team-title" className={css.big} data-blur="">Four people, one app.</h2>
+        <h2 id="team-title" className={css.big} data-blur="">I redesigned it.&nbsp;Twice.</h2>
         <div className={css.pair}>
           <Window slug="hppning" src="/images/work/hppning-01-home.webp" alt="Hppning home page, with sample events beside the headline" caption="Hppning, the home page. Sample events." />
           <Window slug="hppning" src="/images/work/hppning-08-registrations.webp" alt="My registrations page, listing events the user has registered for" caption="My registrations, the page I built. Sample events." />
         </div>
         <Story slug="hppning">
-          <ul className={css.people} aria-label="Who did what" data-rise="">
-            <li data-me=""><b>Aryaman</b> Web pages, My registrations, and the code connecting them to the API</li>
-            <li><b>3utkarsh</b> The registrations API</li>
-            <li><b>ayanahmad77</b> The event page</li>
-            <li><b>Sayed Al Amaan Zaidi</b> Setting up the app</li>
-          </ul>
+          <div className={css.mine} data-rise="">
+            <h4>Aryaman Sharma</h4>
+            <p className={css.meta}>My part in it</p>
+            <ul>
+              <li>Redesigned the event app&apos;s web pages, twice.</li>
+              <li>Built the page that shows what you&apos;ve registered for.</li>
+              <li>Wrote the code connecting the website to the registrations API.</li>
+            </ul>
+          </div>
         </Story>
       </section>
 

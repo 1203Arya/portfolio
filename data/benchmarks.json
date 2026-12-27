@@ -1,6 +1,6 @@
 {
  "unit": "ms, average of 3 runs",
- "source": "benchmarks/results/{baseline,optimized}/summary.csv in amaan1114/DE_Project_2026",
+ "source": "benchmarks/results/{baseline,optimized}/summary.csv in the DE_Project_2026 coursework repository",
  "queries": [
   {
    "id": "R01",

@@ -30,8 +30,7 @@ export const projects: Project[] = [
     copy: "One search took 9,226.7 milliseconds because it kept repeating the same nested lookups. I rewrote them as a join and added an index, and it finished in 6.3. Another query returned nothing when it should have found 120 rows, because of how SQL handles empty values. I fixed that too. Not everything got faster: one bulk update went from 65 to 547 milliseconds, and that's in the report. This was coursework by a team of four, and the optimisation was my part.",
     sections: [
       { id: "problem", title: "The problem", body: ["We had a property search database in PostgreSQL and 30 queries to benchmark it with. Most took a few milliseconds. One took more than nine seconds, because it ran the same nested subqueries again and again."] },
-      { id: "my-part", title: "My part", body: ["I did the optimisation phase: the indexes, the query rewrites, the benchmarks and the report. For the slow query I replaced the nested subqueries with a join and added an index.", "Timing each query before and after also turned up a bug. One returned 0 rows when it should have returned 120, because of how SQL treats NULL, its marker for an empty value. The rewrite fixed it."] },
-      { id: "team", title: "The team's part", body: ["Four of us worked on this. A teammate did the later phase, with a larger dataset and partitioning. That part isn't mine."] },
+      { id: "my-part", title: "My part", body: ["I did the optimisation phase: the indexes, the query rewrites, the benchmarks and the report. For the slow query I replaced the nested subqueries with a join and added an index.", "Timing each query before and after also turned up a bug. One returned 0 rows when it should have returned 120, because of how SQL treats NULL, its marker for an empty value. The rewrite fixed it.", "This was coursework by a team of four. A later phase, with a larger dataset and partitioning, isn't my work."] },
       { id: "result", title: "What happened", body: ["The slow query fell from 9,226.7 ms to 6.3 ms. The report gives an average of three runs for every query, before and after.", "The join doesn't get all the credit. When the original query was run again with only the index added, most of the time had already gone. The two together were fastest."] },
       { id: "cost", title: "What it cost", body: ["Two queries became clearly slower. A bulk update went from 65 ms to 547 ms, and one read went from 46 ms to 87 ms. A few others slowed by about 2 ms or less. An index has to be kept up to date, so making reads faster can make writes slower."] },
     ],
@@ -91,27 +90,21 @@ export const projects: Project[] = [
   {
     slug: "hppning",
     name: "Hppning",
-    headline: "Four people, one app.",
+    headline: "I redesigned it. Twice.",
     when: "November 2026",
     team: "Team of four",
     stack: ["Next.js", "React", "CSS"],
     summary: "An events app by a team of four. I redesigned the web pages and connected them to registrations.",
-    copy: "Four of us built an events app. I redesigned the web pages, twice, and built the page that lists what you've registered for. I also wrote the code that connects the website to registrations. 3utkarsh built the API behind it, ayanahmad77 built the event page that uses it, and Sayed Al Amaan Zaidi set up the app.",
+    copy: "An app for creating events, finding them and signing up. It was a team project of four, and my part was mostly what you see on screen.",
     repo: "https://github.com/amaan1114/Hppning",
     sections: [
-      { id: "problem", title: "The problem", body: ["We were building an app where people can create events, find them and register. My job was mostly the part you see."], figures: [shot("hppning-01-home", "Hppning home page with the headline Good things happen when we show up", "The home page.")] },
+      { id: "problem", title: "The problem", body: ["The app lets people create events, find them and register. My job was mostly the part you see."], figures: [shot("hppning-01-home", "Hppning home page with the headline Good things happen when we show up", "The home page.")] },
       {
         id: "my-part",
         title: "My part",
-        body: ["I redesigned the web pages twice, and wrote a design file for the first version. I built My registrations, the page that lists the events you've signed up for. I also wrote the code that connects the website to the registrations API."],
-        figures: [shot("hppning-08-registrations", "My registrations page listing events the user has registered for", "My registrations, the page I built. Sample events.")],
-      },
-      {
-        id: "team",
-        title: "The team's part",
-        body: ["Sayed Al Amaan Zaidi set up the app. 3utkarsh built the registrations API. ayanahmad77 built the event page, which uses my connecting code to register you."],
+        body: ["I redesigned the web pages twice, and wrote a design file for the first version. I built My registrations, the page that lists the events you've signed up for. I also wrote the code that connects the website to the registrations API.", "The app was a team project of four, and the rest of it was built by the team."],
         pair: true,
-        figures: [shot("hppning-06-event-detail", "Event page before registering", "ayanahmad77's event page, before registering."), shot("hppning-07-registered", "The same event page after registering", "The same page, after registering. Sample event.")],
+        figures: [shot("hppning-08-registrations", "My registrations page listing events the user has registered for", "My registrations, the page I built. Sample events."), shot("hppning-07-registered", "An event page after registering", "Registering for an event runs through the connecting code I wrote. Sample event.")],
       },
       {
         id: "result",
