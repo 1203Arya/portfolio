@@ -18,7 +18,7 @@ void main() {
   if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) { gl_FragColor = vec4(0.); return; }
   float l = part(uv, 0.), body = part(uv, 2.);
   // Short dark strokes on a slanted, wavy grid, like a print. Darker tones get longer ones.
-  float s = clamp(box.w / 190., 3.2, 5.);
+  float s = clamp(box.w / 190., 3.2, 4.2);
   vec2 q = px - box.xy;
   vec2 g = mat2(.93, -.36, .36, .93) * q / vec2(s * 1.35, s);
   g.y += (noise(uv * 24.) - .5) * 1.8;
@@ -26,7 +26,7 @@ void main() {
   float one = hash(floor(g));
   vec2 d = fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .3;
   float r = mix(.5, .2, sqrt(l)) + (one - .5) * .16;
-  float ink = mix(1.12, .3, 1. - smoothstep(r - .13, r + .13, length(d * vec2(.72, 1.25))));
+  float ink = mix(1.1, .4, 1. - smoothstep(r - .13, r + .13, length(d * vec2(.72, 1.25))));
   float grain = hash(floor(px * 1.4) + floor(time * 12.) * 7.);
   // Developing: the brightest parts come up first, unevenly.
   float front = 1.05 - develop * 1.5, n = noise(uv * vec2(7., 9.)) * .3 + hash(floor(g)) * .16;

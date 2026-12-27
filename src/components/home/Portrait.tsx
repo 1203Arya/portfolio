@@ -96,7 +96,7 @@ export function Portrait() {
       <div ref={layer} className={css.develop} aria-hidden="true" />
       <div className={css.stand}>
         <div ref={place} className={css.portrait}>
-          <Image src="/images/me/portrait.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill sizes="(min-width: 701px) 90svh, 160vw" />
+          <Image src="/images/me/portrait.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 701px) 90svh, 160vw" />
         </div>
       </div>
     </>

@@ -5,7 +5,7 @@
 .meta { @include caption; color: var(--soft); }
 
 /* Hero */
-.hero { min-height: max(100svh, 600px); display: flex; flex-direction: column; padding: 9svh var(--side) 0; overflow-x: clip; text-align: center; @include tablet { padding-top: 3.2svh; } }
+.hero { min-height: max(100svh, 600px); display: flex; flex-direction: column; padding: 9svh var(--side) 0; overflow-x: clip; text-align: center; @include tablet { padding-top: 3.2svh; } @media (min-width: 1000px) and (max-width: 1239px) { padding-top: 88px; } }
 /* The room above the name. The portrait is taller than it, so the shoulders sink behind the letters. */
 .stand { flex: 1; position: relative; min-height: 180px; }
 .portrait {
@@ -43,9 +43,9 @@
 @keyframes up { from { transform: translateY(118%) rotate(5deg); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes show { from { opacity: 0; transform: translateY(24px); } }
-.lead { @include body-lg; max-width: 21em; margin-bottom: 26px; @include motion { animation: show 1s 0.95s var(--ease-out) backwards; } }
+.lead { @include body-lg; max-width: 21em; margin-bottom: 26px; @include motion { animation: show 1s 0.7s var(--ease-out) backwards; } }
 .actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.front .actions { gap: 12px 20px; @include tablet { column-gap: 32px; } @include motion { animation: show 1s 1.1s var(--ease-out) backwards; } }
+.front .actions { gap: 12px 20px; @include tablet { column-gap: 32px; } @include motion { animation: show 1s 0.85s var(--ease-out) backwards; } }
 .talk {
   @include body-md; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; @include tablet { gap: 24px; } text-decoration: none; border-bottom: 1px solid var(--soft); transition: border-color var(--quick) ease;
   svg { transition: transform var(--base) var(--ease-out); } @include hover { border-color: var(--mark); svg { transform: translate(3px, -3px); } }
@@ -163,6 +163,11 @@
 }
 
 /* Contact */
-.contact { min-height: 110vh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 5vh, 52px); padding: var(--s7) var(--side) var(--s6); h2 { @include display; margin-left: -0.03em; } }
+.contact { overflow-x: clip; min-height: 110vh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 5vh, 52px); padding: var(--s7) var(--side) var(--s6); h2 { @include display; margin-left: -0.03em; } }
+/* The portrait comes back here. With motion on, the canvas draws it. */
+.again {
+  position: absolute; z-index: -1; right: 50%; top: 4vh; translate: 50%; height: 70vh; width: auto; max-width: none; opacity: 0.5; @include motion { display: none; }
+  @include desktop { right: 26.5%; top: auto; bottom: 0; height: 100vh; opacity: 1; }
+}
 .email a { @include title-lg; font-size: clamp(26px, 2.6vw, 37.5px); text-decoration: none; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 100% 1px; padding-bottom: 8px; transition: color var(--quick) ease; @include hover { color: var(--primary); } }
 .reach { @media (max-width: 700px) { > :global(.button) { width: 100%; } } display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
