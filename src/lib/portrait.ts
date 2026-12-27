@@ -13,25 +13,32 @@ float gone(vec2 uv) { return away * 1.5 - ((1. - uv.y) * 1.02 + noise(uv * 9.) *
 
 const pictureVertex = `attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }`;
 const pictureFragment = /* glsl */ `${shared}
+// Short dark strokes on a slanted, wavy grid, like a print. Darker tones get longer ones.
+float strokes(vec2 q, vec2 uv, float s, float l, out vec2 g, out float one) {
+  g = mat2(.93, -.36, .36, .93) * q / vec2(s * 1.35, s);
+  g.y += (noise(uv * vec2(24., 37.)) - .5) * 1.8;
+  g.x += .5 * mod(floor(g.y), 2.);
+  one = hash(floor(g));
+  vec2 d = fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .3;
+  float r = mix(.5, .2, sqrt(l)) + (one - .5) * .16;
+  return mix(1.1, .4, 1. - smoothstep(r - .13, r + .13, length(d * vec2(.72, 1.25))));
+}
 void main() {
   vec2 px = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr, uv = (px - box.xy) / box.zw;
   if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) { gl_FragColor = vec4(0.); return; }
   float l = part(uv, 0.), body = part(uv, 2.);
-  // Short dark strokes on a slanted, wavy grid, like a print. Darker tones get longer ones.
-  float s = clamp(box.w / 250., 2.1, 3.1);
-  vec2 q = px - box.xy;
-  vec2 g = mat2(.93, -.36, .36, .93) * q / vec2(s * 1.35, s);
-  g.y += (noise(uv * vec2(24., 37.)) - .5) * 1.8;
-  g.x += .5 * mod(floor(g.y), 2.);
-  float one = hash(floor(g));
-  vec2 d = fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .3;
-  float r = mix(.5, .2, sqrt(l)) + (one - .5) * .16;
-  float ink = mix(1.1, .4, 1. - smoothstep(r - .13, r + .13, length(d * vec2(.72, 1.25))));
+  // Finer strokes on the face, and gentler ones around the eye, so brow, lid and lash line stay apart.
+  float face = smoothstep(1., .6, length((uv - vec2(.44, .172)) / vec2(.17, .115)));
+  float eye = smoothstep(1., .45, length((uv - vec2(.408, .146)) / vec2(.085, .042)));
+  float s = clamp(box.w / 250., 2.1, 3.1), one;
+  vec2 q = px - box.xy, g;
+  float ink = strokes(q, uv, s, l, g, one);
+  if (face > 0.) { vec2 g2; float one2; ink = mix(ink, mix(strokes(q, uv, max(s * .58, 1.9 / dpr), l, g2, one2), .86, .25 + eye * .4), face); }
   float grain = hash(floor(px * 1.4) + floor(time * 12.) * 7.);
   // Developing: the brightest parts come up first, unevenly.
   float front = 1.05 - develop * 1.5, n = noise(uv * vec2(7., 9.)) * .3 + hash(floor(g)) * .16;
   float up = smoothstep(front, front + .28, l * .75 + n);
-  vec3 c = vec3(1., .975, .94) * l * .92 * ink * up * mix(.76, 1.2, grain);
+  vec3 c = vec3(1., .975, .94) * l * .92 * ink * up * mix(mix(.76, .92, face), mix(1.2, 1.06, face), grain);
   c += vec3(.035) * body * up * grain;
   // The rim breaks into sparks, some of them just outside the outline.
   vec2 at = px / 1.8, cell = floor(at);
@@ -117,7 +124,7 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
       clear = false;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio, small ? 2 : 1.5);
+      const dpr = Math.min(window.devicePixelRatio, small ? 3 : 2);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);

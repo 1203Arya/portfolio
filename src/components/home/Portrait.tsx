@@ -43,7 +43,7 @@ export function Portrait() {
       return { x: x + (beside.x - x) * k - (tall * RATIO) / 2, y: y + (beside.y - y) * k, width: tall * RATIO, height: tall };
     };
 
-    portrait(canvas, "/images/me/full-light.webp", stand)
+    portrait(canvas, "/images/me/full-light-2.webp", stand)
       .then((made) => {
         if (over) return made.stop();
         drawing = made;
@@ -99,7 +99,7 @@ export function Portrait() {
       <div ref={layer} className={css.develop} aria-hidden="true" />
       <div className={css.stand}>
         <div ref={place} className={css.portrait}>
-          <Image src="/images/me/full.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 62svh, 80vw" />
+          <Image src="/images/me/full-2.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 62svh, 80vw" />
         </div>
       </div>
     </>
