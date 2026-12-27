@@ -34,7 +34,7 @@ export function Portrait() {
       const h = innerHeight;
       const wide = w >= 1000;
       const r = box.getBoundingClientRect();
-      const width = wide ? (path.end ? Math.min(w * 0.58, h * 0.86 * RATIO) : Math.min(w * 0.43, h * 0.74 * RATIO)) : Math.min(w * (path.end ? 0.88 : 1), h * 0.62 * RATIO);
+      const width = wide ? (path.end ? Math.min(w * 0.58, h * 0.86 * RATIO) : Math.min(w * 0.4, h * 0.7 * RATIO)) : Math.min(w * (path.end ? 0.88 : 1), h * (path.end ? 0.37 : 0.62) * RATIO);
       const height = width / RATIO;
       const y = wide ? (path.end ? h * 0.93 - height : h * 0.5 - height / 2) : h * (path.end ? 0.02 : 0.05);
       const k = path.end || path.move;

@@ -8,8 +8,8 @@ uniform float dpr, time, develop, away, sweep, sway, dim;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float part(vec2 uv, float n) { return texture2D(photo, vec2(uv.x, (clamp(uv.y, .003, .997) + n) / 3.)).r; }
-// It lets go from the shoulders up.
-float gone(vec2 uv) { return away * 1.5 - ((1. - uv.y) * 1.02 + noise(uv * 9.) * .22); }`;
+// It lets go everywhere at once, so the whole figure stays readable until it is gone.
+float gone(vec2 uv) { return away * 2.1 - (noise(uv * 26.) * .6 + noise(uv * 110.) * .4); }`;
 
 const pictureVertex = `attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }`;
 const pictureFragment = /* glsl */ `${shared}
@@ -47,7 +47,7 @@ void main() {
   float rim = part(uv, 1.) * mix(.25, 1., hash(cell + 4.)) * mix(.6, 1., round) + part(uv + loose, 1.) * step(.55, hash(cell + 2.)) * round * 1.1;
   float edge = smoothstep(uv.y - .25, uv.y, sweep * 1.3);
   c += mix(vec3(.85, .34, .1), vec3(1., .66, .34), clamp(rim, 0., 1.)) * rim * edge * (.92 + .14 * sin(time * .7 + uv.y * 5.) + sway * .35);
-  c *= 1. - smoothstep(0., .12, gone(uv));
+  c *= 1. - smoothstep(0., .5, gone(uv));
   c = min(c * dim, 1.);
   gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
 }`;
