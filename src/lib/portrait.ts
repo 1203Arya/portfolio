@@ -28,9 +28,9 @@ void main() {
   if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) { gl_FragColor = vec4(0.); return; }
   float l = part(uv, 0.), body = part(uv, 2.);
   // Finer strokes on the face, and gentler ones around the eye, so brow, lid and lash line stay apart.
-  float face = smoothstep(1., .6, length((uv - vec2(.44, .172)) / vec2(.17, .115)));
-  float eye = smoothstep(1., .45, length((uv - vec2(.408, .146)) / vec2(.085, .042)));
-  float s = clamp(box.w / 250., 2.1, 3.1), one;
+  float face = smoothstep(1., .6, length((uv - vec2(.79, .21)) / vec2(.17, .23)));
+  float eye = smoothstep(1., .45, length((uv - vec2(.735, .225)) / vec2(.05, .07)));
+  float s = clamp(box.w / 330., 1.8, 2.7), one;
   vec2 q = px - box.xy, g;
   float ink = strokes(q, uv, s, l, g, one);
   if (face > 0.) { vec2 g2; float one2; ink = mix(ink, mix(strokes(q, uv, max(s * .58, 1.9 / dpr), l, g2, one2), .86, .25 + eye * .4), face); }
@@ -64,7 +64,7 @@ void main() {
   float lane = (floor(mix(seed.x, hash(seed * 13.7), .75) * 46.) - 23.) / 46.;
   float y = from.y + g * g * size.y * (.35 + r * .9);
   float waist = .35 + .65 * pow(abs(y / size.y - .62) * 1.6, 1.3);
-  vec2 to = vec2(size.x * .5 + lane * box.w * 1.1 * waist + sin(y * .012 + lane * 9. + time * .6) * 10., y);
+  vec2 to = vec2(size.x * .5 + lane * box.w * .75 * waist + sin(y * .012 + lane * 9. + time * .6) * 10., y);
   vec2 p = mix(from, to, into);
   p.x += sin(g * 6. + r * 40.) * 14. * into * (1. - into);
   gl_Position = vec4(p / size * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
@@ -99,8 +99,8 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
     return { p, buffer, at, attribute: gl.getAttribLocation(p, attribute), count: points.length / 2 };
   };
   const small = window.innerWidth < 1000;
-  const across = small ? 120 : 180;
-  const down = small ? 160 : 245;
+  const across = small ? 160 : 240;
+  const down = small ? 130 : 200;
   const seeds = new Float32Array(across * down * 2).map((_, i) => (i % 2 ? (Math.floor((i >> 1) / across) + Math.random()) / down : (((i >> 1) % across) + Math.random()) / across));
   const picture = program(pictureVertex, pictureFragment, "at", new Float32Array([-1, -1, 3, -1, -1, 3]));
   const dust = program(dustVertex, dustFragment, "seed", seeds);

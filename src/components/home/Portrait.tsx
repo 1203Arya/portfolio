@@ -6,7 +6,7 @@ import { portrait } from "@/lib/portrait";
 import { useLive } from "../Stage";
 import css from "./Home.module.scss";
 
-const RATIO = 800 / 1228;
+const RATIO = 3640 / 3180;
 
 /** The photo, developing out of the dark. Without motion it is a finished picture. */
 export function Portrait() {
@@ -26,24 +26,24 @@ export function Portrait() {
       drawing.draw(time);
     };
 
-    // Where it stands: above the name, beside "Every app has a surface", and at the end beside the email.
+    // Where it sits: always against the right edge, where the photo itself ends. It moves back beside
+    // "Every app has a surface", and returns at the end beside the email.
     const path = { move: 0, end: 0 };
     const stand = () => {
       const w = document.documentElement.clientWidth;
       const h = innerHeight;
       const wide = w >= 1000;
       const r = box.getBoundingClientRect();
-      const height = wide ? h * (path.end ? 0.86 : 0.94) : path.end ? h * 0.6 : Math.min(h * 0.88, w * 1.9);
-      const beside = { x: w * (wide ? 0.75 : path.end ? 0.75 : 0.5), y: h * 0.03, height };
-      if (path.end) return { x: beside.x - height * RATIO / 2, y: beside.y, width: height * RATIO, height };
-      const k = path.move;
-      const tall = r.height + (beside.height - r.height) * k;
-      const x = r.x + r.width / 2;
-      const y = r.y + scrollY;
-      return { x: x + (beside.x - x) * k - (tall * RATIO) / 2, y: y + (beside.y - y) * k, width: tall * RATIO, height: tall };
+      const width = wide ? (path.end ? Math.min(w * 0.58, h * 0.86 * RATIO) : Math.min(w * 0.43, h * 0.74 * RATIO)) : Math.min(w * (path.end ? 0.88 : 1), h * 0.62 * RATIO);
+      const height = width / RATIO;
+      const y = wide ? (path.end ? h * 0.93 - height : h * 0.5 - height / 2) : h * (path.end ? 0.02 : 0.05);
+      const k = path.end || path.move;
+      const from = r.y + scrollY;
+      const now = r.width + (width - r.width) * k;
+      return { x: w + 8 - now, y: from + (y - from) * k, width: now, height: now / RATIO };
     };
 
-    portrait(canvas, "/images/me/full-light-2.webp", stand)
+    portrait(canvas, "/images/me/seated-light.webp", stand)
       .then((made) => {
         if (over) return made.stop();
         drawing = made;
@@ -99,7 +99,7 @@ export function Portrait() {
       <div ref={layer} className={css.develop} aria-hidden="true" />
       <div className={css.stand}>
         <div ref={place} className={css.portrait}>
-          <Image src="/images/me/full-2.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 62svh, 80vw" />
+          <Image src="/images/me/seated-still.webp" alt="Black and white portrait of Aryaman sitting on the ground in profile, looking down, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 60vw, 100vw" />
         </div>
       </div>
     </>

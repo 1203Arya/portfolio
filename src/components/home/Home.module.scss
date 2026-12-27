@@ -5,11 +5,11 @@
 .meta { @include caption; color: var(--soft); }
 
 /* Hero */
-.hero { min-height: max(100vh, 600px); min-height: max(100svh, 600px); display: flex; flex-direction: column; padding: 58px var(--side) 0; overflow-x: clip; text-align: center; }
-/* The whole photograph stands above the name, and between its two words on a wide screen. Its height decides its size, so nothing is cut. */
-.stand { flex: 1; position: relative; min-height: 112vw; margin-bottom: 10px; @include tablet { min-height: 420px; } }
+.hero { min-height: max(100vh, 600px); min-height: max(100svh, 600px); display: flex; flex-direction: column; padding: calc(66px + 3svh) var(--side) 0; overflow-x: clip; text-align: left; }
+/* The whole figure, never cut: it sits against the right edge, with the name in the empty space beside the head. */
+.stand { order: 1; flex: none; position: relative; width: min(100vw, 70svh); aspect-ratio: 3640 / 3180; margin: -19vw calc(var(--side) * -1) 0 auto; @include tablet { margin-top: -26vw; } }
 .portrait {
-  position: absolute; z-index: -1; left: 50%; top: 0; height: 100%; max-height: 190vw; aspect-ratio: 800 / 1228; translate: -48.5%;
+  position: absolute; z-index: -1; inset: 0;
   img { @include motion { opacity: 0; } }
   &[data-flat] img { opacity: 1; }
 }
@@ -22,15 +22,15 @@
 }
 @keyframes draw { from { clip-path: inset(0 0 100%); } }
 .makes {
-  display: none; position: absolute; left: var(--side); top: max(96px, 15svh); text-align: left; @include code; color: var(--subtle); line-height: 2.3;
-  p { color: var(--mark); margin-bottom: 16px; }
-  @include desktop { display: block; }
+  display: none; position: absolute; left: var(--side); top: max(92px, 13svh); gap: 28px; @include code; color: var(--subtle);
+  p { color: var(--mark); } ul { display: flex; gap: 28px; }
+  @include desktop { display: flex; @media (max-height: 720px) { display: none; } }
   @include motion { animation: appear 1.2s 0.2s ease backwards; }
 }
-.front { display: flex; flex-direction: column; align-items: center; }
+.front { display: contents; }
 .eyebrow { @include code; color: var(--second); margin-bottom: 12px; @include motion { animation: appear 1.2s 0.45s ease backwards; } }
 .name {
-  font: 400 min(12vw, 96px) / 1.05 var(--font-name); letter-spacing: -0.03em; margin-bottom: 14px; white-space: nowrap; will-change: transform;
+  font: 400 min(16.6vw, 17svh) / 0.95 var(--font-name); letter-spacing: -0.03em; margin-bottom: 0; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; will-change: transform;
   > :global(.sr) { font-size: 1rem; }
   > .word:last-child { font-style: italic; }
 }
@@ -42,15 +42,15 @@
 @keyframes up { from { transform: translateY(118%) rotate(5deg); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes show { from { opacity: 0; transform: translateY(24px); } }
-.lead { @include body-lg; max-width: 21em; margin-bottom: 16px; @include motion { animation: show 1s 0.7s var(--ease-out) backwards; } }
+.lead { order: 2; @include body-lg; max-width: 21em; margin: clamp(0px, 2.4svh - 14px, 28px) 0 14px; @include motion { animation: show 1s 0.7s var(--ease-out) backwards; } }
 .actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.front .actions { gap: 12px 20px; @include tablet { column-gap: 32px; } @include motion { animation: show 1s 0.85s var(--ease-out) backwards; } }
+.front .actions { order: 3; justify-content: flex-start; gap: 12px 20px; @include tablet { column-gap: 32px; } @include motion { animation: show 1s 0.85s var(--ease-out) backwards; } }
 .talk {
   @include body-md; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; @include tablet { gap: 24px; } text-decoration: none; border-bottom: 1px solid var(--soft); transition: border-color var(--quick) ease;
   svg { transition: transform var(--base) var(--ease-out); } @include hover { border-color: var(--mark); svg { transform: translate(3px, -3px); } }
 }
 .foot {
-  @include code; color: var(--subtle); display: flex; justify-content: space-between; align-items: center; margin-top: clamp(16px, 4svh, 44px); padding-bottom: 14px;
+  @include code; color: var(--subtle); display: flex; justify-content: space-between; align-items: center; order: 4; margin-top: auto; padding: 14px 0;
   > span { display: none; align-items: center; gap: 14px; &:first-child { display: inline-flex; } }
   @include motion { animation: appear 1.2s 1.4s ease backwards; }
   @include desktop { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 20px; > span { display: inline-flex; } > :nth-child(3) { justify-self: end; } }
@@ -61,16 +61,12 @@
 
 /* Also for a phone held sideways. */
 @media (min-width: 1000px), (min-width: 640px) and (max-height: 500px) {
-  .hero { min-height: 100vh; min-height: max(100svh, 340px); --top: 14px; --tall: min(100svh - 66px - var(--top), 66vw); --mid: calc(var(--tall) * 0.478 + 36px); padding-top: 0; @media (max-width: 1159px) { --top: 70px; } }
-  .stand { position: absolute; inset: auto 0 62px; height: var(--tall); min-height: 0; margin: 0; }
-  .front { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) var(--mid) minmax(0, 1fr); align-content: center; padding-top: 15svh; }
-  .name {
-    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; font-size: min((50vw - var(--side) - var(--mid) / 2) / 4.05, 22svh); margin-bottom: 18px;
-    > .word { grid-row: 1; justify-self: end; &:last-child { grid-column: 3; justify-self: start; } }
-  }
-  .eyebrow { grid-column: 3; justify-self: start; }
-  .lead { grid-column: 1; justify-self: end; text-align: right; max-width: 17em; margin: 0; }
-  .front .actions { grid-column: 3; justify-content: flex-start; align-self: start; }
+  .hero { min-height: 100vh; min-height: max(100svh, 340px); padding-top: 0; }
+  .stand { position: absolute; right: 0; bottom: 62px; width: min((100svh - 156px) * 1.1447, 59vw); margin: 0; }
+  .front { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 9svh; }
+  .name { font-size: min(12.4vw, 21svh); line-height: 0.92; }
+  .lead { max-width: 17em; margin-top: 22px; }
+  @media (max-height: 500px) { .front { padding-top: 72px; justify-content: flex-start; } .eyebrow { display: none; } .name { font-size: 16svh; } .lead { margin: 12px 0 8px; } }
 }
 
 /* Going under */
@@ -182,8 +178,8 @@
 .contact { overflow-x: clip; min-height: 110vh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 5vh, 52px); padding: var(--s7) var(--side) 20px; @include tablet { padding-bottom: var(--s6); } h2 { @include display; margin-left: -0.03em; } }
 /* The portrait comes back here. With motion on, the canvas draws it. */
 .again {
-  position: absolute; z-index: -1; right: 25%; top: calc(100% - 84svh); translate: 50%; height: 60svh; width: auto; max-width: none; opacity: 0.8; @include motion { display: none; }
-  @include desktop { right: 25%; top: auto; bottom: 0; height: 82vh; opacity: 1; }
+  position: absolute; z-index: -1; right: 0; top: calc(100% - 84svh); width: 88vw; height: auto; max-width: none; opacity: 0.8; @include motion { display: none; }
+  @include desktop { top: auto; bottom: 0; width: min(58vw, 98vh); opacity: 1; }
 }
 .email a { @include title-lg; font-size: clamp(26px, 2.6vw, 37.5px); text-decoration: none; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 100% 1px; padding-bottom: 8px; transition: color var(--quick) ease; @include hover { color: var(--primary); } }
 .reach { @media (max-width: 700px) { > :global(.button) { width: 100%; } } display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
