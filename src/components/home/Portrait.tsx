@@ -29,8 +29,8 @@ export function Portrait() {
       const h = innerHeight;
       const wide = w >= 1000;
       const r = box.getBoundingClientRect();
-      const height = wide ? h * 1.16 : Math.min(h * 0.72, w * 1.5);
-      const beside = { x: w * (wide ? 0.735 : 0.5), y: h * (wide ? 0.02 : 0.04), height };
+      const height = wide ? h * 1.16 : w * (w < 701 ? 1.58 : 1.16);
+      const beside = { x: w * (wide ? 0.735 : 0.5), y: h * (wide ? 0.02 : 0.03), height };
       if (path.end) return { x: beside.x - height * RATIO / 2, y: beside.y, width: height * RATIO, height };
       const k = path.move;
       const tall = r.height + (beside.height - r.height) * k;
@@ -62,7 +62,7 @@ export function Portrait() {
           // At the end the threads gather into it again.
           gsap.fromTo(state, { away: 1 }, { away: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: '[data-scene="contact"]', start: "top 75%", end: "top 5%", scrub: true, onToggle: (t) => {
             path.end = t.isActive || t.progress === 1 ? 1 : 0;
-            state.dim = path.end && !small ? 1 : small ? 0.5 : 1;
+            state.dim = path.end && !small ? 1 : small ? 0.62 : 1;
           } } });
         });
         if (matchMedia("(pointer: fine)").matches) {
