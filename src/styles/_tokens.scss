@@ -19,5 +19,6 @@ $tablet: 701px;
 @mixin body-md { font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 1.75; letter-spacing: 0; }
 @mixin body-sm { @include body-md; font-size: 13px; }
 @mixin caption { font-family: var(--font-body); font-weight: 400; font-size: 12px; line-height: 1.6; letter-spacing: 0; }
+@mixin code { font-family: var(--font-code); font-weight: 400; font-size: 11px; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; }
 @mixin label-md { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: 0; }
 @mixin wrap { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }

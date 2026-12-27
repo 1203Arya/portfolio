@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Stage } from "@/components/Stage";
 import { person, siteUrl } from "@/content/site";
 import "@/styles/globals.scss";
-import { sans, serif } from "./fonts";
+import { name, sans, serif } from "./fonts";
 
 const description = "Aryaman Sharma is a second-year computer science and AI/ML student building databases, simulations and tools. See the work, how it was done and what is unfinished.";
 
@@ -24,7 +24,7 @@ const boot = `try{var d=document.documentElement,m=localStorage.getItem("motion"
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${name.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

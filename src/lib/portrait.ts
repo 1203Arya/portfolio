@@ -1,0 +1,143 @@
+// The picture holds three greys on top of each other: light on the photo, rim light, and where the figure is.
+const shared = /* glsl */ `
+precision highp float;
+uniform sampler2D photo;
+uniform vec4 box;
+uniform vec2 size;
+uniform float dpr, time, develop, away, sweep, sway;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+float part(vec2 uv, float n) { return texture2D(photo, vec2(uv.x, (clamp(uv.y, .003, .997) + n) / 3.)).r; }
+// It lets go from the shoulders up.
+float gone(vec2 uv) { return away * 1.5 - ((.8 - uv.y) * 1.05 + noise(uv * 9.) * .22); }`;
+
+const pictureVertex = `attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }`;
+const pictureFragment = /* glsl */ `${shared}
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr, uv = (px - box.xy) / box.zw;
+  if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) { gl_FragColor = vec4(0.); return; }
+  float l = part(uv, 0.), body = part(uv, 2.);
+  // Short strokes on a slanted, wavy grid, uneven like a print. Darker tones leave bigger gaps between them.
+  float s = max(2.1, box.w / 270.);
+  vec2 q = px - box.xy;
+  vec2 g = mat2(.95, -.31, .31, .95) * q / vec2(s * 1.9, s);
+  g.y += (noise(uv * 30.) - .5) * 2.2;
+  g.x += .5 * mod(floor(g.y), 2.) + hash(vec2(floor(g.y), 3.)) * .7;
+  float one = hash(floor(g));
+  vec2 d = (fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .22) * vec2(.95, 1.);
+  float r = mix(.16, .72, sqrt(l)) + (one - .5) * .3;
+  float ink = mix(.42, 1.14, 1. - smoothstep(r - .24, r + .12, length(d)));
+  float grain = hash(floor(px * 1.4) + floor(time * 12.) * 7.);
+  // Developing: the brightest parts come up first, unevenly.
+  float front = 1.05 - develop * 1.5, n = noise(uv * vec2(7., 9.)) * .3 + hash(floor(g)) * .16;
+  float up = smoothstep(front, front + .28, l * .75 + n);
+  vec3 c = vec3(1., .975, .94) * l * .92 * ink * up * mix(.76, 1.2, grain);
+  c += vec3(.02) * body * up * grain;
+  // The rim breaks into sparks, some of them just outside the outline.
+  vec2 at = px / 2.2, cell = floor(at);
+  float round = smoothstep(.55, .2, length(fract(at) - .5));
+  vec2 loose = (vec2(hash(cell), hash(cell + 9.)) - .5) * vec2(.022, .024);
+  float rim = part(uv, 1.) * mix(.25, 1., hash(cell + 4.)) * mix(.6, 1., round) + part(uv + loose, 1.) * step(.55, hash(cell + 2.)) * round * 1.1;
+  float edge = smoothstep(uv.y - .25, uv.y, sweep * 1.3);
+  c += mix(vec3(.85, .34, .1), vec3(1., .66, .34), clamp(rim, 0., 1.)) * rim * edge * (.92 + .14 * sin(time * .7 + uv.y * 5.) + sway * .35);
+  c *= 1. - smoothstep(0., .12, gone(uv));
+  c = min(c, 1.);
+  gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
+}`;
+
+const dustVertex = /* glsl */ `${shared}
+attribute vec2 seed;
+varying float a;
+varying vec3 tint;
+void main() {
+  float l = part(seed, 0.), rim = part(seed, 1.), r = hash(seed * 91.7), r2 = hash(seed * 37.1 + 2.);
+  float g = clamp(gone(seed) * 1.6, 0., 1.6), into = smoothstep(.1, 1., g);
+  vec2 from = box.xy + seed * box.zw;
+  // Each dot falls into one of the threads that the next section is drawn with.
+  float lane = (floor(mix(seed.x, hash(seed * 13.7), .75) * 46.) - 23.) / 46.;
+  float y = from.y + g * g * size.y * (.35 + r * .9);
+  float waist = .35 + .65 * pow(abs(y / size.y - .62) * 1.6, 1.3);
+  vec2 to = vec2(size.x * .5 + lane * box.z * 1.05 * waist + sin(y * .012 + lane * 9. + time * .6) * 10., y);
+  vec2 p = mix(from, to, into);
+  p.x += sin(g * 6. + r * 40.) * 14. * into * (1. - into);
+  gl_Position = vec4(p / size * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
+  a = smoothstep(0., .06, g) * (1. - smoothstep(1.15, 1.6, g)) * (l * 1.2 + rim * 1.2 + .1) * step(.1, part(seed, 2.));
+  tint = mix(vec3(.945, .93, .9), vec3(1., .55, .27), clamp(rim * 1.6 + step(.965, r2), 0., 1.));
+  gl_PointSize = dpr * mix(1.3, 2.8, r2);
+}`;
+const dustFragment = `precision highp float; varying float a; varying vec3 tint; void main() { gl_FragColor = vec4(tint, 1.) * min(a, 1.) * smoothstep(1., .3, length(gl_PointCoord - .5) * 2.); }`;
+
+/** Draws the portrait where `place` says it is, on a canvas that covers the screen. */
+export async function portrait(canvas: HTMLCanvasElement, src: string, place: () => DOMRect) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  const gl = canvas.getContext("webgl", { antialias: false });
+  if (!gl) throw new Error("No WebGL");
+
+  const program = (vertex: string, fragment: string, attribute: string, points: Float32Array) => {
+    const p = gl.createProgram()!;
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(p, shader);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? "Shader failed");
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+    const at = Object.fromEntries(["box", "size", "dpr", "time", "develop", "away", "sweep", "sway"].map((k) => [k, gl.getUniformLocation(p, k)]));
+    return { p, buffer, at, attribute: gl.getAttribLocation(p, attribute), count: points.length / 2 };
+  };
+  const small = window.innerWidth < 1000;
+  const across = small ? 150 : 230;
+  const down = small ? 125 : 192;
+  const seeds = new Float32Array(across * down * 2).map((_, i) => (i % 2 ? (Math.floor((i >> 1) / across) + Math.random()) / down : (((i >> 1) % across) + Math.random()) / across));
+  const picture = program(pictureVertex, pictureFragment, "at", new Float32Array([-1, -1, 3, -1, -1, 3]));
+  const dust = program(dustVertex, dustFragment, "seed", seeds);
+
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE);
+
+  const state = { develop: 0, sweep: 0, away: 0, sway: 0, x: 0, y: 0 };
+  let clear = true;
+  return {
+    state,
+    draw(time: number) {
+      if (state.away >= 1 || !state.sweep) {
+        if (!clear) gl.clear(gl.COLOR_BUFFER_BIT);
+        clear = true;
+        return;
+      }
+      clear = false;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio, small ? 2 : 1.5);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      const r = place();
+      for (const { p, buffer, at, attribute, count } of state.away > 0 ? [picture, dust] : [picture]) {
+        gl.useProgram(p);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.enableVertexAttribArray(attribute);
+        gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform4f(at.box, r.x + state.x, r.y + state.y, r.width, r.height);
+        gl.uniform2f(at.size, w, h);
+        gl.uniform1f(at.dpr, dpr);
+        gl.uniform1f(at.time, time);
+        for (const k of ["develop", "away", "sweep", "sway"] as const) gl.uniform1f(at[k], state[k]);
+        gl.drawArrays(count === 3 ? gl.TRIANGLES : gl.POINTS, 0, count);
+      }
+    },
+    stop: () => gl.getExtension("WEBGL_lose_context")?.loseContext(),
+  };
+}

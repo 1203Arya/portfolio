@@ -1,15 +1,17 @@
-import { ArrowDown, ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { project } from "@/content/projects";
 import { journey, person, skills } from "@/content/site";
 import { Go, Out } from "../Go";
+import { MotionSwitch } from "../MotionSwitch";
 import { Builds } from "./Builds";
 import { CopyEmail } from "./CopyEmail";
 import { Gate } from "./Gate";
 import css from "./Home.module.scss";
 import { HomeMotion } from "./HomeMotion";
 import { Network } from "./Network";
+import { Portrait } from "./Portrait";
 import { Queries } from "./Queries";
 import { Statements } from "./Statements";
 
@@ -58,15 +60,28 @@ export function Home() {
       <HomeMotion />
 
       <section className={css.hero} data-scene="hero" aria-label="Introduction">
-        <h1 className={css.name} tabIndex={-1}>
-          <Letters word="Aryaman" /> <Letters word="Sharma" from={4} />
-        </h1>
-        <div className={css.lead}>
-          <p>{person.role}</p>
+        <Portrait />
+        <span className={css.rules} aria-hidden="true" />
+        <div className={css.makes}>
+          <p>I build</p>
+          <ul><li>Databases</li><li>Simulations</li><li>Tools</li></ul>
+        </div>
+        <div className={css.front}>
+          <p className={css.eyebrow}>Working on what runs underneath</p>
+          <h1 className={css.name} tabIndex={-1}>
+            <Letters word="Aryaman" /> <Letters word="Sharma" from={5} />
+          </h1>
+          <p className={css.lead}>I&apos;m a second-year student, building databases, simulations and&nbsp;tools.</p>
           <div className={css.actions}>
-            <Go href="/#work" className="button primary" data-magnet="">See the work <ArrowDown size={18} aria-hidden="true" /></Go>
-            <Go href="/#contact" className="button ghost" data-magnet="">Say hello <ArrowDownRight size={18} aria-hidden="true" /></Go>
+            <Go href="/#work" className="button" data-magnet="">Explore my work <ArrowDown aria-hidden="true" /></Go>
+            <Go href="/#contact" className={css.talk} data-magnet="">Start a conversation <ArrowUpRight size={20} aria-hidden="true" /></Go>
           </div>
+        </div>
+        <div className={css.foot}>
+          <span>Scroll to go under <ArrowDown size={14} aria-hidden="true" /></span>
+          <span>{person.school}</span>
+          <span>B.Tech CSE (AI/ML)</span>
+          <MotionSwitch boxed />
         </div>
       </section>
 

@@ -16,7 +16,7 @@ const within = (name: string, t: number) => () => {
 
 export function HomeMotion() {
   useDeep(() => [
-    { shape: "medusa", start: () => 0, end: () => innerHeight * 0.45, pulse: 1, light: 1.15, wide: { x: 0.12, y: 0.28, size: 1.02, tilt: 0.16, roll: -0.22, spin: 0.07, rise: 0.5 }, tall: { x: 0.1, y: 0.32, size: 0.68, rise: 0.4 } },
+    { shape: "column", start: () => 0, end: () => innerHeight * 0.3, light: 0, wide: { size: 0.9, rise: 0.4 }, tall: { size: 0.7 } },
     { shape: "column", start: top('[data-scene="under"]', -0.05), end: top('[data-scene="under"]', 0.75), glints: 1.6, wide: { x: 0.52, size: 1.05, spin: 0.16, roll: 0.12 }, tall: { x: 0.45, size: 0.8 }, light: 0.95 },
     { shape: "water", start: within("query", 0), end: within("query", 1.1), waves: 1, wide: { y: -0.5, size: 1.35, tilt: 0.3 }, tall: { y: -0.35, size: 0.9 }, light: 0.8 },
     { shape: "approve", start: within("gate", 0), end: within("gate", 1), glints: 3.4, wide: { x: 0.02, y: -0.04, size: 1.12, tilt: 0.1 }, tall: { y: 0, size: 0.62 }, light: 1 },
