@@ -6,7 +6,7 @@ import { portrait } from "@/lib/portrait";
 import { useLive } from "../Stage";
 import css from "./Home.module.scss";
 
-const RATIO = 800 / 670;
+const RATIO = 800 / 1228;
 
 /** The photo, developing out of the dark. Without motion it is a finished picture. */
 export function Portrait() {
@@ -33,8 +33,8 @@ export function Portrait() {
       const h = innerHeight;
       const wide = w >= 1000;
       const r = box.getBoundingClientRect();
-      const height = wide ? h * 1.16 : w * 1.16;
-      const beside = { x: w * (wide ? 0.735 : 0.5), y: h * (wide ? 0.02 : 0.03), height };
+      const height = wide ? h * (path.end ? 0.86 : 0.94) : path.end ? h * 0.6 : Math.min(h * 0.88, w * 1.9);
+      const beside = { x: w * (wide ? 0.75 : path.end ? 0.75 : 0.5), y: h * 0.03, height };
       if (path.end) return { x: beside.x - height * RATIO / 2, y: beside.y, width: height * RATIO, height };
       const k = path.move;
       const tall = r.height + (beside.height - r.height) * k;
@@ -99,7 +99,7 @@ export function Portrait() {
       <div ref={layer} className={css.develop} aria-hidden="true" />
       <div className={css.stand}>
         <div ref={place} className={css.portrait}>
-          <Image src="/images/me/portrait.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 701px) 90svh, 160vw" />
+          <Image src="/images/me/portrait.webp" alt="Black and white portrait of Aryaman, looking to the left, with warm light along the hair and shoulder" fill loading="eager" fetchPriority="high" sizes="(min-width: 1000px) 62svh, 80vw" />
         </div>
       </div>
     </>

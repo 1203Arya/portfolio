@@ -9,7 +9,7 @@ float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32)
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float part(vec2 uv, float n) { return texture2D(photo, vec2(uv.x, (clamp(uv.y, .003, .997) + n) / 3.)).r; }
 // It lets go from the shoulders up.
-float gone(vec2 uv) { return away * 1.5 - ((.8 - uv.y) * 1.05 + noise(uv * 9.) * .22); }`;
+float gone(vec2 uv) { return away * 1.5 - ((1. - uv.y) * 1.02 + noise(uv * 9.) * .22); }`;
 
 const pictureVertex = `attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }`;
 const pictureFragment = /* glsl */ `${shared}
@@ -18,10 +18,10 @@ void main() {
   if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) { gl_FragColor = vec4(0.); return; }
   float l = part(uv, 0.), body = part(uv, 2.);
   // Short dark strokes on a slanted, wavy grid, like a print. Darker tones get longer ones.
-  float s = clamp(box.w / 190., 3.2, 4.2);
+  float s = clamp(box.w / 250., 2.1, 3.1);
   vec2 q = px - box.xy;
   vec2 g = mat2(.93, -.36, .36, .93) * q / vec2(s * 1.35, s);
-  g.y += (noise(uv * 24.) - .5) * 1.8;
+  g.y += (noise(uv * vec2(24., 37.)) - .5) * 1.8;
   g.x += .5 * mod(floor(g.y), 2.);
   float one = hash(floor(g));
   vec2 d = fract(g) - .5 + (vec2(one, hash(floor(g) + 5.)) - .5) * .3;
@@ -32,11 +32,11 @@ void main() {
   float front = 1.05 - develop * 1.5, n = noise(uv * vec2(7., 9.)) * .3 + hash(floor(g)) * .16;
   float up = smoothstep(front, front + .28, l * .75 + n);
   vec3 c = vec3(1., .975, .94) * l * .92 * ink * up * mix(.76, 1.2, grain);
-  c += vec3(.02) * body * up * grain;
+  c += vec3(.035) * body * up * grain;
   // The rim breaks into sparks, some of them just outside the outline.
-  vec2 at = px / 2.2, cell = floor(at);
+  vec2 at = px / 1.8, cell = floor(at);
   float round = smoothstep(.55, .2, length(fract(at) - .5));
-  vec2 loose = (vec2(hash(cell), hash(cell + 9.)) - .5) * vec2(.022, .024);
+  vec2 loose = (vec2(hash(cell), hash(cell + 9.)) - .5) * vec2(.022, .014);
   float rim = part(uv, 1.) * mix(.25, 1., hash(cell + 4.)) * mix(.6, 1., round) + part(uv + loose, 1.) * step(.55, hash(cell + 2.)) * round * 1.1;
   float edge = smoothstep(uv.y - .25, uv.y, sweep * 1.3);
   c += mix(vec3(.85, .34, .1), vec3(1., .66, .34), clamp(rim, 0., 1.)) * rim * edge * (.92 + .14 * sin(time * .7 + uv.y * 5.) + sway * .35);
@@ -57,7 +57,7 @@ void main() {
   float lane = (floor(mix(seed.x, hash(seed * 13.7), .75) * 46.) - 23.) / 46.;
   float y = from.y + g * g * size.y * (.35 + r * .9);
   float waist = .35 + .65 * pow(abs(y / size.y - .62) * 1.6, 1.3);
-  vec2 to = vec2(size.x * .5 + lane * box.z * 1.05 * waist + sin(y * .012 + lane * 9. + time * .6) * 10., y);
+  vec2 to = vec2(size.x * .5 + lane * box.w * 1.1 * waist + sin(y * .012 + lane * 9. + time * .6) * 10., y);
   vec2 p = mix(from, to, into);
   p.x += sin(g * 6. + r * 40.) * 14. * into * (1. - into);
   gl_Position = vec4(p / size * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
@@ -92,8 +92,8 @@ export async function portrait(canvas: HTMLCanvasElement, src: string, place: ()
     return { p, buffer, at, attribute: gl.getAttribLocation(p, attribute), count: points.length / 2 };
   };
   const small = window.innerWidth < 1000;
-  const across = small ? 150 : 230;
-  const down = small ? 125 : 192;
+  const across = small ? 120 : 180;
+  const down = small ? 160 : 245;
   const seeds = new Float32Array(across * down * 2).map((_, i) => (i % 2 ? (Math.floor((i >> 1) / across) + Math.random()) / down : (((i >> 1) % across) + Math.random()) / across));
   const picture = program(pictureVertex, pictureFragment, "at", new Float32Array([-1, -1, 3, -1, -1, 3]));
   const dust = program(dustVertex, dustFragment, "seed", seeds);
