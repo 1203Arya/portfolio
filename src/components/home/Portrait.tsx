@@ -29,11 +29,11 @@ export function Portrait() {
     // Where it stands: above the name, beside "Every app has a surface", and at the end beside the email.
     const path = { move: 0, end: 0 };
     const stand = () => {
-      const w = innerWidth;
+      const w = document.documentElement.clientWidth;
       const h = innerHeight;
       const wide = w >= 1000;
       const r = box.getBoundingClientRect();
-      const height = wide ? h * 1.16 : w * (w < 701 ? 1.58 : 1.16);
+      const height = wide ? h * 1.16 : w * 1.16;
       const beside = { x: w * (wide ? 0.735 : 0.5), y: h * (wide ? 0.02 : 0.03), height };
       if (path.end) return { x: beside.x - height * RATIO / 2, y: beside.y, width: height * RATIO, height };
       const k = path.move;
