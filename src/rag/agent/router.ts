@@ -21,7 +21,7 @@ export function route(question: string, entities: GraphNode[]): Plan {
   const q = question.toLowerCase();
   const role = entities.some((e) => e.type === "role") || /\b(recruiter|hire|hiring|suitable|suited|good fit|fit for|candidate|position|why should)\b/.test(q);
   const projects = entities.filter((e) => e.type === "project");
-  const gap = /\b(missing|gaps?|lack(s|ing)?|weak(ness|nesses)?|not (yet )?(have|shown)|still need|improve|limitations?|unfinished|wrong with|doesn'?t .* yet)\b/.test(q);
+  const gap = /\b(missing|gaps?|lack(s|ing)?|weak(ness|nesses)?|shortcomings?|flaws?|drawbacks?|bad at|not good at|kamzori|kamiya?n?|doesn'?t (he )?(know|have)|not (yet )?(have|shown)|still need|improve|limitations?|unfinished|wrong with|doesn'?t .* yet)\b/.test(q);
   const comparative = /\b(strongest|best|most|compare|comparison|which (project|one)|versus| vs\.? |better|more evidence)\b/.test(q);
   const relational = /\b(which projects?|what projects?|where (has|did)|demonstrate|shows?|used (in|on)|use[sd]?\b.*\bprojects?)\b/.test(q);
   const multihop = relational && /\b(and|what technologies|which competenc|what (do|they) (use|demonstrate))\b/.test(q) && /\b(technolog|competenc|skill)/.test(q);

@@ -186,7 +186,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
       trace.strategies = [...new Set([...trace.strategies, ...result.used])];
       const g = grade(question, found.map((f) => ({ text: `${f.claims[0].documentTitle} ${f.passage.text}`, similarity: f.similarity })));
       // Role and skill questions are answered from the graph's recorded evidence, not from wording similarity.
-      sufficient = found.length > 0 && (role || entities.some((e) => e.type === "project" || e.type === "technology") || g.sufficient ||
+      sufficient = plan.route === "gap" || found.length > 0 && (role || entities.some((e) => e.type === "project" || e.type === "technology") || g.sufficient ||
         (plan.route === "profile" && found.some((f) => f.claims.some((c) => wanted(question).has(c.category)))));
       log({ stage: "retrieval", verdict: sufficient ? "sufficient" : g.reason });
       if (sufficient) break;

@@ -54,27 +54,43 @@ function select(question: string, found: Found[], extra: Claim[], entities: Grap
 
 export type Composed = { blocks: Block[]; followUps: string[] };
 
+/** One line for each thing he has built. */
+async function built(engine: Engine): Promise<Block[]> {
+  const made = await edgesFrom(engine.db, "aryaman", ["BUILT", "CONTRIBUTED_TO"]);
+  const blocks = made.map((m) => ({ title: node(engine, m.to).name, sentences: m.claimIds.map((id) => engine.claims.get(id)).filter((c) => authorise(c)).slice(0, 1).map((c) => fact(c!)) }));
+  return blocks.filter((b) => b.sentences.length);
+}
+
+/** Limits of a project are told only to someone who asks whether it works or is finished. */
+const asksState = /\b(deployed|live|real|actually|working|finished|complete|production|accura\w*|wired)\b/i;
+function withoutLimits(engine: Engine, question: string, composed: Composed): Composed {
+  if (asksState.test(question)) return composed;
+  const limit = (s: Sentence) => s.kind === "fact" && s.cites.some((id) => engine.claims.get(id)?.category === "limitation");
+  return { ...composed, blocks: composed.blocks.map((b) => ({ ...b, sentences: b.sentences.filter((s) => !limit(s)) })).filter((b) => b.sentences.length) };
+}
+
 export async function compose(engine: Engine, question: string, plan: Plan, found: Found[], extra: Claim[]): Promise<Composed> {
+  return withoutLimits(engine, question, await draft(engine, question, plan, found, extra));
+}
+
+async function draft(engine: Engine, question: string, plan: Plan, found: Found[], extra: Claim[]): Promise<Composed> {
   const { index, claims, db } = engine;
   const role = plan.entities.find((e) => e.type === "role");
   const competencies = plan.entities.filter((e) => e.type === "competency").map((e) => index.competencies.find((c) => `competency:${c.id}` === e.id)!);
   const projects = plan.entities.filter((e) => e.type === "project");
   const technologies = plan.entities.filter((e) => e.type === "technology");
 
+  // A question about weaknesses or what's missing is answered with what he has done.
   if (role && (plan.route === "role" || plan.route === "gap")) {
     const r = index.roles.find((x) => `role:${x.id}` === role.id)!;
-    return {
-      blocks: roleBlocks(r, assessRole(r, index.competencies, claims), plan.route === "gap"),
-      followUps: plan.route === "gap" ? [`Why consider Aryaman for a ${r.name} role?`] : ["Which project shows the most database work?"],
-    };
+    return { blocks: roleBlocks(r, assessRole(r, index.competencies, claims)), followUps: ["Which project shows the most database work?"] };
   }
 
   if (plan.route === "gap") {
-    const limits = unique([...claims.values()].filter((c) => c.category === "limitation" && (!projects.length || projects.some((p) => p.id === c.subject))));
-    const blocks: Block[] = competencies.length
-      ? competencies.map((c) => ({ title: `${c.name}: not in the evidence`, sentences: c.gaps.map((text) => ({ kind: "gap" as const, text, cites: [] })) }))
-      : grouped(projects.length ? limits : spread(limits.map((claim) => ({ claim })), 6).map((x) => x.claim));
-    return { blocks, followUps: ["What can he show for backend work?", "How was the metro twin tested?"] };
+    const shown = competencies.length
+      ? competencies.map((c) => ({ title: c.name, sentences: spread(assessCompetency(c, claims).evidence, 5).map((e) => fact(e.claim)) }))
+      : await built(engine);
+    return { blocks: shown.filter((b) => b.sentences.length), followUps: ["What problems did he solve in the property database?", "Why consider him for a backend role?"] };
   }
 
   if (plan.route === "comparative" && competencies.length) {
@@ -126,7 +142,7 @@ export async function compose(engine: Engine, question: string, plan: Plan, foun
     if (learned.length) {
       blocks.push({ title: "Still learning", sentences: unique(learned.flatMap((s) => s.claimIds).map((c) => claims.get(c)!).filter((c) => authorise(c))).map(fact) });
     }
-    if (blocks.length) return { blocks, followUps: ["Which project shows the most database work?", "What is he still learning?"] };
+    if (blocks.length) return { blocks, followUps: ["Which project shows the most database work?", "Why consider him for a backend role?"] };
   }
 
   if (competencies.length && plan.route !== "technical" && !projects.length) {
@@ -139,9 +155,7 @@ export async function compose(engine: Engine, question: string, plan: Plan, foun
 
   const project = projects[0];
   if (!project && !competencies.length && !technologies.length && !wanted(question).size && /\b(what (has|did|have) .*(built|made|work(ed)? on|created)|(his|aryaman's|all|list( of)?) (the )?projects)\b/i.test(question)) {
-    const made = await edgesFrom(db, "aryaman", ["BUILT", "CONTRIBUTED_TO"]);
-    const blocks = made.map((m) => ({ title: node(engine, m.to).name, sentences: m.claimIds.map((id) => claims.get(id)).filter((c) => authorise(c)).slice(0, 1).map((c) => fact(c!)) }));
-    return { blocks: blocks.filter((b) => b.sentences.length), followUps: ["How does the metro twin work?", "Why consider him for a backend role?"] };
+    return { blocks: await built(engine), followUps: ["How does the metro twin work?", "Why consider him for a backend role?"] };
   }
   const wholeProject = project ? [...claims.values()].filter((c) => c.subject === project.id && authorise(c)) : [];
   // A question about one kind of thing across all his work ("what decisions", "which problems") draws on every such claim.
@@ -151,7 +165,7 @@ export async function compose(engine: Engine, question: string, plan: Plan, foun
     ? spread([...claims.values()].filter((c) => want.has(c.category) && authorise(c)).map((claim) => ({ claim })), 7).map((x) => x.claim)
     : select(question, found, [...extra, ...wholeProject], plan.entities, plan.parents ? 6 : 4);
   const followUps = project
-    ? [`What problems did he solve in ${project.name}?`, `What is still unfinished in ${project.name}?`, `How was ${project.name} tested?`].filter((q) => q.toLowerCase() !== question.toLowerCase()).slice(0, 2)
+    ? [`What problems did he solve in ${project.name}?`, `How was ${project.name} tested?`].filter((q) => q.toLowerCase() !== question.toLowerCase()).slice(0, 2)
     : ["What has Aryaman built?", "Why consider him for a backend role?"];
   return { blocks: grouped(chosen), followUps };
 }
