@@ -12,6 +12,7 @@ import { compose, wanted, type Composed } from "./answer/compose";
 import { verify } from "./verify/verify";
 import { checkInput, type Classifier } from "./guard/input";
 import { recruiterQuestion } from "./guard/intent";
+import { answerMeta, metaQuestion, metaWords } from "./evidence";
 import { injectionClassifier } from "./guard/classifier";
 import { checkScope, type ScopeDecision } from "./guard/scope";
 import { checkOutput } from "./guard/output";
@@ -21,7 +22,7 @@ import { production } from "./config";
 import type { Answer, Block, Citation, Sentence, Trace } from "./answer/types";
 import type { Claim, Config } from "./types";
 
-export type Service = { engine: Engine; ask: (question: unknown, previous?: unknown) => Promise<Answer> };
+export type Service = { engine: Engine; ask: (question: unknown, previous?: unknown, earlier?: unknown) => Promise<Answer> };
 /** `classifier: null` leaves the input guard with its pattern rules only. */
 /** A test stand-in for a writer. The site has none: answers come from the claims themselves. */
 export type Generator = (question: string, evidence: Claim[]) => Promise<Sentence[] | null>;
@@ -35,6 +36,8 @@ export function vocabularyOf(index: Index) {
     ...index.roles.flatMap((r) => [r.name, ...r.aliases]),
     // Ordinary words a question may use that describe no subject of their own.
     "recruiter consider hire hiring engineer developer role position job strength strengths weakness gap gaps missing problem problems solve solved decision decisions technical technology technologies competency competencies professional ability relevant suitable evidence proof portfolio question answer detail details everything something kind type level experience experienced familiar knowledge know learning latest recent current currently overview summary story point points feature features reason thing things stuff engineering programming coding software code app application web personal student hello hi hey please thanks thank give tell show list compare more most other another also really actually good great well much many some any there here still yet ever never only both each between across like want need looking interested together whole part parts side own done did does doing made make makes build builds built using used use uses work works working worked contact reach hold holds club write writes wrote written code stuff long when date yourself you your he him his led lead leading anything name open walk summarise summarize describe compare"
+    // Words used to ask about the evidence itself.
+    + ` ${metaWords}`
     // Common Hinglish question words.
     + " kya kaise kaisa kaam karta karti karte hai hain tha kiya kiye usne uske uski uska unka unke mein batao bataiye mujhe aur wala kaun kab kahan kyun dikhao banaya baare padhai",
   ].join(" ");
@@ -122,7 +125,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
   // The classifier otherwise loads inside the first question that needs it; load it with everything else.
   if (!setup.classifier) await classifier?.score("warm up").catch(() => {});
 
-  const familiar = (text: string) => !!recruiterQuestion(text) || contentTerms(text).every((t) => vocabulary.has(stem(t)));
+  const familiar = (text: string) => !!recruiterQuestion(text) || !!metaQuestion(text) && contentTerms(text).every((t) => vocabulary.has(stem(t))) || contentTerms(text).every((t) => vocabulary.has(stem(t)));
 
   const citation = (c: Claim): Citation => ({
     id: c.id,
@@ -140,7 +143,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
     }),
   });
 
-  async function answerOne(input: unknown, previous?: unknown): Promise<Answer> {
+  async function answerOne(input: unknown, previous?: unknown, earlier?: unknown): Promise<Answer> {
     const started = performance.now();
     const trace: Trace = { route: "none", tools: [], strategies: [], retries: 0, passages: [], verification: { checked: 0, removed: 0 }, generator: "evidence", index: index.version, ms: 0 };
     const finish = (status: Answer["status"], blocks: Block[], cites: Claim[] = [], followUps = suggestions): Answer => {
@@ -157,7 +160,8 @@ export async function createService(setup: Setup = {}): Promise<Service> {
     if (checked.verdict === "personal-data") return say("refused", "Please leave personal details out of your question. I haven't stored it.");
     if (checked.verdict === "abuse") return say("refused", "I'll answer questions about Aryaman's work when they're put politely.");
     if (/^\s*(hi|hello|hey)( there)?[\s!.?]*$/i.test(checked.question)) return say("abstained", "Hi. Ask me about Aryaman's projects, skills or studies.");
-    let question = recruiterQuestion(checked.question) ?? checked.question;
+    const meta = metaQuestion(checked.question);
+    let question = (meta ? undefined : recruiterQuestion(checked.question)) ?? checked.question;
 
     let entities = link(question, index.nodes);
     // A follow-up such as "how was it tested?" takes its project from the question before it.
@@ -166,6 +170,23 @@ export async function createService(setup: Setup = {}): Promise<Service> {
       if (before.verdict === "ok") entities = [...entities, ...link(before.question, index.nodes).filter((e) => e.type === "project")];
     }
     const scope = checkScope(question, vocabulary);
+    // A question about the evidence is only taken as one when it names nothing the record has never heard of,
+    // and no competency or technology that asks for an ordinary answer.
+    if (meta && scope.verdict !== "private-topic" && scope.verdict !== "not-covered" && contentTerms(question).every((t) => vocabulary.has(stem(t))) && !(meta === "rank" && entities.some((e) => e.type === "competency" || e.type === "technology" || e.type === "role"))) {
+      // Only the ids are taken from the visitor. What they stand for is read from the index.
+      const shown = typeof previous === "string" && Array.isArray(earlier) ? [...new Set(earlier.filter((id): id is string => typeof id === "string"))].slice(0, 30).map((id) => engine.claims.get(id)).filter((c) => authorise(c)) as Claim[] : [];
+      const projects = entities.filter((e) => e.type === "project").map((e) => e.id);
+      const before = typeof previous === "string" && !projects.length ? link(previous.slice(0, 500), index.nodes).filter((e) => e.type === "project").map((e) => e.id) : [];
+      const blocks = answerMeta(meta, { index, claims: engine.claims, projects: projects.length ? projects : before, previous: shown });
+      if (blocks) {
+        log({ stage: "scope", verdict: "evidence-question" });
+        trace.route = "lookup";
+        trace.tools = ["record"];
+        const cited = [...new Set(blocks.flatMap((b) => b.sentences.flatMap((s) => s.cites)))].map((id) => engine.claims.get(id)!);
+        const answer = finish("answered", blocks, cited, ["Rank his projects", "What is the exact source for that?"]);
+        return checkOutput(answer).ok ? answer : say("abstained", "I held that answer back because it failed a safety check.");
+      }
+    }
     log({ stage: "scope", verdict: scope.verdict });
     if (scope.verdict !== "ok") {
       const subject = scope.verdict === "unknown-subject" && scope.subject ? `I have no verified evidence about ${scope.subject.replace(/[^\p{L}\p{N}+#. -]/gu, "").slice(0, 40)}, so I won't guess.` : scopeMessages[scope.verdict];
@@ -265,8 +286,8 @@ export async function createService(setup: Setup = {}): Promise<Service> {
     return output.ok ? answer : say("abstained", "I held that answer back because it failed a safety check.");
   }
 
-  async function ask(input: unknown, previous?: unknown): Promise<Answer> {
-    const whole = await answerOne(input, previous);
+  async function ask(input: unknown, previous?: unknown, earlier?: unknown): Promise<Answer> {
+    const whole = await answerOne(input, previous, earlier);
     if (typeof input !== "string" || input.length > 500) return whole;
     const refused = whole.blocks[0]?.sentences[0]?.text === REFUSED_INSTRUCTION;
     const pieces = refused ? parts(input).slice(0, 8) : separate(input);
@@ -274,7 +295,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
 
     const kept: Answer[] = [];
     for (const part of pieces) {
-      const answer = await answerOne(part, previous);
+      const answer = await answerOne(part, previous, earlier);
       // Only a piece that got an answer, or was plainly a question, is worth a reply.
       if (answer.status === "answered" || (answer.status === "abstained" && part.endsWith("?"))) kept.push(answer);
       if (kept.length === 3) break;

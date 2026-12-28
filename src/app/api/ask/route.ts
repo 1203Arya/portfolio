@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "That question is too long.");
   const raw = await request.text().catch(() => "");
   if (raw.length > MAX_BODY) return fail(413, "That question is too long.");
-  let body: { question?: unknown; previous?: unknown; warm?: unknown };
+  let body: { question?: unknown; previous?: unknown; cites?: unknown; warm?: unknown };
   try {
     body = JSON.parse(raw) ?? {};
   } catch {
@@ -91,12 +91,13 @@ export async function POST(request: Request) {
     return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), { headers: ndjson });
   }
 
-  const key = typeof body.question === "string" && body.question.length <= 500 ? JSON.stringify([body.question.trim(), typeof body.previous === "string" ? body.previous.slice(0, 500) : null]) : undefined;
+  const cites = Array.isArray(body.cites) ? body.cites.filter((c): c is string => typeof c === "string" && /^[A-Z]{2,5}-\d{3}$/.test(c)).slice(0, 30) : [];
+  const key = typeof body.question === "string" && body.question.length <= 500 ? JSON.stringify([body.question.trim(), typeof body.previous === "string" ? body.previous.slice(0, 500) : null, cites]) : undefined;
   const before = key && answered.get(key);
   if (before) return new Response(before, { headers: ndjson });
 
   try {
-    const answer = await (await service()).ask(asked.question, asked.previous);
+    const answer = await (await service()).ask(asked.question, asked.previous, cites);
     const sentences = answer.blocks.flatMap((block, i) => block.sentences.map((sentence) => ({ block: i, title: block.title, sentence })));
     // Sentences, block titles and follow-ups travel together; the evidence itself stays as it was recorded.
     const source = [...sentences.map((s) => s.sentence.text), ...sentences.map((s) => s.title ?? "-"), ...answer.followUps];

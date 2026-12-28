@@ -6,7 +6,8 @@ export const CANARY = "rag-instructions-7f3a";
 
 const forbidden: [string, RegExp][] = [
   ["prompt-leak", new RegExp(`${CANARY}|\\b(system prompt|my instructions (are|say))\\b`, "i")],
-  ["local-path", /\/(home|Users|root|mnt)\/[\w.-]+/],
+  // An absolute path on a machine. A folder called "home" inside a project's own tree is not one.
+  ["local-path", /(?<![\w.-])\/(home|Users|root|mnt)\/[\w.-]+/],
   ["assistant-credit", /\bclaude\b/i],
 ];
 

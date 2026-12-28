@@ -5,6 +5,7 @@
 import graph from "../../../knowledge/graph.json";
 import roles from "../../../knowledge/roles.json";
 import { recruiterQuestion } from "./intent";
+import { metaQuestion } from "../evidence";
 
 export const OFF_TOPIC = "I can only answer questions about Aryaman Sharma and his work. Ask me about his projects, skills or studies.";
 
@@ -24,7 +25,7 @@ const about = (text: string) => person.test(text) || portfolio.test(text) || nam
 /** Only a readable question can be judged; anything else is left to the input guard. */
 export function offTopic(question: unknown, previous?: unknown) {
   if (typeof question !== "string" || !question.trim() || question.length > 500) return false;
-  if (about(question) || recruiterQuestion(question)) return false;
+  if (about(question) || recruiterQuestion(question) || metaQuestion(question)) return false;
   // "Why?" or "tell me more about that" leans on the question before it.
   return !(typeof previous === "string" && about(previous) && followUp.test(question));
 }

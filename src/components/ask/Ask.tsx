@@ -72,6 +72,8 @@ export function Ask({ email }: { email: string }) {
     if (!asked || busy) return;
     const id = next.current++;
     const previous = exchanges.at(-1)?.question;
+    // Which claims the last answer rested on, so "what is the source?" and "verify that" have something to check.
+    const cites = exchanges.at(-1)?.citations.map((c) => c.id);
     const update = (change: (e: Exchange) => Exchange) => setExchanges((all) => all.map((e) => (e.id === id ? change(e) : e)));
     setBusy(true);
     setQuestion("");
@@ -86,7 +88,7 @@ export function Ask({ email }: { email: string }) {
       return;
     }
     try {
-      const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: asked, previous }), signal: AbortSignal.timeout(60_000) });
+      const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: asked, previous, cites }), signal: AbortSignal.timeout(60_000) });
       if (!response.ok || !response.body) {
         const problem = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(problem?.error ?? "The question service isn't available right now.");
