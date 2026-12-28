@@ -32,6 +32,15 @@ const answered = new Map<string, string>();
 
 const fail = (status: number, message: string, headers: Record<string, string> = {}) => Response.json({ error: message }, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
+const wake = async () => {
+  const up = await service().then(() => true, () => false);
+  if (!up) consoleLog({ stage: "service", verdict: "unavailable" });
+  return new Response(null, { status: up ? 204 : 503, headers: { "Cache-Control": "no-store" } });
+};
+
+// For an uptime monitor, which can only fetch an address: it starts the service and asks nothing.
+export const GET = wake;
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
@@ -56,11 +65,7 @@ export async function POST(request: Request) {
   }
 
   // Sent when the page opens, so the models are already loaded by the time a question is typed.
-  if (body.warm === true) {
-    const up = await service().then(() => true, () => false);
-    if (!up) consoleLog({ stage: "service", verdict: "unavailable" });
-    return new Response(null, { status: up ? 204 : 503 });
-  }
+  if (body.warm === true) return wake();
 
   // Counts change as he practises, so these are read from the profile and never cached with the other answers.
   if (asksPractice(body.question)) {
