@@ -4,6 +4,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Answer, Citation, Sentence, Trace } from "@/rag/answer/types";
 import { Go } from "../Go";
+import { useStage } from "../Stage";
 import css from "./Ask.module.scss";
 import { suggested } from "./suggested";
 // Answers to the buttons on the page, worked out when the site is built, so they show without a wait.
@@ -32,6 +33,7 @@ const routes: Record<string, string> = {
 };
 
 export function Ask({ email, translated }: { email: string; translated: boolean }) {
+  const { motion } = useStage();
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -79,7 +81,7 @@ export function Ask({ email, translated }: { email: string; translated: boolean 
     setQuestion("");
     setAnnounce("Looking through the evidence");
     setExchanges((all) => [...all, { id, question: asked, state: "loading" as const, blocks: [], citations: [], followUps: [] }].slice(-MAX_KEPT));
-    requestAnimationFrame(() => document.getElementById(`q${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    requestAnimationFrame(() => document.getElementById(`q${id}`)?.scrollIntoView({ block: "start", behavior: motion ? "smooth" : "auto" }));
     // Own keys only: "constructor" is a word someone can type, not a stored answer.
     const known = Object.hasOwn(ready, asked) && (ready as unknown as Record<string, Pick<Exchange, "status" | "blocks" | "citations" | "followUps" | "trace">>)[asked];
     if (known) {
@@ -187,13 +189,14 @@ export function Ask({ email, translated }: { email: string; translated: boolean 
 }
 
 function Reply({ exchange: e, email }: { exchange: Exchange; email: string }) {
+  const { motion } = useStage();
   const number = new Map(e.citations.map((c, i) => [c.id, i + 1]));
   const [open, setOpen] = useState(false);
   const [focus, setFocus] = useState("");
   const show = (id: string) => {
     setOpen(true);
     setFocus(id);
-    requestAnimationFrame(() => document.getElementById(`e${e.id}-${id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    requestAnimationFrame(() => document.getElementById(`e${e.id}-${id}`)?.scrollIntoView({ block: "nearest", behavior: motion ? "smooth" : "auto" }));
   };
 
   if (e.state === "loading") return <p className={css.wait}>Looking through the evidence</p>;

@@ -23,6 +23,9 @@
   --shadow-soft: rgb(255 255 255 / 0.094) 0 1px 0 0 inset, rgb(0 0 0 / 0.133) 0 4px 16px 0;
   --shadow-small: rgb(255 255 255 / 0.2) 0 1px 0 0 inset, rgb(0 0 0 / 0.133) 0 2px 8px 0;
 
+  /* Keeps small text readable where the drawing passes behind it. */
+  --clear: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 20px var(--bg);
+
   --font-code: "SF Mono", ui-monospace, monospace;
 
   --quick: 200ms;
@@ -85,7 +88,7 @@ h1:focus, main:focus { outline: none; }
 .label {
   @include wrap; @include body-sm; display: flex; justify-content: space-between; gap: 24px; color: var(--soft); position: relative;
   > :first-child { color: var(--ink); display: inline-flex; align-items: center; gap: 16px; &::before { content: ""; width: 48px; height: 1px; background: var(--mark); transform-origin: left; } }
-  > :last-child { display: none; @include tablet { display: block; } }
+  > :last-child { display: none; text-shadow: var(--clear); @include tablet { display: block; } }
   &::before { content: ""; position: absolute; inset: -20px var(--side) auto; height: 1px; background: var(--line); }
 }
 

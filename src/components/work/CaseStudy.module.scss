@@ -11,7 +11,7 @@
   display: grid; gap: var(--s4) 24px; border-top: 1px solid var(--line); padding-top: var(--s4);
   @include tablet { grid-template-columns: repeat(4, 1fr); }
   dt { @include caption; color: var(--soft); }
-  dd :global(.link) { min-height: 0; padding-bottom: 6px; background-position-y: 100%; }
+  dd :global(.link) { position: relative; min-height: 0; padding-bottom: 6px; background-position-y: 100%; &::after { content: ""; position: absolute; inset: -8px 0; } }
 }
 .notice { @include caption; margin-top: var(--s4); color: var(--soft); }
 .body { @include wrap; position: relative; padding-block: var(--s7); @include desktop { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; padding-block: var(--s8); } }
@@ -25,7 +25,7 @@
   display: grid; gap: var(--s7); min-width: 0; @include desktop { grid-column: 4 / 13; gap: var(--s7); }
   section { min-width: 0; scroll-margin-top: 104px; }
   h2 { @include headline-lg; margin-bottom: var(--s4); }
-  p { max-width: 42em; color: var(--second); }
+  p { @include label-md; line-height: 1.7; max-width: 38em; color: var(--second); }
   figcaption { @include caption; }
   p + p { margin-top: var(--s3); }
 }

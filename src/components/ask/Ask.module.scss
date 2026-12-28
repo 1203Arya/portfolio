@@ -46,7 +46,7 @@
 .number { @include code; color: var(--mark); padding-top: 3px; }
 .sources .meta { @include caption; color: var(--subtle); margin-top: 4px; overflow-wrap: anywhere; }
 .path { font-family: var(--font-code); font-size: 11px; }
-.out { @include caption; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--ink); text-underline-offset: 3px; }
+.out { @include caption; position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--ink); text-underline-offset: 3px; &::after { content: ""; position: absolute; inset: -6px 0; } }
 
 .form {
   display: flex; align-items: center; gap: 10px; margin-top: var(--s5); padding: 6px 6px 6px 22px; border: 1px solid #e4d6bd55; border-radius: 40px; background: var(--overlay); backdrop-filter: blur(18px); box-shadow: var(--shadow-soft);
@@ -55,5 +55,5 @@
   input { @include label-md; flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; color: var(--ink); &::placeholder { color: var(--subtle); } }
   button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--on-primary); &:disabled { opacity: 0.35; cursor: default; } }
 }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s4); button { text-align: left; min-height: 44px; border-radius: 30px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s4); li :global(.button) { text-align: left; min-height: 44px; border-radius: 30px; } }
 .small { @include caption; margin-top: var(--s4); color: var(--subtle); button { font-size: 13px; } }

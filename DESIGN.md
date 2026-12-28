@@ -56,6 +56,11 @@ typography:
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.75
+  body-reading:
+    fontFamily: DM Sans
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.7
   body-lg:
     fontFamily: DM Sans
     fontSize: 19px
@@ -154,7 +159,7 @@ components:
 
 Sarthak Sharma describes itself as: "I build products, teach developers, and help education businesses grow. Explore Sarthak Sharma's work across software engineering, technical education, and EdTech leadership." The interface is dark, built on **Near Black (#030303)** with **Warm Mist (#F1EEE8)** text and almost no color: actions are carried by contrast, not hue.
 
-Type is set in **Instrument Serif** and **DM Sans**, with **SFMono-Regular** for code. Headlines run large with tight negative tracking; body text is 14px. Depth comes from soft drop shadows. Controls are pill-shaped.
+Type is set in **Instrument Serif** and **DM Sans**, with **SFMono-Regular** for code. Headlines run large with tight negative tracking; body text is 16px where people read, and 14px in compact interface text. Depth comes from soft drop shadows. Controls are pill-shaped.
 
 Measured from sarthak-sharma-portfolio-six.vercel.app on December 27, 2026 at 1440×900 and 390×844 from 353 rendered elements. Values are computed styles from the live page, not the original source files.
 
@@ -188,7 +193,8 @@ The palette has 16 roles, plus gradient stops #FF8C59.
 - **headline-md:** Instrument Serif 44.5px at weight 400, line height 1.08, tracking -0.025em. Sub-section headings.
 - **headline-sm:** Instrument Serif 43px at weight 400, line height 1.08, tracking -0.025em. Card and feature titles.
 - **title-lg:** Instrument Serif 37.5px at weight 400, line height 1.15 (33px on mobile). Small titles.
-- **body-md:** DM Sans 14px at weight 400, line height 1.75. Body text.
+- **body-md:** DM Sans 14px at weight 400, line height 1.75. Compact interface text and short descriptions.
+- **body-reading:** DM Sans 16px at weight 400, line height 1.7 on project pages and 1.65 in home project summaries and journey entries. Body text. Set on December 28, 2026; the measured site used 14px.
 - **body-lg:** DM Sans 19px at weight 450, tracking -0.026em. Lead paragraphs.
 - **body-sm:** DM Sans 13px at weight 400, line height 1.75. Secondary and small text.
 - **caption:** DM Sans 12px at weight 400. Captions and fine print.

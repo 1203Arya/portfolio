@@ -28,5 +28,5 @@
   &::backdrop { background: none; }
   > .toggle { align-self: flex-end; }
   nav { margin: auto 0; display: grid; gap: var(--s3); }
-  nav a { @include headline-lg; min-height: 60px; }
+  nav a { @include headline-lg; min-height: 60px; text-wrap: balance; }
 }
