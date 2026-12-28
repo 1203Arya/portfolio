@@ -9,7 +9,6 @@ import { trainingPairs } from "./retrieve/pairs";
 import { route, type Plan } from "./agent/router";
 import { retrieve, withParents, passageOf, variantOf, type Engine, type Found, type Options } from "./agent/retrieve";
 import { compose, wanted, type Composed } from "./answer/compose";
-import { modelGenerator, type Generator } from "./answer/model";
 import { verify } from "./verify/verify";
 import { checkInput, type Classifier } from "./guard/input";
 import { injectionClassifier } from "./guard/classifier";
@@ -23,6 +22,8 @@ import type { Claim, Config } from "./types";
 
 export type Service = { engine: Engine; ask: (question: unknown, previous?: unknown) => Promise<Answer> };
 /** `classifier: null` leaves the input guard with its pattern rules only. */
+/** A test stand-in for a writer. The site has none: answers come from the claims themselves. */
+export type Generator = (question: string, evidence: Claim[]) => Promise<Sentence[] | null>;
 export type Setup = { index?: Index; config?: Config; log?: Log; classifier?: Classifier | null; generator?: Generator };
 
 export function vocabularyOf(index: Index) {
@@ -91,7 +92,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
   const engine = await createEngine(index, embedder);
   if (config.tuned) engine.adapter = await trainAdapter(engine, config);
   const vocabulary = vocabularyOf(index);
-  const generator = setup.generator ?? modelGenerator();
+  const generator = setup.generator;
   const gaps = new Set(index.competencies.flatMap((c) => c.gaps));
   const classifier = setup.classifier === null ? undefined : (setup.classifier ?? injectionClassifier());
 

@@ -61,16 +61,16 @@ Editing happens in the files on your own machine; the website cannot write to th
 | `npm run rag:eval` | Run the benchmark |
 | `npm run rag:verify` | Check claims' evidence against local checkouts (`RAG_EVIDENCE_DIR`) |
 
-## Optional language-model writer
+## No model API
 
-Off. It needs `RAG_LLM=on`, `ANTHROPIC_API_KEY` and `RAG_LLM_MODEL`, and it costs money per question. Its sentences go through the same verifier, and one unsupported sentence throws the whole model answer away. It has been tested with stand-ins only, never against a real model.
+Answers are built from the claims. No language-model API is called and no key is needed.
 
 ## Running it in production
 
 * Measured locally: about 3 s to start a new server instance, then under 100 ms a question. Memory use was about 860 MB.
 * The traced function is about 70 MB.
 * The rate limit is per server instance, so it slows abuse without being a hard cap.
-* Not yet tried on the real host.
+* On the host, waking a new instance takes about 8 s. Opening the page starts it.
 
 ## Checklist
 
@@ -83,6 +83,5 @@ Off. It needs `RAG_LLM=on`, `ANTHROPIC_API_KEY` and `RAG_LLM_MODEL`, and it cost
 - [x] Input, retrieval, generation and output guardrails, with adversarial tests
 - [x] Page, navigation item and streaming API, tested locally
 - [x] Trained injection classifier added; cross-encoder measured and left off
-- [ ] Language-model writer tried against a real model (needs a key)
 - [ ] Aryaman's CV added as a source
-- [ ] Deployed and checked on the host
+- [x] Deployed and checked on the host

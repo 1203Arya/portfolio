@@ -109,7 +109,6 @@ Rules were written after seeing the first two sets, so only the second held-out 
 | Mode | Cost per question |
 |---|---|
 | Evidence writer (the site's setting) | No model API calls. Hosting compute only. |
-| Optional language model (`RAG_LLM=on`) | Not measured. Estimate: about 800 input and 500 output tokens, roughly $0.013 at $4 and $20 per million tokens. |
 
 ## Cross-encoder and long-context late chunking
 
