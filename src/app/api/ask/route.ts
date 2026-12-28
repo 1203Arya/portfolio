@@ -1,3 +1,5 @@
+import { readPractice } from "@/lib/leetcode";
+import { asksPractice, practiceAnswer } from "@/rag/leetcode";
 import { rateLimiter } from "@/rag/guard/ratelimit";
 import { consoleLog } from "@/rag/guard/log";
 import { OFF_TOPIC, offTopic } from "@/rag/guard/topic";
@@ -55,6 +57,18 @@ export async function POST(request: Request) {
     const up = await service().then(() => true, () => false);
     if (!up) consoleLog({ stage: "service", verdict: "unavailable" });
     return new Response(null, { status: up ? 204 : 503 });
+  }
+
+  // Counts change as he practises, so these are read from the profile and never cached with the other answers.
+  if (asksPractice(body.question)) {
+    const practice = await readPractice();
+    const found = practice && practiceAnswer(practice);
+    const lines = [
+      { type: "start", status: found ? "answered" : "abstained" },
+      { type: "sentence", block: 0, sentence: found ? found.sentence : { kind: "gap", text: "I can't read his LeetCode profile right now. It's at leetcode.com/u/aryaman1203.", cites: [] } },
+      { type: "end", citations: found ? [found.citation] : [], followUps: ["What has Aryaman built?", "Why consider him for a backend role?"] },
+    ];
+    return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), { headers: ndjson });
   }
 
   // Answered before the service is touched: nothing is loaded or searched for an unrelated question.

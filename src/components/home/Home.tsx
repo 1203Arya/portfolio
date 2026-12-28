@@ -12,6 +12,7 @@ import css from "./Home.module.scss";
 import { HomeMotion } from "./HomeMotion";
 import { Network } from "./Network";
 import { Portrait } from "./Portrait";
+import { Practice } from "./Practice";
 import { Queries } from "./Queries";
 import { Statements } from "./Statements";
 
@@ -169,6 +170,7 @@ export function Home() {
             </div>
           ))}
         </div>
+        <Practice />
       </section>
 
       <section id="journey" className={css.journey} data-scene="journey" data-menu="Journey" aria-labelledby="journey-title">
