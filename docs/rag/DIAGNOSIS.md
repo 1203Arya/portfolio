@@ -40,7 +40,7 @@ There is no language-model prompt: answers are the approved claims themselves.
 | Sentences without a valid citation | 0 of 91 | 0 of 145 |
 | Retrieval, test split (recall, MRR, nDCG) | 0.922, 0.797, 0.780 | unchanged |
 | Citation precision and recall, test split | 0.335, 0.817 | 0.338, 0.817 |
-| Attacks that succeed, of 202 | 13 | 13 (all need planted text the owner approved by name) |
+| Attacks that succeed, of 202 | 13 | 13: 12 need planted text the owner approved by name, 1 appears only when the test server is told it is behind a proxy when it is not |
 
 The 20 later wordings were written by the same author as the fix, so they are not a blind test.
 
