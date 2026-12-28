@@ -52,8 +52,9 @@ export async function POST(request: Request) {
 
   // Sent when the page opens, so the models are already loaded by the time a question is typed.
   if (body.warm === true) {
-    await service().catch(() => consoleLog({ stage: "service", verdict: "unavailable" }));
-    return new Response(null, { status: 204 });
+    const up = await service().then(() => true, () => false);
+    if (!up) consoleLog({ stage: "service", verdict: "unavailable" });
+    return new Response(null, { status: up ? 204 : 503 });
   }
 
   // Answered before the service is touched: nothing is loaded or searched for an unrelated question.
