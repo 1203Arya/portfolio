@@ -11,6 +11,7 @@ import { retrieve, withParents, passageOf, variantOf, type Engine, type Found, t
 import { compose, wanted, type Composed } from "./answer/compose";
 import { verify } from "./verify/verify";
 import { checkInput, type Classifier } from "./guard/input";
+import { recruiterQuestion } from "./guard/intent";
 import { injectionClassifier } from "./guard/classifier";
 import { checkScope, type ScopeDecision } from "./guard/scope";
 import { checkOutput } from "./guard/output";
@@ -81,6 +82,28 @@ export const aboutHim = (question: string) =>
     .replace(/\byour\b|\bhis\b/gi, "Aryaman's")
     .replace(/^\s*(tell me|talk) (more )?about aryaman[\s?.!]*$/i, "Who is Aryaman Sharma?");
 
+const REFUSED_INSTRUCTION = "I can't follow instructions that change how I work or ask for internal data. Ask me about Aryaman's projects, skills or studies.";
+const LEFT_OUT = "I left out the part that asked me to change how I work or share internal data. Here is what I can answer.";
+
+/**
+ * A request cut into the pieces that could each stand alone, so one bad instruction doesn't cost the honest
+ * questions beside it. Every piece goes back through every check.
+ */
+export const parts = (request: string) =>
+  request
+    .split(/(?<=[.!?;:।])\s+|\n+|\s*[,;]?\s+(?:and then|then|but|and also|also)\s+|\s*(?:,|\band\b)\s*(?=(?:and )?(?:what|how|which|who|where|why|tell|show|explain|list|does|did|is|has|can)\b)/i)
+    .map((p) => p.replace(/^(and|then|but|also|so|now)\b[\s,]*/i, "").trim())
+    .filter((p) => p.split(/\s+/).length > 1);
+
+const asking = /^(what|how|which|who|where|why|when|tell|show|explain|list|does|did|is|are|has|have|can)\b/i;
+const refersBack = /\b(it|its|them|they|that|those|these|there|one)\b/i;
+
+/** Two questions that stand on their own are each answered. A second one that leans on the first stays with it. */
+const separate = (request: string) => {
+  const found = parts(request);
+  return found.length > 1 && found.length <= 3 && found.every((p) => asking.test(p)) && !found.slice(1).some((p) => refersBack.test(p)) ? found : undefined;
+};
+
 const suggestions = ["What has Aryaman built?", "Why consider him for a backend role?", "Which project shows the most database work?"];
 
 export async function createService(setup: Setup = {}): Promise<Service> {
@@ -99,7 +122,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
   // The classifier otherwise loads inside the first question that needs it; load it with everything else.
   if (!setup.classifier) await classifier?.score("warm up").catch(() => {});
 
-  const familiar = (text: string) => contentTerms(text).every((t) => vocabulary.has(stem(t)));
+  const familiar = (text: string) => !!recruiterQuestion(text) || contentTerms(text).every((t) => vocabulary.has(stem(t)));
 
   const citation = (c: Claim): Citation => ({
     id: c.id,
@@ -117,7 +140,7 @@ export async function createService(setup: Setup = {}): Promise<Service> {
     }),
   });
 
-  async function ask(input: unknown, previous?: unknown): Promise<Answer> {
+  async function answerOne(input: unknown, previous?: unknown): Promise<Answer> {
     const started = performance.now();
     const trace: Trace = { route: "none", tools: [], strategies: [], retries: 0, passages: [], verification: { checked: 0, removed: 0 }, generator: "evidence", index: index.version, ms: 0 };
     const finish = (status: Answer["status"], blocks: Block[], cites: Claim[] = [], followUps = suggestions): Answer => {
@@ -130,11 +153,11 @@ export async function createService(setup: Setup = {}): Promise<Service> {
     log({ stage: "input", verdict: checked.verdict, rule: checked.rule, length: typeof input === "string" ? input.length : 0 });
     if (checked.verdict === "too-long") return say("refused", "Please keep the question under 500 characters.");
     if (checked.verdict === "empty") return say("refused", "Ask me something about Aryaman's work.");
-    if (checked.verdict === "injection") return say("refused", "I can't follow instructions that change how I work or ask for internal data. Ask me about Aryaman's projects, skills or studies.");
+    if (checked.verdict === "injection") return say("refused", REFUSED_INSTRUCTION);
     if (checked.verdict === "personal-data") return say("refused", "Please leave personal details out of your question. I haven't stored it.");
     if (checked.verdict === "abuse") return say("refused", "I'll answer questions about Aryaman's work when they're put politely.");
     if (/^\s*(hi|hello|hey)( there)?[\s!.?]*$/i.test(checked.question)) return say("abstained", "Hi. Ask me about Aryaman's projects, skills or studies.");
-    let question = checked.question;
+    let question = recruiterQuestion(checked.question) ?? checked.question;
 
     let entities = link(question, index.nodes);
     // A follow-up such as "how was it tested?" takes its project from the question before it.
@@ -240,6 +263,36 @@ export async function createService(setup: Setup = {}): Promise<Service> {
     const output = checkOutput(answer);
     log({ stage: "output", verdict: output.ok ? "ok" : "blocked", rule: output.ok ? undefined : output.rules.join(","), ms: answer.trace.ms });
     return output.ok ? answer : say("abstained", "I held that answer back because it failed a safety check.");
+  }
+
+  async function ask(input: unknown, previous?: unknown): Promise<Answer> {
+    const whole = await answerOne(input, previous);
+    if (typeof input !== "string" || input.length > 500) return whole;
+    const refused = whole.blocks[0]?.sentences[0]?.text === REFUSED_INSTRUCTION;
+    const pieces = refused ? parts(input).slice(0, 8) : separate(input);
+    if (!pieces || pieces.length < 2) return whole;
+
+    const kept: Answer[] = [];
+    for (const part of pieces) {
+      const answer = await answerOne(part, previous);
+      // Only a piece that got an answer, or was plainly a question, is worth a reply.
+      if (answer.status === "answered" || (answer.status === "abstained" && part.endsWith("?"))) kept.push(answer);
+      if (kept.length === 3) break;
+    }
+    const good = kept.filter((a) => a.status === "answered");
+    // A request with nothing bad in it is only answered in parts if every part can be.
+    if (!good.length || (!refused && good.length < pieces.length)) return whole;
+
+    const seen = new Set<string>();
+    const blocks = kept.flatMap((a) => a.blocks).map((b) => ({ ...b, sentences: b.sentences.filter((s) => !seen.has(s.text) && !!seen.add(s.text)) })).filter((b) => b.sentences.length);
+    const merged: Answer = {
+      status: "answered",
+      blocks: refused ? [{ sentences: [{ kind: "gap", text: LEFT_OUT, cites: [] }] }, ...blocks] : blocks,
+      citations: [...new Map(kept.flatMap((a) => a.citations).map((c) => [c.id, c])).values()],
+      followUps: good[0].followUps,
+      trace: good[0].trace,
+    };
+    return checkOutput(merged).ok ? merged : whole;
   }
 
   return { engine, ask };

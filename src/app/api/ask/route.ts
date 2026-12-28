@@ -4,6 +4,7 @@ import { rateLimiter } from "@/rag/guard/ratelimit";
 import { consoleLog } from "@/rag/guard/log";
 import { OFF_TOPIC, offTopic } from "@/rag/guard/topic";
 import { createService, type Service } from "@/rag/service";
+import { azureTranslator, fromEnglish, otherScript, toEnglish } from "@/rag/translate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +13,8 @@ export const maxDuration = 60;
 const MAX_BODY = 4000;
 const ndjson = { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const limit = rateLimiter();
+const translate = azureTranslator();
+const ENGLISH_ONLY = "I can only read questions in English, Hinglish and simple Hindi right now.";
 // Address headers mean something only when a proxy we trust writes them. Vercel does; a bare server takes whatever
 // the caller sends, so there every caller shares one allowance.
 const behindProxy = () => !!process.env.VERCEL || process.env.TRUSTED_PROXY === "1";
@@ -71,13 +74,19 @@ export async function POST(request: Request) {
     return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), { headers: ndjson });
   }
 
+  // Other languages are put into English first; English goes straight on.
+  const asked = await toEnglish(translate, body.question, body.previous);
+  const inTheirs = (texts: string[]) => fromEnglish(translate, texts, asked.language);
+
   // Answered before the service is touched: nothing is loaded or searched for an unrelated question.
-  if (offTopic(body.question, body.previous)) {
+  if (offTopic(asked.question, asked.previous)) {
     consoleLog({ stage: "scope", verdict: "off-topic" });
+    const unreadable = !translate && typeof asked.question === "string" && otherScript(asked.question);
+    const [text, ...followUps] = await inTheirs([unreadable ? ENGLISH_ONLY : OFF_TOPIC, "What has Aryaman built?", "Why consider him for a backend role?", "Which project shows the most database work?"]);
     const lines = [
       { type: "start", status: "abstained" },
-      { type: "sentence", block: 0, sentence: { kind: "gap", text: OFF_TOPIC, cites: [] } },
-      { type: "end", citations: [], followUps: ["What has Aryaman built?", "Why consider him for a backend role?", "Which project shows the most database work?"] },
+      { type: "sentence", block: 0, sentence: { kind: "gap", text, cites: [] } },
+      { type: "end", citations: [], followUps },
     ];
     return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), { headers: ndjson });
   }
@@ -87,14 +96,20 @@ export async function POST(request: Request) {
   if (before) return new Response(before, { headers: ndjson });
 
   try {
-    const answer = await (await service()).ask(body.question, body.previous);
+    const answer = await (await service()).ask(asked.question, asked.previous);
+    const sentences = answer.blocks.flatMap((block, i) => block.sentences.map((sentence) => ({ block: i, title: block.title, sentence })));
+    // Sentences, block titles and follow-ups travel together; the evidence itself stays as it was recorded.
+    const source = [...sentences.map((s) => s.sentence.text), ...sentences.map((s) => s.title ?? "-"), ...answer.followUps];
+    const said = await inTheirs(source);
+    const n = sentences.length;
     // One JSON object per line. Only sentences that have already passed every check are ever sent.
     const lines: object[] = [{ type: "start", status: answer.status }];
-    answer.blocks.forEach((block, i) => block.sentences.forEach((sentence) => lines.push({ type: "sentence", block: i, title: block.title, sentence: { kind: sentence.kind, text: sentence.text, cites: sentence.cites } })));
-    lines.push({ type: "end", citations: answer.citations, followUps: answer.followUps, trace: answer.trace });
+    sentences.forEach(({ block, title, sentence }, i) => lines.push({ type: "sentence", block, title: title && said[n + i], sentence: { kind: sentence.kind, text: said[i], cites: sentence.cites } }));
+    lines.push({ type: "end", citations: answer.citations, followUps: said.slice(2 * n), trace: answer.trace });
     const text = lines.map((l) => JSON.stringify(l) + "\n").join("");
-    // Refusals are left out, so nothing a visitor should not have typed is held in memory.
-    if (key && answer.status !== "refused") {
+    // Refusals are left out, so nothing a visitor should not have typed is held in memory. So is an answer
+    // that should have been translated and wasn't, so that the next try can succeed.
+    if (key && answer.status !== "refused" && (asked.language === "en" || said.some((t, i) => t !== source[i]))) {
       if (answered.size >= 200) answered.delete(answered.keys().next().value!);
       answered.set(key, text);
     }
