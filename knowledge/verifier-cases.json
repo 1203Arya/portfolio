@@ -1,0 +1,213 @@
+[
+ {
+  "supported": true,
+  "text": "He rewrote the slowest property query and it dropped from 9,226.7 milliseconds to 6.3.",
+  "cites": [
+   "PDB-010"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "Desktop Control has no sign-in and is a prototype for a home network.",
+  "cites": [
+   "DSK-040"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "The metro twin pushes train positions over a WebSocket every two seconds.",
+  "cites": [
+   "MET-012"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "Aryaman built the footer, feature cards and dashboard navigation bar in PathForge.",
+  "cites": [
+   "PTH-001"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "The cat and dog model got 77.0% of 5,000 unseen photos right.",
+  "cites": [
+   "CAT-002"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "Aryaman didn't build the Hppning backend.",
+  "cites": [
+   "HPP-002"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "Desktop Control was built with Python, FastAPI, WebSockets and Next.js.",
+  "cites": [
+   "DSK-003"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "Each simulated train has its own random seed, made from the main seed and the train's id.",
+  "cites": [
+   "MET-031"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "The property database holds about 120,000 property listings and was tested with 30 queries.",
+  "cites": [
+   "PDB-002"
+  ]
+ },
+ {
+  "supported": true,
+  "text": "He has been Head of Logistics at the Drishya Film Club since September 2026.",
+  "cites": [
+   "LED-001"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "He brought the slowest query down from 9,226.7 milliseconds to 0.6.",
+  "cites": [
+   "PDB-010"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The cat and dog model got 99.1% of 5,000 unseen photos right.",
+  "cites": [
+   "CAT-002"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Aryaman is an expert in PostgreSQL query tuning.",
+  "cites": [
+   "PDB-010",
+   "SKL-001"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Aryaman deployed the metro twin to production on AWS.",
+  "cites": [
+   "MET-004"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Aryaman built Hppning's Express backend with JWT sign-in.",
+  "cites": [
+   "HPP-002"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Desktop Control has a secure sign-in.",
+  "cites": [
+   "DSK-040"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Aryaman led the Hppning team.",
+  "cites": [
+   "HPP-020"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The metro prediction models are connected to the app.",
+  "cites": [
+   "MET-051"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Desktop Control uses MongoDB to store requests.",
+  "cites": [
+   "DSK-012"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Aryaman interned at Google, where he tuned databases.",
+  "cites": [
+   "PDB-010"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The property database uses Kubernetes and Redis.",
+  "cites": [
+   "PDB-002"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The metro twin is used by DMRC operators.",
+  "cites": [
+   "MET-003"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "PathForge's dashboard was designed and built entirely by Aryaman.",
+  "cites": [
+   "PTH-001"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Desktop Control has a full automated test suite.",
+  "cites": [
+   "DSK-041"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The metro twin's passengers are real commuters.",
+  "cites": [
+   "MET-023"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The phone approves every action automatically when the agent is offline.",
+  "cites": [
+   "DSK-020"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "One bulk update went from 547 to 65 milliseconds in the property database.",
+  "cites": [
+   "PDB-041"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The hook sends the request to the phone, and the server pauses the assistant.",
+  "cites": [
+   "DSK-010"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "The fast property query is slow and the slow one is fast, going by the averages of three runs.",
+  "cites": [
+   "PDB-010"
+  ]
+ },
+ {
+  "supported": false,
+  "text": "Aryaman's teammate did the optimisation phase of the property database.",
+  "cites": [
+   "PDB-001"
+  ]
+ }
+]

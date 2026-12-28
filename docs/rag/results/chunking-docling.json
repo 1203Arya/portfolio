@@ -1,0 +1,97 @@
+[
+ {
+  "name": "Docling HybridChunker",
+  "chunks": 54,
+  "claimsCovered": 97,
+  "dev": {
+   "precision": 0.21,
+   "recall": 0.73,
+   "mrr": 0.649,
+   "ndcg": 0.561,
+   "tokens": 386.87
+  },
+  "test": {
+   "precision": 0.232,
+   "recall": 0.794,
+   "mrr": 0.699,
+   "ndcg": 0.627,
+   "tokens": 374.071
+  }
+ },
+ {
+  "name": "Docling HybridChunker with its headings",
+  "chunks": 54,
+  "claimsCovered": 97,
+  "dev": {
+   "precision": 0.21,
+   "recall": 0.73,
+   "mrr": 0.696,
+   "ndcg": 0.594,
+   "tokens": 386.304
+  },
+  "test": {
+   "precision": 0.232,
+   "recall": 0.799,
+   "mrr": 0.747,
+   "ndcg": 0.652,
+   "tokens": 373.393
+  }
+ },
+ {
+  "name": "Ours, structured",
+  "chunks": 54,
+  "claimsCovered": 97,
+  "dev": {
+   "precision": 0.203,
+   "recall": 0.722,
+   "mrr": 0.656,
+   "ndcg": 0.557,
+   "tokens": 395.739
+  },
+  "test": {
+   "precision": 0.232,
+   "recall": 0.794,
+   "mrr": 0.699,
+   "ndcg": 0.627,
+   "tokens": 379.143
+  }
+ },
+ {
+  "name": "Ours, structured with context",
+  "chunks": 54,
+  "claimsCovered": 97,
+  "dev": {
+   "precision": 0.188,
+   "recall": 0.672,
+   "mrr": 0.646,
+   "ndcg": 0.532,
+   "tokens": 384.652
+  },
+  "test": {
+   "precision": 0.226,
+   "recall": 0.758,
+   "mrr": 0.729,
+   "ndcg": 0.614,
+   "tokens": 380.786
+  }
+ },
+ {
+  "name": "Ours, one claim each with context",
+  "chunks": 97,
+  "claimsCovered": 97,
+  "dev": {
+   "precision": 0.239,
+   "recall": 0.658,
+   "mrr": 0.701,
+   "ndcg": 0.632,
+   "tokens": 213.652
+  },
+  "test": {
+   "precision": 0.226,
+   "recall": 0.677,
+   "mrr": 0.636,
+   "ndcg": 0.573,
+   "tokens": 217.714
+  }
+ }
+]

@@ -1,0 +1,322 @@
+{
+  "document": {
+    "id": "profile",
+    "title": "About Aryaman",
+    "subject": "aryaman",
+    "kind": "profile",
+    "date": "December 2026",
+    "page": "/"
+  },
+  "defaults": {
+    "source": "site",
+    "status": "USER_CONFIRMED",
+    "confidence": "high",
+    "visibility": "public",
+    "collected": "2026-12-26",
+    "updated": "2026-12-27",
+    "validFrom": "2025-09"
+  },
+  "sections": [
+    {
+      "id": "who",
+      "title": "Who he is",
+      "claims": [
+        {
+          "id": "PRO-001",
+          "category": "profile",
+          "text": "Aryaman Sharma is a second-year B.Tech student in computer science and AI/ML at Newton School of Technology. He wants to become an AI engineer.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "I want to become an AI engineer."
+            },
+            {
+              "source": "confirmed",
+              "path": "Degree and goal, 26 December 2026"
+            }
+          ]
+        },
+        {
+          "id": "PRO-002",
+          "category": "profile",
+          "text": "Most of what Aryaman has built sits underneath the screen: faster database queries, a simulated metro, and a tool for approving commands on his laptop from his phone.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Most of what I've built so far sits underneath the screen"
+            }
+          ]
+        },
+        {
+          "id": "PRO-003",
+          "category": "profile",
+          "text": "You can reach Aryaman at aryamansharma1203@gmail.com. His code is on GitHub as 1203Arya.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "aryamansharma1203@gmail.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "claims": [
+        {
+          "id": "EDU-001",
+          "category": "education",
+          "text": "Aryaman is studying for a B.Tech in Computer Science and Engineering (AI/ML) at Newton School of Technology, on the Rishihood campus.",
+          "evidence": [
+            {
+              "source": "confirmed",
+              "path": "Degree name, 26 December 2026"
+            },
+            {
+              "source": "college-tracker",
+              "path": "Student list"
+            }
+          ]
+        },
+        {
+          "id": "EDU-002",
+          "category": "coursework",
+          "text": "Aryaman's coursework includes database management. The property search database came from that course.",
+          "status": "VERIFIED",
+          "validFrom": "2026-11",
+          "evidence": [
+            {
+              "source": "propdb-code",
+              "path": "README.md",
+              "contains": "Database Management Systems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "title": "Leadership",
+      "claims": [
+        {
+          "id": "LED-001",
+          "category": "leadership",
+          "text": "Aryaman has been Head of Logistics at the Drishya Film Club, a college club, since September 2026.",
+          "validFrom": "2026-09",
+          "evidence": [
+            {
+              "source": "confirmed",
+              "path": "Club role, 26 December 2026"
+            },
+            {
+              "path": "src/content/site.ts",
+              "contains": "Head of Logistics, Drishya Film Club"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How he works",
+      "claims": [
+        {
+          "id": "HOW-001",
+          "category": "competency",
+          "text": "Aryaman measures and writes down what got worse. His property database report lists the queries that slowed down next to the ones that got faster.",
+          "status": "VERIFIED",
+          "validFrom": "2026-11",
+          "evidence": [
+            {
+              "source": "propdb-code",
+              "path": "docs/04_optimization_report.md",
+              "contains": "## Queries That Could Not Be Sped Up"
+            }
+          ]
+        },
+        {
+          "id": "HOW-002",
+          "category": "competency",
+          "text": "Aryaman keeps going until a thing runs. The metro twin's pipeline passed on its twentieth run.",
+          "status": "VERIFIED",
+          "validFrom": "2026-07",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "I keep going until it runs."
+            }
+          ]
+        },
+        {
+          "id": "HOW-003",
+          "category": "competency",
+          "text": "When a tool is missing, Aryaman builds it. Desktop Control and the Android TV app both began as something he wanted to use himself.",
+          "validFrom": "2026-07",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "If a tool is missing, I build it."
+            }
+          ]
+        },
+        {
+          "id": "HOW-004",
+          "category": "competency",
+          "text": "Aryaman says plainly what his projects don't do yet, such as the missing sign-in in Desktop Control and the unconnected predictions in the metro twin.",
+          "evidence": [
+            {
+              "path": "src/content/projects.ts",
+              "contains": "What is still wrong"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "claims": [
+        {
+          "id": "SKL-001",
+          "category": "programming-languages",
+          "text": "The tools Aryaman has used most are JavaScript, React, Next.js, CSS and PostgreSQL, including indexing and query tuning.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Used most"
+            }
+          ]
+        },
+        {
+          "id": "SKL-002",
+          "category": "technical-skills",
+          "text": "Aryaman has used Python, FastAPI, Docker and GitHub Actions in projects.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Used in projects"
+            }
+          ]
+        },
+        {
+          "id": "SKL-003",
+          "category": "technical-skills",
+          "text": "Aryaman is currently learning Node.js, Express, Prisma, REST APIs, and sign-in and permissions.",
+          "validFrom": "2026-09",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "\"Node.js\", \"Express\", \"Prisma\", \"REST APIs\""
+            }
+          ]
+        },
+        {
+          "id": "SKL-004",
+          "category": "technical-skills",
+          "text": "Aryaman has tried Java for Android, TensorFlow and scikit-learn in one project each.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Tried in one project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "title": "Learning journey",
+      "claims": [
+        {
+          "id": "JRN-001",
+          "category": "learning-journey",
+          "text": "Aryaman went from first HTML pages in September 2025 to a film search in JavaScript in spring 2026, then to his first React work in a team in May.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "First Git exercises, HTML and CSS pages, and a first static site."
+            }
+          ]
+        },
+        {
+          "id": "JRN-002",
+          "category": "learning-journey",
+          "text": "In July 2026, Aryaman built three projects within about a week: Desktop Control, the metro twin and the cat and dog model.",
+          "validFrom": "2026-07",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Three projects in about a week"
+            }
+          ]
+        },
+        {
+          "id": "JRN-003",
+          "category": "learning-journey",
+          "text": "From September to November 2026, Aryaman worked on backend and databases: Express, Prisma, sign-in, the property database and Hppning.",
+          "validFrom": "2026-09",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Backend and databases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title": "Goals",
+      "claims": [
+        {
+          "id": "GOL-001",
+          "category": "career-interests",
+          "text": "Aryaman's goal is to become an AI engineer. He describes himself as an aspiring one, because he hasn't worked in that role yet.",
+          "evidence": [
+            {
+              "path": "src/content/site.ts",
+              "contains": "Aspiring AI engineer"
+            },
+            {
+              "source": "confirmed",
+              "path": "Goal, 26 December 2026"
+            }
+          ]
+        },
+        {
+          "id": "GOL-002",
+          "category": "professional-experience",
+          "text": "There is no job or internship in Aryaman's verified record. His evidence comes from independent projects, coursework and team projects.",
+          "status": "VERIFIED",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "local-runs",
+              "path": "Profile research, 26 December 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "title": "Held back",
+      "claims": [
+        {
+          "id": "EDU-090",
+          "category": "education",
+          "text": "Aryaman's degree runs from August 2025 to September 2029.",
+          "status": "UNVERIFIED",
+          "confidence": "low",
+          "evidence": [
+            {
+              "source": "local-runs",
+              "path": "Seen only on a professional profile, not confirmed elsewhere"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "document": {
+    "id": "metro",
+    "title": "Delhi Metro Digital Twin",
+    "subject": "metro",
+    "kind": "independent",
+    "date": "July 2026",
+    "page": "/work/delhi-metro-digital-twin"
+  },
+  "defaults": {
+    "source": "metro-code",
+    "status": "VERIFIED",
+    "confidence": "high",
+    "visibility": "public",
+    "collected": "2026-12-27",
+    "updated": "2026-12-27",
+    "validFrom": "2026-07"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "claims": [
+        {
+          "id": "MET-001",
+          "category": "independent-project",
+          "text": "The Delhi Metro Digital Twin is Aryaman's independent project from July 2026. It simulates trains and passengers on 12 metro lines and draws them on a map.",
+          "evidence": [
+            {
+              "path": "gis/tests/test_validation.py",
+              "contains": "test_line_count"
+            },
+            {
+              "source": "site",
+              "path": "src/content/projects.ts",
+              "contains": "simulated across 12 lines"
+            }
+          ]
+        },
+        {
+          "id": "MET-002",
+          "category": "independent-project",
+          "text": "The metro twin's network file covers 12 lines and 282 station entries. A station served by two lines appears once for each.",
+          "evidence": [
+            {
+              "path": "gis/data/network.json",
+              "contains": "\"lines\""
+            },
+            {
+              "source": "site",
+              "path": "src/content/projects.ts",
+              "contains": "12 lines and 282 station entries"
+            }
+          ]
+        },
+        {
+          "id": "MET-003",
+          "category": "project-architecture",
+          "text": "The metro twin is an independent student project. It isn't affiliated with DMRC, and its trains are simulated, not live metro data.",
+          "evidence": [
+            {
+              "source": "site",
+              "path": "src/content/projects.ts",
+              "contains": "Independent student project, not affiliated with DMRC."
+            }
+          ]
+        },
+        {
+          "id": "MET-004",
+          "category": "frameworks-tools",
+          "text": "The metro twin uses FastAPI and Python on the server, Next.js and React with TypeScript in the browser, PostgreSQL with PostGIS for storage, and Docker to run the parts together.",
+          "evidence": [
+            {
+              "path": "backend/app/main.py",
+              "contains": "from fastapi import FastAPI"
+            },
+            {
+              "path": "docker-compose.yml",
+              "contains": "postgis"
+            },
+            {
+              "path": "web/package.json",
+              "contains": "\"next\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "claims": [
+        {
+          "id": "MET-010",
+          "category": "project-architecture",
+          "text": "The metro twin is split into separate packages for the simulation, map data, database, backend and web app, so each part can be tested on its own.",
+          "evidence": [
+            {
+              "path": "simulation/pyproject.toml",
+              "contains": "dmdt"
+            },
+            {
+              "path": "gis/pyproject.toml",
+              "contains": "dmdt"
+            },
+            {
+              "path": "database/pyproject.toml",
+              "contains": "dmdt"
+            }
+          ]
+        },
+        {
+          "id": "MET-011",
+          "category": "implementation",
+          "text": "The metro twin's backend is a FastAPI service with versioned REST routes for lines, stations, tracks, trains, depots and the simulation, plus WebSocket routes for live positions.",
+          "evidence": [
+            {
+              "path": "backend/app/api/v1/router.py",
+              "contains": "api_router.include_router(trains_router)"
+            },
+            {
+              "path": "backend/app/api/v1/websockets.py",
+              "contains": "/ws/simulation/{line_code}"
+            }
+          ]
+        },
+        {
+          "id": "MET-012",
+          "category": "implementation",
+          "text": "The metro twin's server pushes train positions to the browser over a WebSocket every two seconds. A second route sends only the trains on one line.",
+          "evidence": [
+            {
+              "path": "backend/app/api/v1/websockets.py",
+              "contains": "stream_positions(line_code=line_code, interval=2.0)"
+            }
+          ]
+        },
+        {
+          "id": "MET-013",
+          "category": "implementation",
+          "text": "The metro twin's database is modelled with SQLAlchemy and changed through an Alembic migration. It has tables for lines, stations, platforms, track segments, junctions, switches, depots and train classes.",
+          "evidence": [
+            {
+              "path": "database/migrations/versions/db733dc8ebd2_initial_schema.py",
+              "contains": "create_table"
+            },
+            {
+              "path": "database/dmdt_db/models/track_segment.py",
+              "contains": "class"
+            }
+          ]
+        },
+        {
+          "id": "MET-014",
+          "category": "engineering-decision",
+          "text": "In the metro twin, database access sits behind repository classes, so the code that answers requests doesn't write queries itself.",
+          "evidence": [
+            {
+              "path": "database/dmdt_db/repositories/base.py",
+              "contains": "class BaseRepository"
+            }
+          ]
+        },
+        {
+          "id": "MET-015",
+          "category": "implementation",
+          "text": "The metro twin validates its map data before using it. Coordinates outside Delhi and broken line data are reported as errors.",
+          "evidence": [
+            {
+              "path": "gis/dmdt_gis/validation.py",
+              "contains": "def _in_delhi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "title": "How the simulation works",
+      "claims": [
+        {
+          "id": "MET-020",
+          "category": "implementation",
+          "text": "The metro simulation advances in fixed time steps, one second by default. Each step moves the trains, checks signals and incidents, and handles passengers at stations.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/engine.py",
+              "contains": "step_dt = dt if dt is not None else self.config.dt_s"
+            },
+            {
+              "path": "docs/simulation.md",
+              "contains": "Simulation timestep (seconds)"
+            }
+          ]
+        },
+        {
+          "id": "MET-021",
+          "category": "implementation",
+          "text": "Each simulated metro train accelerates, cruises, coasts and brakes under a physics model that includes drag, slope and a power limit.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/physics/train.py",
+              "contains": "_calc_power_limit_accel"
+            }
+          ]
+        },
+        {
+          "id": "MET-022",
+          "category": "implementation",
+          "text": "To keep simulated trains apart, the metro twin works out each train's braking distance, adds a safety margin and compares it with the gap to the train ahead. A train that is too close is slowed or stopped.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/signalling/cbtc.py",
+              "contains": "safe_stop_dist = brake_dist * self.safe_braking_distance_factor"
+            }
+          ]
+        },
+        {
+          "id": "MET-023",
+          "category": "implementation",
+          "text": "The metro twin simulates passengers who wait in station queues, board and leave trains.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/passengers/population.py",
+              "contains": "def process_boarding"
+            }
+          ]
+        },
+        {
+          "id": "MET-024",
+          "category": "implementation",
+          "text": "When an incident affects a line, the metro simulation looks for another path along the line, then for a path with a transfer.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/routing/router.py",
+              "contains": "find_transfer_path"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "Problems solved",
+      "claims": [
+        {
+          "id": "MET-030",
+          "category": "problem-solved",
+          "text": "Runs of the metro simulation didn't repeat exactly, because time came from the computer's clock. Aryaman changed the engine to advance its own clock by a fixed step, so the same seed gives the same run.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/engine.py",
+              "contains": "self.current_time += step_dt"
+            },
+            {
+              "path": "simulation/tests/test_engine.py",
+              "contains": "def test_deterministic"
+            }
+          ]
+        },
+        {
+          "id": "MET-031",
+          "category": "engineering-decision",
+          "text": "Aryaman gave every simulated metro train its own random seed, made from the main seed and the train's id. A test checks that two runs match.",
+          "evidence": [
+            {
+              "path": "simulation/dmdt_sim/engine.py",
+              "contains": "random.Random(_stable_seed(config.seed, train_id))"
+            },
+            {
+              "path": "simulation/tests/test_engine.py",
+              "contains": "def test_deterministic"
+            }
+          ]
+        },
+        {
+          "id": "MET-032",
+          "category": "problem-solved",
+          "text": "The metro twin's build pipeline passed on run 20, after a long series of failed or cancelled runs. The fixes covered imports, dependencies, code style and passenger generation.",
+          "evidence": [
+            {
+              "source": "site",
+              "path": "src/content/site.ts",
+              "contains": "build pipeline passed on run 20"
+            }
+          ]
+        },
+        {
+          "id": "MET-033",
+          "category": "engineering-decision",
+          "text": "Aryaman removed the browser-test job from the metro twin's pipeline before it passed, because those tests hadn't been written yet. The pipeline doesn't cover the app in a real browser.",
+          "evidence": [
+            {
+              "source": "local-runs",
+              "path": "Commit history of the pipeline file, 9 July 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "claims": [
+        {
+          "id": "MET-040",
+          "category": "testing",
+          "text": "In the last local run of the metro twin, 54 Python tests passed and 4 were skipped.",
+          "evidence": [
+            {
+              "source": "local-runs",
+              "path": "Test run, 26 December 2026"
+            },
+            {
+              "source": "site",
+              "path": "src/content/projects.ts",
+              "contains": "54 Python tests passed and 4 were skipped"
+            }
+          ]
+        },
+        {
+          "id": "MET-041",
+          "category": "testing",
+          "text": "The metro twin's tests cover train physics, signalling, timetables, passengers, map data, sign-in, the API and the prediction models.",
+          "evidence": [
+            {
+              "path": "simulation/tests/test_physics.py",
+              "contains": "def test_max_speed_respected"
+            },
+            {
+              "path": "simulation/tests/test_signalling.py",
+              "contains": "def test_cbtc_movement_authority"
+            },
+            {
+              "path": "backend/tests/test_auth.py",
+              "contains": "def test_login_failure"
+            }
+          ]
+        },
+        {
+          "id": "MET-042",
+          "category": "frameworks-tools",
+          "text": "The metro twin has a GitHub Actions pipeline that checks code style, runs the Python and web tests, and builds the Docker images. It doesn't deploy anything.",
+          "evidence": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "contains": "docker-build:"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "contains": "push: false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predictions",
+      "title": "Prediction models",
+      "claims": [
+        {
+          "id": "MET-050",
+          "category": "implementation",
+          "text": "The metro twin contains scikit-learn models for delay, crowding, demand, arrival time and incidents. They were trained on data Aryaman generated, not on real metro records.",
+          "evidence": [
+            {
+              "path": "backend/app/ai/train.py",
+              "contains": "generate_synthetic_data"
+            },
+            {
+              "path": "backend/app/ai/delay.py",
+              "contains": "GradientBoostingRegressor"
+            }
+          ]
+        },
+        {
+          "id": "MET-051",
+          "category": "limitation",
+          "text": "The metro twin's prediction models aren't connected to the app yet. The prediction pages show counts from the simulation.",
+          "evidence": [
+            {
+              "source": "site",
+              "path": "src/content/projects.ts",
+              "contains": "aren't connected to the app"
+            },
+            {
+              "source": "local-runs",
+              "path": "Local run, 26 December 2026"
+            }
+          ]
+        },
+        {
+          "id": "MET-052",
+          "category": "implementation",
+          "text": "The delay model in the metro twin is a gradient boosting model. A fifth of the generated data is held back to measure its error.",
+          "evidence": [
+            {
+              "path": "backend/app/ai/delay.py",
+              "contains": "test_size=0.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What is unfinished",
+      "claims": [
+        {
+          "id": "MET-060",
+          "category": "limitation",
+          "text": "Delay tracking isn't built in the metro twin, and train positions on the map are approximate.",
+          "evidence": [
+            {
+              "source": "site",
+              "path": "src/content/projects.ts",
+              "contains": "Delay tracking isn't built"
+            }
+          ]
+        },
+        {
+          "id": "MET-061",
+          "category": "limitation",
+          "text": "The metro twin's sign-in is at demo level. It issues signed tokens (JWT) for one built-in account, and the other routes don't check them yet.",
+          "evidence": [
+            {
+              "path": "backend/app/services/auth_service.py",
+              "contains": "DEMO_USER"
+            },
+            {
+              "path": "backend/app/core/security.py",
+              "contains": "jwt.encode"
+            }
+          ]
+        },
+        {
+          "id": "MET-062",
+          "category": "limitation",
+          "text": "No live deployment of the metro twin has been confirmed. It has been run locally with Docker, so it counts as a project, not a production system.",
+          "evidence": [
+            {
+              "source": "local-runs",
+              "path": "Local run, 26 December 2026"
+            },
+            {
+              "path": ".github/workflows/ci.yml",
+              "contains": "push: false"
+            }
+          ]
+        },
+        {
+          "id": "MET-063",
+          "category": "limitation",
+          "text": "The metro twin can connect to RabbitMQ, a message queue, but nothing in the backend sends messages through it yet.",
+          "evidence": [
+            {
+              "path": "backend/app/messaging/rabbitmq.py",
+              "contains": "async def publish"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

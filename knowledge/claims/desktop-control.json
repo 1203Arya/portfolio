@@ -1,0 +1,28 @@
+{
+  "document": { "id": "desktop-control", "title": "Desktop Control", "subject": "desktop-control", "kind": "independent", "date": "July 2026", "page": "/work/desktop-control" },
+  "defaults": { "source": "desktop-code", "status": "VERIFIED", "confidence": "high", "visibility": "public", "collected": "2026-12-27", "updated": "2026-12-27", "validFrom": "2026-07" },
+  "sections": [
+    { "id": "overview", "title": "Overview", "claims": [
+      { "id": "DSK-001", "category": "independent-project", "text": "Desktop Control is Aryaman's independent project from July 2026. It lets him approve or deny an AI coding assistant's actions from his phone before they run on his laptop.", "evidence": [{ "source": "site", "path": "src/content/projects.ts", "contains": "I wanted to approve or deny each one from my phone." }] },
+      { "id": "DSK-002", "category": "problem-solved", "text": "The problem behind Desktop Control is that a coding assistant can run commands on a laptop while nobody is watching. Aryaman wanted to be asked first, wherever he was in the house.", "evidence": [{ "source": "site", "path": "src/content/projects.ts", "contains": "An AI coding assistant can run commands on a laptop." }] },
+      { "id": "DSK-003", "category": "frameworks-tools", "text": "Desktop Control is built with Python, FastAPI, WebSockets and Next.js. It is small, about 650 lines.", "evidence": [{ "path": "backend/main.py", "contains": "@app.websocket(\"/ws/frontend\")" }, { "path": "frontend/package.json", "contains": "\"next\"" }] }
+    ] },
+    { "id": "architecture", "title": "How it works", "claims": [
+      { "id": "DSK-010", "category": "project-architecture", "text": "Desktop Control has four parts. A hook pauses the assistant, a small agent on the laptop passes the request to a server, and the server sends it to the phone. The answer travels back the same way.", "evidence": [{ "path": "agent/hook.py", "contains": "urllib.request.urlopen" }, { "path": "agent/desktop_agent.py", "contains": "permission_request" }, { "path": "backend/main.py", "contains": "permission_response" }] },
+      { "id": "DSK-011", "category": "implementation", "text": "In Desktop Control, every request gets its own id and its own waiting event. Several requests can wait at once, and each answer goes back to the right one.", "evidence": [{ "path": "agent/desktop_agent.py", "contains": "pending_local_requests[req_id] = {" }] },
+      { "id": "DSK-012", "category": "implementation", "text": "The Desktop Control server keeps the list of waiting requests and sends updates to every connected phone over WebSockets. A phone that connects late still gets the current list.", "evidence": [{ "path": "backend/main.py", "contains": "async def broadcast_to_frontends" }, { "path": "backend/main.py", "contains": "# Send current state immediately on connection" }] },
+      { "id": "DSK-013", "category": "implementation", "text": "The Desktop Control laptop agent reconnects to the server by itself, trying again every three seconds after a lost connection.", "evidence": [{ "path": "agent/desktop_agent.py", "contains": "Retrying in 3 seconds" }] }
+    ] },
+    { "id": "decisions", "title": "Engineering decisions", "claims": [
+      { "id": "DSK-020", "category": "engineering-decision", "text": "Desktop Control blocks an action when something goes wrong. If the agent isn't running, the request can't be read or nobody answers within five minutes, the answer is no.", "evidence": [{ "path": "agent/desktop_agent.py", "contains": "timeout=300" }, { "path": "agent/hook.py", "contains": "sys.exit(2)" }] },
+      { "id": "DSK-021", "category": "engineering-decision", "text": "Desktop Control uses WebSockets instead of repeated polling, so a request appears on the phone as soon as it is made.", "status": "VERIFIED", "confidence": "medium", "evidence": [{ "path": "backend/main.py", "contains": "\"type\": \"new_request\"" }] }
+    ] },
+    { "id": "result", "title": "Result", "claims": [
+      { "id": "DSK-030", "category": "testing", "text": "Desktop Control worked from end to end in a local run. With requests queued up, Approve let one action continue, and Deny blocked a git push before it ran.", "evidence": [{ "source": "local-runs", "path": "Local run, 26 December 2026" }, { "source": "site", "path": "src/content/projects.ts", "contains": "Deny blocked a git push before it ran" }] }
+    ] },
+    { "id": "limits", "title": "What is unfinished", "claims": [
+      { "id": "DSK-040", "category": "limitation", "text": "Desktop Control has no sign-in, so anyone who can reach the server could answer a request. It is a prototype for a home network, not for the open internet.", "evidence": [{ "path": "backend/main.py", "contains": "allow_origins=[\"*\"]" }, { "source": "site", "path": "src/content/projects.ts", "contains": "It has no sign-in" }] },
+      { "id": "DSK-041", "category": "limitation", "text": "Desktop Control has two scripts for testing by hand, but no automated tests.", "evidence": [{ "path": "agent/test_hook.py", "contains": "" }, { "source": "site", "path": "src/content/projects.ts", "contains": "It also has no automated tests." }] }
+    ] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sources": [
+    { "id": "metro-code", "title": "Delhi Metro Digital Twin code", "type": "repository", "url": null, "page": "/work/delhi-metro-digital-twin", "revision": "4a60500", "collected": "2026-12-27" },
+    { "id": "desktop-code", "title": "Desktop Control code", "type": "repository", "url": null, "page": "/work/desktop-control", "revision": "8a0a7bf", "collected": "2026-12-27" },
+    { "id": "propdb-code", "title": "Property search database code and report", "type": "repository", "url": null, "page": "/work/property-search-database", "revision": "707f832", "collected": "2026-12-27" },
+    { "id": "hppning-code", "title": "Hppning code", "type": "repository", "url": "https://github.com/amaan1114/Hppning", "page": "/work/hppning", "revision": "cf56f8f", "collected": "2026-12-27" },
+    { "id": "movie-code", "title": "Movie Explorer code", "type": "repository", "url": null, "page": "/#journey", "revision": "e8ce156", "collected": "2026-12-27" },
+    { "id": "pathforge-code", "title": "PathForge code", "type": "repository", "url": null, "page": "/#journey", "revision": "415f503", "collected": "2026-12-27" },
+    { "id": "catdog-code", "title": "Cat and dog classifier code", "type": "repository", "url": null, "page": "/#journey", "revision": "0fa1c2e", "collected": "2026-12-27" },
+    { "id": "pages-code", "title": "First HTML and CSS pages", "type": "repository", "url": null, "page": "/#journey", "revision": "58dd388", "collected": "2026-12-27" },
+    { "id": "capstone-code", "title": "First static site", "type": "repository", "url": null, "page": "/#journey", "revision": "8e38170", "collected": "2026-12-27" },
+    { "id": "site", "title": "Aryaman's portfolio, approved content", "type": "document", "url": null, "page": "/", "revision": "944c0d3", "collected": "2026-12-27" },
+    { "id": "local-runs", "title": "Notes from running the projects locally", "type": "observation", "url": null, "page": null, "revision": "2026-12-26", "collected": "2026-12-26" },
+    { "id": "confirmed", "title": "Confirmed for this site by its owner", "type": "confirmation", "url": null, "page": null, "revision": "2026-12-26", "collected": "2026-12-26" },
+    { "id": "college-tracker", "title": "College open-source tracker", "type": "document", "url": null, "page": null, "revision": "2026-12-26", "collected": "2026-12-26" }
+  ]
+}

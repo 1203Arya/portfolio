@@ -1,0 +1,50 @@
+[
+ {
+  "name": "plain",
+  "longestDocumentTokens": 935,
+  "dev": {
+   "precision": 0.225,
+   "recall": 0.667,
+   "mrr": 0.692,
+   "ndcg": 0.609
+  },
+  "test": {
+   "precision": 0.208,
+   "recall": 0.632,
+   "mrr": 0.658,
+   "ndcg": 0.577
+  }
+ },
+ {
+  "name": "contextual",
+  "longestDocumentTokens": 935,
+  "dev": {
+   "precision": 0.21,
+   "recall": 0.593,
+   "mrr": 0.632,
+   "ndcg": 0.556
+  },
+  "test": {
+   "precision": 0.214,
+   "recall": 0.641,
+   "mrr": 0.717,
+   "ndcg": 0.603
+  }
+ },
+ {
+  "name": "late",
+  "longestDocumentTokens": 935,
+  "dev": {
+   "precision": 0.167,
+   "recall": 0.507,
+   "mrr": 0.487,
+   "ndcg": 0.444
+  },
+  "test": {
+   "precision": 0.208,
+   "recall": 0.635,
+   "mrr": 0.593,
+   "ndcg": 0.546
+  }
+ }
+]

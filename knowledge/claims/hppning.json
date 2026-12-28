@@ -1,0 +1,24 @@
+{
+  "document": { "id": "hppning", "title": "Hppning", "subject": "hppning", "kind": "team", "date": "November 2026", "page": "/work/hppning" },
+  "defaults": { "source": "hppning-code", "status": "VERIFIED", "confidence": "high", "visibility": "public", "collected": "2026-12-27", "updated": "2026-12-27", "validFrom": "2026-11" },
+  "sections": [
+    { "id": "overview", "title": "Overview", "claims": [
+      { "id": "HPP-001", "category": "team-project", "text": "Hppning is an events app from November 2026, built by a team of four. People can create events, find them and register. Aryaman's part was mostly the web pages.", "evidence": [{ "source": "site", "path": "src/content/projects.ts", "contains": "It was a team project of four" }] },
+      { "id": "HPP-002", "category": "team-project", "text": "Aryaman didn't build Hppning's backend. The server, sign-in and database are the team's work.", "evidence": [{ "source": "site", "path": "src/content/projects.ts", "contains": "the rest of it was built by the team" }] }
+    ] },
+    { "id": "my-part", "title": "What Aryaman built", "claims": [
+      { "id": "HPP-010", "category": "implementation", "text": "Aryaman redesigned Hppning's web pages twice. The first version was light with a green accent, and he later replaced it with the current look.", "evidence": [{ "path": "DESIGN.md", "contains": "deep green (#1F6B3A)" }, { "source": "site", "path": "src/content/projects.ts", "contains": "I redesigned the web pages twice" }] },
+      { "id": "HPP-011", "category": "engineering-decision", "text": "For the first Hppning redesign, Aryaman wrote a design file that sets the colours, type, spacing and motion. It lists contrast ratios for each colour pair, all above the WCAG AA level.", "evidence": [{ "path": "DESIGN.md", "contains": "Every pairing the app uses clears WCAG AA" }] },
+      { "id": "HPP-012", "category": "implementation", "text": "Aryaman built Hppning's My registrations page with Next.js and React. It lists the events a person has signed up for, lets them cancel, and sends signed-out visitors away.", "evidence": [{ "path": "apps/web/app/registrations/page.jsx", "contains": "async function handleCancel" }, { "path": "apps/web/app/registrations/page.jsx", "contains": "error.response?.status === 401" }] },
+      { "id": "HPP-013", "category": "implementation", "text": "Aryaman wrote the code that connects Hppning's website to the registrations API: listing, registering, cancelling and seeing who signed up for an event.", "evidence": [{ "path": "apps/web/lib/api/registrations.js", "contains": "export const unregister" }] },
+      { "id": "HPP-014", "category": "engineering-decision", "text": "The Hppning design rules say animation may only change opacity and position, and must switch off for people who ask for reduced motion.", "evidence": [{ "path": "DESIGN.md", "contains": "`prefers-reduced-motion: reduce` fallback" }] }
+    ] },
+    { "id": "teamwork", "title": "Working in the team", "claims": [
+      { "id": "HPP-020", "category": "collaboration", "text": "On Hppning, Aryaman worked between other people's parts. He redesigned pages the team had already started, and connected the website to an API someone else built.", "evidence": [{ "path": "apps/web/lib/api/registrations.js", "contains": "/registrations/me" }, { "source": "site", "path": "src/content/projects.ts", "contains": "I also wrote the code that connects the website to the registrations API" }] },
+      { "id": "HPP-021", "category": "collaboration", "text": "Hppning used a shared branch and pull requests. The history shows Aryaman's work being merged that way, but it doesn't show him leading the team.", "confidence": "medium", "evidence": [{ "source": "local-runs", "path": "Commit history, read 26 December 2026" }] }
+    ] },
+    { "id": "limits", "title": "What is unfinished", "claims": [
+      { "id": "HPP-030", "category": "limitation", "text": "After someone signs up on Hppning, the page can show an error even though the account was created. The form is cleared at the wrong moment.", "evidence": [{ "source": "site", "path": "src/content/projects.ts", "contains": "the page can show an error even though the account was created" }] }
+    ] }
+  ]
+}

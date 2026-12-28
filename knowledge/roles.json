@@ -1,0 +1,593 @@
+{
+  "competencies": [
+    {
+      "id": "backend",
+      "name": "Backend and APIs",
+      "aliases": [
+        "backend",
+        "back end",
+        "api",
+        "apis",
+        "server",
+        "rest",
+        "websocket",
+        "fastapi",
+        "express"
+      ],
+      "evidence": [
+        {
+          "claim": "MET-011",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MET-012",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "DSK-011",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "DSK-012",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MOV-004",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PRC-001",
+          "level": "learning"
+        }
+      ],
+      "gaps": [
+        "No backend running for real users is in the evidence.",
+        "His Express and Prisma work is practice, not a shipped project."
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases and SQL",
+      "aliases": [
+        "database",
+        "databases",
+        "sql",
+        "postgresql",
+        "postgres",
+        "query",
+        "queries",
+        "indexing",
+        "db"
+      ],
+      "evidence": [
+        {
+          "claim": "PDB-010",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PDB-011",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PDB-020",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PDB-031",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MET-013",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "EDU-002",
+          "level": "academic"
+        }
+      ],
+      "gaps": [
+        "The query tuning was coursework on a generated workload, not a live database.",
+        "No MongoDB or other non-relational database work is in the evidence."
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Sign-in and security",
+      "aliases": [
+        "auth",
+        "authentication",
+        "authorisation",
+        "authorization",
+        "security",
+        "sign-in",
+        "login",
+        "jwt",
+        "permissions",
+        "sign in",
+        "sign-in",
+        "login",
+        "log in"
+      ],
+      "evidence": [
+        {
+          "claim": "DSK-020",
+          "level": "working"
+        },
+        {
+          "claim": "MET-061",
+          "level": "working"
+        },
+        {
+          "claim": "MOV-004",
+          "level": "working"
+        },
+        {
+          "claim": "PRC-002",
+          "level": "learning"
+        }
+      ],
+      "gaps": [
+        "Desktop Control has no sign-in, and the metro twin's sign-in is at demo level.",
+        "No complete sign-in and permissions system of his own is in the evidence."
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Web interfaces",
+      "aliases": [
+        "frontend",
+        "front end",
+        "ui",
+        "react",
+        "next.js",
+        "javascript",
+        "css",
+        "web pages"
+      ],
+      "evidence": [
+        {
+          "claim": "HPP-010",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "HPP-012",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "HPP-013",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MOV-002",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PTH-001",
+          "level": "demonstrated"
+        }
+      ],
+      "gaps": [
+        "No front-end automated tests of his own are in the evidence beyond the metro twin's."
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing and measurement",
+      "aliases": [
+        "test",
+        "tests",
+        "testing",
+        "benchmark",
+        "validation",
+        "quality"
+      ],
+      "evidence": [
+        {
+          "claim": "MET-040",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MET-041",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PDB-040",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "CAT-002",
+          "level": "working"
+        }
+      ],
+      "gaps": [
+        "Desktop Control has no automated tests.",
+        "No load testing or monitoring of a live service is in the evidence."
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "Build, deployment and cloud",
+      "aliases": [
+        "devops",
+        "cloud",
+        "deployment",
+        "docker",
+        "ci",
+        "pipeline",
+        "github actions"
+      ],
+      "evidence": [
+        {
+          "claim": "MET-042",
+          "level": "working"
+        },
+        {
+          "claim": "MET-032",
+          "level": "working"
+        },
+        {
+          "claim": "MET-004",
+          "level": "working"
+        }
+      ],
+      "gaps": [
+        "No confirmed live deployment of these projects and no cloud provider work is in the evidence.",
+        "No infrastructure as code or Kubernetes work is in the evidence."
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "Machine learning",
+      "aliases": [
+        "machine learning",
+        "ml",
+        "model",
+        "models",
+        "tensorflow",
+        "scikit-learn",
+        "training"
+      ],
+      "evidence": [
+        {
+          "claim": "CAT-001",
+          "level": "working"
+        },
+        {
+          "claim": "CAT-002",
+          "level": "working"
+        },
+        {
+          "claim": "CAT-004",
+          "level": "working"
+        },
+        {
+          "claim": "MET-050",
+          "level": "working"
+        },
+        {
+          "claim": "MET-052",
+          "level": "working"
+        }
+      ],
+      "gaps": [
+        "The models were small or trained on generated data, and the metro models aren't used by the app.",
+        "No model is in production and no formal machine learning coursework is in the evidence."
+      ]
+    },
+    {
+      "id": "llm",
+      "name": "Applications built on language models",
+      "aliases": [
+        "llm",
+        "rag",
+        "language model",
+        "agents",
+        "generative ai",
+        "prompt"
+      ],
+      "evidence": [],
+      "gaps": [
+        "Desktop Control, which approves an AI assistant's actions, doesn't build on a language model itself.",
+        "No retrieval, agent or model-serving project is in the evidence."
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data pipelines and processing",
+      "aliases": [
+        "data engineering",
+        "pipelines",
+        "etl",
+        "data processing",
+        "datasets"
+      ],
+      "evidence": [
+        {
+          "claim": "PDB-002",
+          "level": "academic"
+        },
+        {
+          "claim": "CAT-004",
+          "level": "working"
+        },
+        {
+          "claim": "MET-015",
+          "level": "working"
+        }
+      ],
+      "gaps": [
+        "No data pipeline, streaming or warehouse work is in the evidence."
+      ]
+    },
+    {
+      "id": "design",
+      "name": "System design",
+      "aliases": [
+        "architecture",
+        "system design",
+        "design decisions",
+        "structure"
+      ],
+      "evidence": [
+        {
+          "claim": "MET-010",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MET-014",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "DSK-010",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "DSK-020",
+          "level": "demonstrated"
+        }
+      ],
+      "gaps": [
+        "Nothing shows design for large scale or high traffic."
+      ]
+    },
+    {
+      "id": "problem-solving",
+      "name": "Finding and fixing problems",
+      "aliases": [
+        "problem solving",
+        "debugging",
+        "bugs",
+        "problems",
+        "troubleshooting"
+      ],
+      "evidence": [
+        {
+          "claim": "PDB-020",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PDB-011",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "MET-030",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "HOW-002",
+          "level": "demonstrated"
+        }
+      ],
+      "gaps": [
+        "No competitive programming or data structures and algorithms record is in the evidence."
+      ]
+    },
+    {
+      "id": "teamwork",
+      "name": "Teamwork and leadership",
+      "aliases": [
+        "team",
+        "teamwork",
+        "collaboration",
+        "leadership",
+        "communication"
+      ],
+      "evidence": [
+        {
+          "claim": "HPP-020",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "PTH-001",
+          "level": "demonstrated"
+        },
+        {
+          "claim": "LED-001",
+          "level": "working"
+        },
+        {
+          "claim": "HOW-004",
+          "level": "working"
+        }
+      ],
+      "gaps": [
+        "The team history doesn't show code review or leading an engineering team.",
+        "No work in a company is in the evidence."
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "backend",
+      "name": "Backend Developer",
+      "aliases": [
+        "backend developer",
+        "back end developer",
+        "backend engineer",
+        "backend role"
+      ],
+      "core": [
+        "backend",
+        "databases",
+        "security"
+      ],
+      "supporting": [
+        "testing",
+        "design",
+        "devops",
+        "problem-solving"
+      ]
+    },
+    {
+      "id": "full-stack",
+      "name": "Full Stack Developer",
+      "aliases": [
+        "full stack",
+        "full-stack",
+        "fullstack"
+      ],
+      "core": [
+        "frontend",
+        "backend",
+        "databases"
+      ],
+      "supporting": [
+        "security",
+        "testing",
+        "devops"
+      ]
+    },
+    {
+      "id": "software",
+      "name": "Software Engineer",
+      "aliases": [
+        "software engineer",
+        "software developer",
+        "sde",
+        "swe"
+      ],
+      "core": [
+        "problem-solving",
+        "design",
+        "testing"
+      ],
+      "supporting": [
+        "backend",
+        "frontend",
+        "databases",
+        "teamwork"
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "AI/ML Engineer",
+      "aliases": [
+        "ai/ml engineer",
+        "ml engineer",
+        "machine learning engineer",
+        "ai ml"
+      ],
+      "core": [
+        "ml",
+        "data"
+      ],
+      "supporting": [
+        "backend",
+        "testing",
+        "devops"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI Engineer",
+      "aliases": [
+        "ai engineer",
+        "ai developer",
+        "llm engineer"
+      ],
+      "core": [
+        "llm",
+        "ml",
+        "backend"
+      ],
+      "supporting": [
+        "data",
+        "testing",
+        "security"
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data Engineer",
+      "aliases": [
+        "data engineer",
+        "data engineering role"
+      ],
+      "core": [
+        "databases",
+        "data"
+      ],
+      "supporting": [
+        "backend",
+        "devops",
+        "testing"
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Database Developer",
+      "aliases": [
+        "database developer",
+        "database engineer",
+        "dba",
+        "database administrator",
+        "sql developer"
+      ],
+      "core": [
+        "databases"
+      ],
+      "supporting": [
+        "testing",
+        "problem-solving",
+        "backend"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "Cloud/DevOps Engineer",
+      "aliases": [
+        "devops",
+        "cloud engineer",
+        "platform engineer",
+        "site reliability",
+        "sre"
+      ],
+      "core": [
+        "devops"
+      ],
+      "supporting": [
+        "backend",
+        "security",
+        "testing"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Research-oriented Engineering",
+      "aliases": [
+        "research engineer",
+        "research role",
+        "research intern",
+        "researcher"
+      ],
+      "core": [
+        "testing",
+        "ml"
+      ],
+      "supporting": [
+        "problem-solving",
+        "databases"
+      ]
+    }
+  ]
+}

@@ -57,7 +57,7 @@ export function Header() {
   };
   const hide = (e: MouseEvent<HTMLElement>) => e.currentTarget.closest("dialog")?.close();
   const link = (item: (typeof menu)[number], inSheet = false) => (
-    <Go key={item.href} href={item.href} className="link" onClick={inSheet ? hide : undefined} aria-current={current === item.label ? "true" : undefined}>
+    <Go key={item.href} href={item.href} className="link" onClick={inSheet ? hide : undefined} aria-current={item.href === path ? "page" : current === item.label ? "true" : undefined}>
       {item.label}
     </Go>
   );

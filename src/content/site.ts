@@ -21,6 +21,7 @@ export const menu = [
   { label: "Work", href: "/#work" },
   { label: "How I work", href: "/#how" },
   { label: "Journey", href: "/#journey" },
+  { label: "Have a question about me?", href: "/ask" },
   { label: "Contact", href: "/#contact" },
 ];
 
