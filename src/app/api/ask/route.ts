@@ -74,9 +74,10 @@ export async function POST(request: Request) {
     return fail(429, "That's a lot of questions at once. Try again in a minute.", { "Retry-After": String(allowed.retryAfter) });
   }
 
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "That question is too long.");
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "That question is too long.", { Connection: "close" });
   const raw = await readBody(request, MAX_BODY).catch(() => "");
-  if (raw === undefined) return fail(413, "That question is too long.");
+  // The rest of the body was never read, so this connection can't carry another request.
+  if (raw === undefined) return fail(413, "That question is too long.", { Connection: "close" });
   let body: { question?: unknown; previous?: unknown; cites?: unknown; warm?: unknown };
   try {
     body = JSON.parse(raw) ?? {};

@@ -40,7 +40,10 @@ describe("request body limit", () => {
     const { POST } = await import("../../src/app/api/ask/route");
     const { state, request } = endless(1000, 10_000);
     request.headers.set("content-type", "application/json");
-    expect((await POST(request)).status).toBe(413);
+    const response = await POST(request);
+    expect(response.status).toBe(413);
+    // Otherwise a proxy could reuse the half-read connection for someone else's request.
+    expect(response.headers.get("connection")).toBe("close");
     expect(state.sent).toBeLessThan(10);
   });
 });
