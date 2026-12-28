@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <main id="main">
       <PageDeep shape="knot" wide={{ x: 0.72, y: 0.34, size: 0.66, spin: 0.12, tilt: 0.3 }} tall={{ x: 0.74, y: 0.74, size: 0.27 }} light={0.28} />
-      <Ask email={person.email} />
+      <Ask email={person.email} translated={!!process.env.AZURE_TRANSLATOR_KEY} />
     </main>
   );
 }

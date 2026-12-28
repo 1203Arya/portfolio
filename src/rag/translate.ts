@@ -7,11 +7,29 @@ import { inspectText } from "./guard/output";
 
 export type Translate = (texts: string[], to: string) => Promise<{ language?: string; text: string }[]>;
 
-export function azureTranslator(env = process.env, request: typeof fetch = fetch): Translate | undefined {
+// The free tier's two million characters a month, spread over its days.
+const DAILY_CHARACTERS = 60_000;
+
+/** Counts what goes to the paid translator, per server instance and UTC day, and refuses past the limit. */
+function dailyBudget(limit: number, now: () => number) {
+  let day = 0;
+  let used = 0;
+  return (characters: number) => {
+    const today = Math.floor(now() / 86_400_000);
+    if (today !== day) [day, used] = [today, 0];
+    if (used + characters > limit) throw new Error("translator daily limit reached");
+    used += characters;
+  };
+}
+
+export function azureTranslator(env = process.env, request: typeof fetch = fetch, now = Date.now): Translate | undefined {
   const key = env.AZURE_TRANSLATOR_KEY;
   if (!key) return undefined;
   const region = env.AZURE_TRANSLATOR_REGION;
+  const configured = Number(env.AZURE_TRANSLATOR_DAILY_CHARACTERS || DAILY_CHARACTERS);
+  const spend = dailyBudget(Number.isFinite(configured) && configured >= 0 ? configured : DAILY_CHARACTERS, now);
   return async (texts, to) => {
+    spend(texts.reduce((n, text) => n + text.length, 0));
     const response = await request(`https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=${encodeURIComponent(to)}`, {
       method: "POST",
       headers: { "Ocp-Apim-Subscription-Key": key, ...(region && { "Ocp-Apim-Subscription-Region": region }), "Content-Type": "application/json" },

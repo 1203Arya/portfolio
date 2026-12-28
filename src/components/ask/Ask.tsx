@@ -31,7 +31,7 @@ const routes: Record<string, string> = {
   relational: "a question linking skills and projects", comparative: "a comparison", multihop: "a question with several steps", role: "a role-fit question", gap: "a question about what's missing",
 };
 
-export function Ask({ email }: { email: string }) {
+export function Ask({ email, translated }: { email: string; translated: boolean }) {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -80,7 +80,8 @@ export function Ask({ email }: { email: string }) {
     setAnnounce("Looking through the evidence");
     setExchanges((all) => [...all, { id, question: asked, state: "loading" as const, blocks: [], citations: [], followUps: [] }].slice(-MAX_KEPT));
     requestAnimationFrame(() => document.getElementById(`q${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
-    const known = (ready as unknown as Record<string, Pick<Exchange, "status" | "blocks" | "citations" | "followUps" | "trace">>)[asked];
+    // Own keys only: "constructor" is a word someone can type, not a stored answer.
+    const known = Object.hasOwn(ready, asked) && (ready as unknown as Record<string, Pick<Exchange, "status" | "blocks" | "citations" | "followUps" | "trace">>)[asked];
     if (known) {
       update((e) => ({ ...e, ...known, state: "done" }));
       setAnnounce("Answer ready");
@@ -178,7 +179,7 @@ export function Ask({ email }: { email: string }) {
       ) : (
         <p className={css.small}><button type="button" className="link ruled" onClick={clear} disabled={busy}>Clear conversation</button></p>
       )}
-      <p className={css.small}>Please don&apos;t type personal details. Questions aren&apos;t saved on the server, and this conversation stays in your browser tab.</p>
+      <p className={css.small}>Please don&apos;t type personal details. Questions aren&apos;t saved on the server, and this conversation stays in your browser tab.{translated && " Questions in other languages are sent to Microsoft's translator."}</p>
       <noscript><p className={css.small}>Asking needs JavaScript. You can <a href={`mailto:${email}`}>email me</a> instead.</p></noscript>
       <p className="sr" role="status">{announce}</p>
     </div>

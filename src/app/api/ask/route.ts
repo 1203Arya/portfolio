@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
 import { readPractice } from "@/lib/leetcode";
 import { asksPractice, practiceAnswer } from "@/rag/leetcode";
+import { readBody } from "@/rag/guard/body";
 import { rateLimiter } from "@/rag/guard/ratelimit";
 import { consoleLog } from "@/rag/guard/log";
 import { OFF_TOPIC, offTopic } from "@/rag/guard/topic";
@@ -42,6 +44,12 @@ const service = () =>
 // The same question gets the same answer until the next deploy, so it is only worked out once per instance.
 const answered = new Map<string, string>();
 
+// Working out an answer keeps the processor busy, so past this many at once a new question is turned away
+// straight away instead of joining a queue that makes every visitor, and every page on this server, wait.
+const MAX_AT_ONCE = 10;
+let working = 0;
+let line: Promise<unknown> = Promise.resolve();
+
 const fail = (status: number, message: string, headers: Record<string, string> = {}) => Response.json({ error: message }, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 const wake = async () => {
@@ -67,8 +75,8 @@ export async function POST(request: Request) {
   }
 
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "That question is too long.");
-  const raw = await request.text().catch(() => "");
-  if (raw.length > MAX_BODY) return fail(413, "That question is too long.");
+  const raw = await readBody(request, MAX_BODY).catch(() => "");
+  if (raw === undefined) return fail(413, "That question is too long.");
   let body: { question?: unknown; previous?: unknown; cites?: unknown; warm?: unknown };
   try {
     body = JSON.parse(raw) ?? {};
@@ -109,12 +117,26 @@ export async function POST(request: Request) {
   }
 
   const cites = Array.isArray(body.cites) ? body.cites.filter((c): c is string => typeof c === "string" && /^[A-Z]{2,5}-\d{3}$/.test(c)).slice(0, 30) : [];
-  const key = typeof body.question === "string" && body.question.length <= 500 ? JSON.stringify([body.question.trim(), typeof body.previous === "string" ? body.previous.slice(0, 500) : null, cites]) : undefined;
+  // Only a fingerprint of the question is kept, never its words.
+  const key = typeof body.question === "string" && body.question.length <= 500 ? createHash("sha256").update(JSON.stringify([body.question.trim(), typeof body.previous === "string" ? body.previous.slice(0, 500) : null, cites])).digest("base64") : undefined;
   const before = key && answered.get(key);
   if (before) return new Response(before, { headers: ndjson });
 
+  if (working >= MAX_AT_ONCE) {
+    consoleLog({ stage: "service", verdict: "busy" });
+    return fail(503, "Lots of people are asking right now. Please try again in a few seconds.", { "Retry-After": "5" });
+  }
+  working++;
+  // One answer at a time. Answering doesn't pause, so without a break between answers nothing else would be served,
+  // and requests that arrived together would never be counted against each other.
+  const ahead = line;
+  let leave!: () => void;
+  line = new Promise<void>((resolve) => (leave = resolve));
   try {
+    await ahead;
+    await new Promise((resolve) => setImmediate(resolve));
     const answer = await (await service()).ask(asked.question, asked.previous, cites);
+    leave(); // Translating is only waiting, so the next answer can start.
     const sentences = answer.blocks.flatMap((block, i) => block.sentences.map((sentence) => ({ block: i, title: block.title, sentence })));
     // Sentences, block titles and follow-ups travel together; the evidence itself stays as it was recorded.
     const source = [...sentences.map((s) => s.sentence.text), ...sentences.map((s) => s.title ?? "-"), ...answer.followUps];
@@ -135,5 +157,8 @@ export async function POST(request: Request) {
   } catch {
     consoleLog({ stage: "service", verdict: "unavailable" });
     return fail(503, "The question service isn't available right now.");
+  } finally {
+    working--;
+    leave();
   }
 }

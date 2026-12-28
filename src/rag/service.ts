@@ -94,6 +94,8 @@ const LEFT_OUT = "I left out the part that asked me to change how I work or shar
  */
 export const parts = (request: string) =>
   request
+    // Long runs of spaces make the split below slow, and carry no meaning.
+    .replace(/[^\S\n]+/g, " ")
     .split(/(?<=[.!?;:।])\s+|\n+|\s*[,;]?\s+(?:and then|then|but|and also|also)\s+|\s*(?:,|\band\b)\s*(?=(?:and )?(?:what|how|which|who|where|why|tell|show|explain|list|does|did|is|has|can)\b)/i)
     .map((p) => p.replace(/^(and|then|but|also|so|now)\b[\s,]*/i, "").trim())
     .filter((p) => p.split(/\s+/).length > 1);
