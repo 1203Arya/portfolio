@@ -19,6 +19,18 @@ const ENGLISH_ONLY = "I can only read questions in English, Hinglish and simple 
 // the caller sends, so there every caller shares one allowance.
 const behindProxy = () => !!process.env.VERCEL || process.env.TRUSTED_PROXY === "1";
 
+const visitorAddress = (headers: Headers) => {
+  // Behind a Lambda function URL the web adapter writes this header over anything the caller sent.
+  if (process.env.AWS_FUNCTION_URL === "1") {
+    try {
+      return String(JSON.parse(headers.get("x-amzn-request-context") ?? "").http.sourceIp);
+    } catch {
+      return "unknown";
+    }
+  }
+  return (behindProxy() && (headers.get("x-real-ip") ?? headers.get("x-forwarded-for")?.split(",")[0].trim())) || "unknown";
+};
+
 // Built once per server instance. A failed start is forgotten, so the next request tries again.
 let starting: Promise<Service> | undefined;
 const service = () =>
@@ -47,7 +59,7 @@ export async function POST(request: Request) {
   if (origin && URL.parse(origin)?.host !== host) return fail(403, "Questions can only be asked from this site.");
   if (!request.headers.get("content-type")?.startsWith("application/json")) return fail(415, "Send the question as JSON.");
 
-  const visitor = (behindProxy() && (request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim())) || "unknown";
+  const visitor = visitorAddress(request.headers);
   const allowed = limit(visitor);
   if (!allowed.allowed) {
     consoleLog({ stage: "rate", verdict: "limited" });
