@@ -65,7 +65,7 @@ export async function compose(engine: Engine, question: string, plan: Plan, foun
     const r = index.roles.find((x) => `role:${x.id}` === role.id)!;
     return {
       blocks: roleBlocks(r, assessRole(r, index.competencies, claims), plan.route === "gap"),
-      followUps: plan.route === "gap" ? [`Why consider Aryaman for a ${r.name} role?`] : [`What is missing for a ${r.name} role?`, "Which project shows the most database work?"],
+      followUps: plan.route === "gap" ? [`Why consider Aryaman for a ${r.name} role?`] : ["Which project shows the most database work?"],
     };
   }
 
@@ -96,7 +96,7 @@ export async function compose(engine: Engine, question: string, plan: Plan, foun
         },
       ];
       if (ranked[1]) blocks.push({ title: `Also: ${node(engine, ranked[1][0]).name}`, sentences: ranked[1][1].slice(0, 2).map(fact) });
-      return { blocks, followUps: [`What is missing for ${c.name.toLowerCase()}?`, `How does ${node(engine, subject).name} work?`] };
+      return { blocks, followUps: [`How does ${node(engine, subject).name} work?`] };
     }
   }
 
@@ -134,7 +134,7 @@ export async function compose(engine: Engine, question: string, plan: Plan, foun
       const a = assessCompetency(c, claims);
       return { title: `${c.name} (${levelNames[a.level].toLowerCase()})`, sentences: spread(a.evidence, 5).map((e) => fact(e.claim)) };
     });
-    return { blocks, followUps: [`What is missing for ${competencies[0].name.toLowerCase()}?`, `Which project is the strongest for ${competencies[0].name.toLowerCase()}?`] };
+    return { blocks, followUps: [`Which project is the strongest for ${competencies[0].name.toLowerCase()}?`] };
   }
 
   const project = projects[0];
