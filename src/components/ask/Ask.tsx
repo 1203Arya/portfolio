@@ -5,6 +5,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Answer, Citation, Sentence, Trace } from "@/rag/answer/types";
 import { Go } from "../Go";
 import css from "./Ask.module.scss";
+import { suggested } from "./suggested";
+// Answers to the buttons on the page, worked out when the site is built, so they show without a wait.
+import ready from "@/rag/generated/ready.json";
 
 type Line = Pick<Sentence, "kind" | "text" | "cites">;
 type Exchange = {
@@ -19,14 +22,6 @@ type Exchange = {
   error?: string;
 };
 
-const suggested = [
-  "What has Aryaman built?",
-  "How does the metro twin work?",
-  "Which project shows the most database work?",
-  "Why consider him for a backend role?",
-  "What is he still missing for a data engineer role?",
-  "What problems did he solve in the property database?",
-];
 const STORE = "ask-history";
 const MAX_KEPT = 12;
 
@@ -83,6 +78,13 @@ export function Ask({ email }: { email: string }) {
     setAnnounce("Looking through the evidence");
     setExchanges((all) => [...all, { id, question: asked, state: "loading" as const, blocks: [], citations: [], followUps: [] }].slice(-MAX_KEPT));
     requestAnimationFrame(() => document.getElementById(`q${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    const known = (ready as unknown as Record<string, Pick<Exchange, "status" | "blocks" | "citations" | "followUps" | "trace">>)[asked];
+    if (known) {
+      update((e) => ({ ...e, ...known, state: "done" }));
+      setAnnounce("Answer ready");
+      setBusy(false);
+      return;
+    }
     try {
       const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: asked, previous }), signal: AbortSignal.timeout(60_000) });
       if (!response.ok || !response.body) {

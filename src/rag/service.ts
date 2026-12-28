@@ -96,6 +96,9 @@ export async function createService(setup: Setup = {}): Promise<Service> {
   const gaps = new Set(index.competencies.flatMap((c) => c.gaps));
   const classifier = setup.classifier === null ? undefined : (setup.classifier ?? injectionClassifier());
 
+  // The classifier otherwise loads inside the first question that needs it; load it with everything else.
+  if (!setup.classifier) await classifier?.score("warm up").catch(() => {});
+
   const familiar = (text: string) => contentTerms(text).every((t) => vocabulary.has(stem(t)));
 
   const citation = (c: Claim): Citation => ({

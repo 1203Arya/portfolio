@@ -22,6 +22,9 @@ const service = () =>
     throw error;
   }));
 
+// The same question gets the same answer until the next deploy, so it is only worked out once per instance.
+const answered = new Map<string, string>();
+
 const fail = (status: number, message: string, headers: Record<string, string> = {}) => Response.json({ error: message }, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 export async function POST(request: Request) {
@@ -64,21 +67,23 @@ export async function POST(request: Request) {
     return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), { headers: ndjson });
   }
 
+  const key = typeof body.question === "string" && body.question.length <= 500 ? JSON.stringify([body.question.trim(), typeof body.previous === "string" ? body.previous.slice(0, 500) : null]) : undefined;
+  const before = key && answered.get(key);
+  if (before) return new Response(before, { headers: ndjson });
+
   try {
     const answer = await (await service()).ask(body.question, body.previous);
     // One JSON object per line. Only sentences that have already passed every check are ever sent.
     const lines: object[] = [{ type: "start", status: answer.status }];
     answer.blocks.forEach((block, i) => block.sentences.forEach((sentence) => lines.push({ type: "sentence", block: i, title: block.title, sentence: { kind: sentence.kind, text: sentence.text, cites: sentence.cites } })));
     lines.push({ type: "end", citations: answer.citations, followUps: answer.followUps, trace: answer.trace });
-    const encoder = new TextEncoder();
-    let next = 0;
-    const stream = new ReadableStream({
-      pull(controller) {
-        if (next < lines.length) controller.enqueue(encoder.encode(JSON.stringify(lines[next++]) + "\n"));
-        else controller.close();
-      },
-    });
-    return new Response(stream, { headers: ndjson });
+    const text = lines.map((l) => JSON.stringify(l) + "\n").join("");
+    // Refusals are left out, so nothing a visitor should not have typed is held in memory.
+    if (key && answer.status !== "refused") {
+      if (answered.size >= 200) answered.delete(answered.keys().next().value!);
+      answered.set(key, text);
+    }
+    return new Response(text, { headers: ndjson });
   } catch {
     consoleLog({ stage: "service", verdict: "unavailable" });
     return fail(503, "The question service isn't available right now.");
