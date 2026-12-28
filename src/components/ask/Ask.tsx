@@ -67,6 +67,11 @@ export function Ask({ email }: { email: string }) {
     } catch {}
   }, [exchanges]);
 
+  // Wakes the service while the visitor is still typing.
+  useEffect(() => {
+    void fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"warm":true}' }).catch(() => {});
+  }, []);
+
   async function ask(text: string) {
     const asked = text.trim();
     if (!asked || busy) return;
@@ -79,7 +84,7 @@ export function Ask({ email }: { email: string }) {
     setExchanges((all) => [...all, { id, question: asked, state: "loading" as const, blocks: [], citations: [], followUps: [] }].slice(-MAX_KEPT));
     requestAnimationFrame(() => document.getElementById(`q${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
     try {
-      const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: asked, previous }), signal: AbortSignal.timeout(30_000) });
+      const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: asked, previous }), signal: AbortSignal.timeout(60_000) });
       if (!response.ok || !response.body) {
         const problem = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(problem?.error ?? "The question service isn't available right now.");

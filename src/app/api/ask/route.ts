@@ -1,12 +1,14 @@
 import { rateLimiter } from "@/rag/guard/ratelimit";
 import { consoleLog } from "@/rag/guard/log";
+import { OFF_TOPIC, offTopic } from "@/rag/guard/topic";
 import { createService, type Service } from "@/rag/service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 const MAX_BODY = 4000;
+const ndjson = { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const limit = rateLimiter();
 // Address headers mean something only when a proxy we trust writes them. Vercel does; a bare server takes whatever
 // the caller sends, so there every caller shares one allowance.
@@ -38,11 +40,28 @@ export async function POST(request: Request) {
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "That question is too long.");
   const raw = await request.text().catch(() => "");
   if (raw.length > MAX_BODY) return fail(413, "That question is too long.");
-  let body: { question?: unknown; previous?: unknown };
+  let body: { question?: unknown; previous?: unknown; warm?: unknown };
   try {
     body = JSON.parse(raw) ?? {};
   } catch {
     return fail(400, "That request couldn't be read.");
+  }
+
+  // Sent when the page opens, so the models are already loaded by the time a question is typed.
+  if (body.warm === true) {
+    await service().catch(() => consoleLog({ stage: "service", verdict: "unavailable" }));
+    return new Response(null, { status: 204 });
+  }
+
+  // Answered before the service is touched: nothing is loaded or searched for an unrelated question.
+  if (offTopic(body.question, body.previous)) {
+    consoleLog({ stage: "scope", verdict: "off-topic" });
+    const lines = [
+      { type: "start", status: "abstained" },
+      { type: "sentence", block: 0, sentence: { kind: "gap", text: OFF_TOPIC, cites: [] } },
+      { type: "end", citations: [], followUps: ["What has Aryaman built?", "Why consider him for a backend role?", "Which project shows the most database work?"] },
+    ];
+    return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), { headers: ndjson });
   }
 
   try {
@@ -59,7 +78,7 @@ export async function POST(request: Request) {
         else controller.close();
       },
     });
-    return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+    return new Response(stream, { headers: ndjson });
   } catch {
     consoleLog({ stage: "service", verdict: "unavailable" });
     return fail(503, "The question service isn't available right now.");
